@@ -147,3 +147,5 @@ main .tiles{margin-top:12px}
 /* People who ask the system for less motion get a still line they can scroll by hand */
 @media(prefers-reduced-motion:reduce){.kev-track{animation:none}.kev-win{overflow-x:auto}.kev-run[aria-hidden]{display:none}}
 @media(max-width:640px){.kev-more{display:none}.kev-tag{font-size:11px}}
+.tmore{margin-top:10px;font-size:13px;padding:5px 12px;border-color:var(--line);color:var(--accent2)}
+.tmore:hover{border-color:var(--accent)}

@@ -30,21 +30,35 @@ if (q && res) {
   document.addEventListener("click", e => { if (!e.target.closest(".search")) res.style.display = "none"; });
 }
 
-// Toolbox filters
+// Toolbox filters. Each category shows its first LIMIT tools and a "Show all" button,
+// unless a filter or a search is active: then every match is shown.
 const tl = document.getElementById("tl");
 if (tl) {
+  const LIMIT = 6;
   const st = { team: "", cat: "" }, tq = document.getElementById("tq"), cnt = document.getElementById("tcount");
+  const open = new Set();
   const all = tl.querySelectorAll(".tool").length;
+  tl.querySelectorAll(".tgroup").forEach(g => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "btn tmore";
+    b.addEventListener("click", () => { open.has(g.dataset.cat) ? open.delete(g.dataset.cat) : open.add(g.dataset.cat); apply(); });
+    g.appendChild(b);
+  });
   const apply = () => {
     const w = (tq.value || "").toLowerCase();
+    const filtering = !!(w || st.team || st.cat);
     let shown = 0;
     tl.querySelectorAll(".tgroup").forEach(g => {
-      let n = 0;
-      g.querySelectorAll(".tool").forEach(el => {
-        const ok = (!st.team || el.dataset.team === st.team) && (!st.cat || el.dataset.cat === st.cat) && (!w || el.innerText.toLowerCase().includes(w));
-        el.style.display = ok ? "" : "none"; if (ok) n++;
-      });
-      g.style.display = n ? "" : "none"; shown += n;
+      const hits = [...g.querySelectorAll(".tool")].filter(el =>
+        (!st.team || el.dataset.team === st.team) && (!st.cat || el.dataset.cat === st.cat) && (!w || el.innerText.toLowerCase().includes(w)));
+      const full = filtering || open.has(g.dataset.cat);
+      g.querySelectorAll(".tool").forEach(el => el.style.display = "none");
+      hits.forEach((el, i) => { if (full || i < LIMIT) el.style.display = ""; });
+      g.style.display = hits.length ? "" : "none";
+      const more = g.querySelector(".tmore");
+      more.style.display = !filtering && hits.length > LIMIT ? "" : "none";
+      more.textContent = open.has(g.dataset.cat) ? "Show less" : "Show all " + hits.length + " →";
+      shown += hits.length;
     });
     cnt.textContent = shown === all ? all + " tools" : shown + " of " + all;
     document.querySelectorAll(".btn.f").forEach(b => b.classList.toggle("on", st[b.dataset.g] === b.dataset.v));
