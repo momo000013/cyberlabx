@@ -64,5 +64,6 @@ tools:
 training:
   - {slug: free-training, title: Free training sites}
   - {slug: certifications, title: Certification paths}
+  - {slug: hacking-platforms, title: "Hands-on platforms: Hack The Box, TryHackMe and more"}
   - {slug: labs, title: Hands-on labs}
 scripts: []

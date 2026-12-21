@@ -15,6 +15,7 @@ categories:
   osint: OSINT & exposure
   respond: Response playbooks
   ch: Switzerland
+  training: Training & labs
 tools:
 - name: Exchange HealthChecker
   url: https://microsoft.github.io/CSS-Exchange/Diagnostics/HealthChecker/
@@ -1067,3 +1068,111 @@ tools:
   cat: purple
   team: purple
   kind: reference
+- name: Hack The Box
+  url: https://www.hackthebox.com/
+  desc: Realistic vulnerable machines, Pro Labs and defensive Sherlocks.
+  cat: training
+  team: red
+  kind: service
+- name: Hack The Box Academy
+  url: https://academy.hackthebox.com/
+  desc: Structured modules and job-role paths for pentesters and SOC analysts.
+  cat: training
+  team: purple
+  kind: service
+- name: TryHackMe
+  url: https://tryhackme.com/
+  desc: Guided browser-based rooms and learning paths, red and blue.
+  cat: training
+  team: purple
+  kind: service
+- name: Root-Me
+  url: https://www.root-me.org/
+  desc: Hundreds of hacking challenges (web, network, crypto, forensics), French community.
+  cat: training
+  team: red
+  kind: service
+- name: PortSwigger Web Security Academy
+  url: https://portswigger.net/web-security
+  desc: Free web security course with interactive labs.
+  cat: training
+  team: red
+  kind: service
+- name: OverTheWire
+  url: https://overthewire.org/wargames/
+  desc: Linux and exploitation wargames, start with Bandit.
+  cat: training
+  team: red
+  kind: service
+- name: pwn.college
+  url: https://pwn.college/
+  desc: Free hands-on cybersecurity education platform by Arizona State University.
+  cat: training
+  team: red
+  kind: service
+- name: Hacker101
+  url: https://www.hacker101.com/
+  desc: Free web hacking videos and CTF by HackerOne.
+  cat: training
+  team: red
+  kind: service
+- name: PentesterLab
+  url: https://pentesterlab.com/
+  desc: Web penetration testing and code review exercises.
+  cat: training
+  team: red
+  kind: service
+- name: CyberDefenders
+  url: https://cyberdefenders.org/
+  desc: 'Blue team labs: investigate incidents with logs, PCAPs and memory.'
+  cat: training
+  team: blue
+  kind: service
+- name: Blue Team Labs Online
+  url: https://blueteamlabs.online/
+  desc: Incident response and forensics challenges.
+  cat: training
+  team: blue
+  kind: service
+- name: LetsDefend
+  url: https://letsdefend.io/
+  desc: SOC analyst simulator with a realistic alert queue.
+  cat: training
+  team: blue
+  kind: service
+- name: CTFtime
+  url: https://ctftime.org/
+  desc: Calendar of capture-the-flag competitions and team rankings.
+  cat: training
+  team: purple
+  kind: service
+- name: picoCTF
+  url: https://picoctf.org/
+  desc: Beginner-friendly capture-the-flag, open all year.
+  cat: training
+  team: red
+  kind: service
+- name: OWASP Juice Shop
+  url: https://owasp.org/www-project-juice-shop/
+  desc: Intentionally vulnerable web shop for your own lab.
+  cat: training
+  team: red
+  kind: service
+- name: DVWA
+  url: https://github.com/digininja/DVWA
+  desc: Damn Vulnerable Web Application for lab practice.
+  cat: training
+  team: red
+  kind: service
+- name: VulnHub
+  url: https://www.vulnhub.com/
+  desc: Downloadable vulnerable virtual machines.
+  cat: training
+  team: red
+  kind: service
+- name: GOAD (Game of Active Directory)
+  url: https://github.com/Orange-Cyberdefense/GOAD
+  desc: Vulnerable Active Directory lab environments to build at home.
+  cat: training
+  team: purple
+  kind: service

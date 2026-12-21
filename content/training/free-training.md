@@ -43,6 +43,8 @@ sources:
 | [NIST Cybersecurity Framework](https://www.nist.gov/cyberframework) | How to organise a security programme |
 | [Swiss NCSC](https://www.ncsc.admin.ch/) | Swiss alerts, guides and reporting |
 
+More platforms, red and blue, with a suggested path: [Hack The Box, TryHackMe and more](hacking-platforms.html).
+
 ## How to use them
 
 1. Pick **one path** and finish it before starting another.
