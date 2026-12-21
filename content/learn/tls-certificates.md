@@ -13,6 +13,9 @@ sources:
 
 ## The TLS 1.3 handshake, simplified
 
+![tls13 diagram](../img/tls13.svg)
+
+
 1. **ClientHello**: the client lists supported versions and cipher suites and sends its key share.
 2. **ServerHello**: the server picks the suite and sends its key share. From here everything is encrypted.
 3. The server sends its **certificate** and a signature proving it owns the private key.

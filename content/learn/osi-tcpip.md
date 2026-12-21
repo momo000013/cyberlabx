@@ -11,6 +11,9 @@ sources:
 
 ## The layers side by side
 
+![osi encapsulation diagram](../img/osi-encapsulation.svg)
+
+
 | # | OSI layer | TCP/IP layer | Unit | Examples | Devices |
 |---|---|---|---|---|---|
 | 7 | Application | Application | Data | HTTP, DNS, SMTP, SSH, RDP, LDAP | Proxy, WAF |

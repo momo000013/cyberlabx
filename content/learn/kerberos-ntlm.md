@@ -13,6 +13,9 @@ sources:
 
 ## Kerberos step by step
 
+![kerberos diagram](../img/kerberos.svg)
+
+
 1. **AS-REQ / AS-REP**: at logon the client proves it knows the password (pre-authentication, encrypted timestamp) and receives a **TGT** from the KDC (the DC). The TGT is encrypted with the `krbtgt` account key.
 2. **TGS-REQ / TGS-REP**: to reach a service (e.g. `cifs/CLX-SRV01`), the client shows its TGT and receives a **service ticket**, encrypted with the service account's key.
 3. **AP-REQ**: the client presents the service ticket to the server, which decrypts it with its own key. No call to the DC is needed.

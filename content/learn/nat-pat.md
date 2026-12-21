@@ -12,6 +12,9 @@ sources:
 
 ## How it works, step by step
 
+![nat pat diagram](../img/nat-pat.svg)
+
+
 1. PC `10.10.20.15` sends a packet to `203.0.113.80:443` from source port `51000`.
 2. The router replaces the source with its public address `198.51.100.10` and, with PAT, a free port such as `62001`.
 3. It writes the mapping in its **translation table**: `10.10.20.15:51000 ↔ 198.51.100.10:62001`.

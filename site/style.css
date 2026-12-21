@@ -102,3 +102,4 @@ code{font-family:var(--mono);background:var(--card2);padding:1px 5px;border-radi
 .kind{font:12px var(--mono);color:var(--muted);margin-left:6px}
 .tag.script{background:#a78bfa}
 .sister{margin-top:8px;font-size:13px}
+article img{display:block;max-width:100%;height:auto;margin:16px 0;border-radius:14px}

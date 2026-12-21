@@ -13,6 +13,9 @@ sources:
 
 ## How it works, step by step
 
+![vpn tunnel diagram](../img/vpn-tunnel.svg)
+
+
 1. The client (or branch firewall) and the gateway **authenticate** each other: certificates, pre-shared key, or user + MFA.
 2. They **agree on keys** (IKE for IPsec, a TLS handshake for SSL VPNs, Noise for WireGuard).
 3. Each packet is **encrypted and wrapped** in a new outer packet addressed to the gateway.

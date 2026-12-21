@@ -13,6 +13,9 @@ sources:
 
 ## The three families
 
+![saml sso diagram](../img/saml-sso.svg)
+
+
 | | Kerberos | SAML 2.0 | OpenID Connect (on OAuth 2.0) |
 |---|---|---|---|
 | Where | Windows / AD networks | Enterprise web apps | Web, mobile, APIs, cloud |

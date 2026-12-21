@@ -13,6 +13,9 @@ sources:
 
 ## The path of one email
 
+![mail flow diagram](../img/mail-flow.svg)
+
+
 1. **Submit**: the mail client (MUA) sends the message to its own server (MSA), authenticated, on port **587** (STARTTLS) or **465** (implicit TLS).
 2. **Look up**: the sending server (MTA) asks DNS for the **MX** records of the recipient domain, and takes the lowest preference number first.
 3. **Relay**: it connects to that server on port **25** and speaks SMTP: `EHLO`, `STARTTLS`, `MAIL FROM`, `RCPT TO`, `DATA`.

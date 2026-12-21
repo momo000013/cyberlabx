@@ -12,6 +12,9 @@ sources:
 
 ## The pipeline
 
+![siem pipeline diagram](../img/siem-pipeline.svg)
+
+
 1. **Collect**: agents, syslog, Windows Event Forwarding, cloud APIs send logs to the SIEM.
 2. **Parse and normalise**: each source has its own format; the SIEM maps fields (user, source IP, host, action) to a common schema.
 3. **Enrich**: add context such as threat intelligence, geolocation, asset owner, user department.

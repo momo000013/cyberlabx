@@ -15,6 +15,9 @@ sources:
 
 ## How a name is resolved
 
+![dns resolution diagram](../img/dns-resolution.svg)
+
+
 1. The application asks the OS for `www.example.com`.
 2. The OS checks its **local cache** and the **hosts file**.
 3. If not found, it asks its configured **resolver** (your DNS server or the ISP's).

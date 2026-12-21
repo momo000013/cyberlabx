@@ -13,6 +13,9 @@ sources:
 
 ## How it works
 
+![tcp handshake diagram](../img/tcp-handshake.svg)
+
+
 | | TCP | UDP |
 |---|---|---|
 | Connection | Yes, 3-way handshake (SYN, SYN-ACK, ACK) | No |

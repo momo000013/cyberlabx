@@ -12,6 +12,9 @@ sources:
 
 ## DORA: the four messages
 
+![dhcp dora diagram](../img/dhcp-dora.svg)
+
+
 | Step | Message | From → To | Ports |
 |---|---|---|---|
 | 1 | **D**iscover | Client → broadcast | UDP 68 → 67 |

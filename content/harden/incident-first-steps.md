@@ -12,6 +12,9 @@ sources:
 
 ## The first hour
 
+![incident first hour diagram](../img/incident-first-hour.svg)
+
+
 | # | Do | Why |
 |---|---|---|
 | 1 | **Isolate** affected machines: unplug network or isolate via EDR | Stops spread and data theft |

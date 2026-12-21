@@ -18,6 +18,9 @@ sources:
 
 ## The purple team loop
 
+![purple loop diagram](../img/purple-loop.svg)
+
+
 1. **Pick** a technique from ATT&CK that matters to you (look at what attackers use against your sector).
 2. **Run** it in the lab with a safe test (Atomic Red Team, Caldera, or the real tool).
 3. **Check** what the logs and the SIEM saw. Nothing? That is the finding.

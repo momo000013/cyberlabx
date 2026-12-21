@@ -13,6 +13,9 @@ sources:
 
 ## The three records
 
+![dmarc check diagram](../img/dmarc-check.svg)
+
+
 | | SPF | DKIM | DMARC |
 |---|---|---|---|
 | Question it answers | Is this server allowed to send for this domain? | Was the message signed by the domain and not changed? | Does the visible From domain match an SPF or DKIM pass, and what to do if not? |
