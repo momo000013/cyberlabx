@@ -151,3 +151,30 @@ if (tl) {
   go.addEventListener("click", run);
   dIn.addEventListener("keydown", e => { if (e.key === "Enter") run(); });
 })();
+
+// ---------- Save the page as a PNG cheat sheet (html2canvas, bundled locally) ----------
+(() => {
+  const btn = document.querySelector("[data-png]");
+  if (!btn) return;
+  const root = (document.currentScript && document.currentScript.src.replace(/site\.js.*$/, "")) ||
+               [...document.scripts].map(s => s.src).find(s => /site\.js/.test(s)).replace(/site\.js.*$/, "");
+  const load = () => new Promise((ok, ko) => {
+    if (window.html2canvas) return ok();
+    const s = document.createElement("script"); s.src = root + "vendor/html2canvas.min.js"; s.onload = ok; s.onerror = ko;
+    document.head.appendChild(s);
+  });
+  btn.addEventListener("click", async () => {
+    const art = document.querySelector("article");
+    btn.disabled = true; const label = btn.textContent; btn.textContent = "Rendering…";
+    try {
+      await load();
+      art.classList.add("capture");
+      const canvas = await html2canvas(art, { backgroundColor: "#0b1220", scale: 2, useCORS: true });
+      art.classList.remove("capture");
+      const a = document.createElement("a");
+      a.download = "cyberlabx-" + location.pathname.split("/").pop().replace(/\.html$/, "") + ".png";
+      a.href = canvas.toDataURL("image/png"); a.click();
+    } catch (e) { alert("Image export failed. Use Print / save as PDF instead."); }
+    art.classList.remove("capture"); btn.disabled = false; btn.textContent = label;
+  });
+})();

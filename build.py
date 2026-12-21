@@ -198,7 +198,8 @@ def build() -> None:
             art = (f'<div class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">{esc(sec["title"])}</a></div>'
                    f'<article><h1>{esc(meta.get("title", slug))}</h1>{tldr}{render_md(body)}'
                    f'<div class="sources"><h2 style="border:0">Sources</h2><ul>{src}</ul>{ver}</div>'
-                   f'<p><button class="btn" onclick="window.print()">Download cheat sheet (PDF)</button></p></article>')
+                   f'<p class="actions"><button class="btn" type="button" data-png>Save cheat sheet as image (PNG)</button> '
+                   f'<button class="btn" type="button" onclick="window.print()">Print / save as PDF</button></p></article>')
             (OUT / sid / f"{slug}.html").write_text(
                 page(f'{meta.get("title", slug)} · {CFG["name"]}', art, meta.get("summary", ""), "../", sid), encoding="utf-8")
             items.append({"slug": slug, "title": meta.get("title", slug), "summary": meta.get("summary", "")})

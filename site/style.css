@@ -110,3 +110,6 @@ article img{display:block;max-width:100%;height:auto;margin:16px 0;border-radius
 .res{border-top:1px solid var(--line);padding:10px 0}.res h4{margin:0 0 4px}
 .ok{color:var(--accent2)}.warn{color:var(--warn)}.bad{color:var(--danger)}
 .res pre{white-space:pre-wrap;word-break:break-all;font:13px var(--mono);color:var(--text);margin:4px 0}
+article.capture{padding:28px}
+article.capture .actions,article.capture .copy{display:none}
+article.capture::after{content:"cyberlabx.ch";display:block;text-align:right;font:13px var(--mono);color:var(--accent2);margin-top:14px}
