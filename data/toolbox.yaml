@@ -16,6 +16,7 @@ categories:
   respond: Response playbooks
   ch: Switzerland
   training: Training & labs
+  ai: AI security (test and protect AI apps)
 tools:
 - name: Exchange HealthChecker
   url: https://microsoft.github.io/CSS-Exchange/Diagnostics/HealthChecker/
@@ -1246,5 +1247,353 @@ tools:
   url: https://www.eve-ng.net/
   desc: Browser-based network emulation platform for multi-vendor labs.
   cat: network
+  team: blue
+  kind: tool
+- name: Citrix NetScaler IOC scanner
+  url: https://github.com/mandiant/citrix-ioc-scanner-cve-2023-3519
+  desc: Mandiant and Citrix script to look for indicators of compromise on NetScaler ADC and Gateway appliances.
+  cat: check
+  team: blue
+  kind: script
+- name: 'Microsoft guidance: out-of-band IIS update CVE-2026-105519'
+  url: https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519
+  desc: 'Official MSRC procedure for the December 2026 out-of-band IIS update: affected versions, patching order and mitigations.'
+  cat: check
+  team: blue
+  kind: guide
+- name: Assess-IIS-Dec2026 (read-only audit)
+  url: https://github.com/mr-r3b00t/CVE-2026-142748-CVE-2026-105519-IIS-audit
+  desc: 'Read-only PowerShell audit for CVE-2026-142748 (NemesIIS) and CVE-2026-105519: patch level, .NET builds, machine keys, config. Optional HTML/JSON report. Best first check.'
+  cat: check
+  team: blue
+  kind: script
+- name: IIS2heal (verify, hunt, remediate)
+  url: https://github.com/axoncs/IIS2heal
+  desc: 'Verify-* scripts check NemesIIS, IIS2Bleed and the access bypass; Find-IISCompromise hunts for post-exploitation. Remediate-* and Rotate-IISMachineKey change the server: lab first. Download and review rather than irm | iex.'
+  cat: check
+  team: blue
+  kind: script
+- name: 'Elastic: hunting NemesIIS post-exploitation'
+  url: https://www.elastic.co/security-labs/threat-command/nemesiis-post-exploitation-hunting-iis
+  desc: What attackers did after exploiting IIS in the wild, with indicators and hunting queries.
+  cat: dfir
+  team: blue
+  kind: guide
+- name: 'LogParser query: IIS exploitation attempts (Grzegorz Tworek)'
+  url: https://x.com/0gtweet/status/2131390956997943715
+  desc: 'Patch first, then list client IPs that requested winsxs paths in IIS logs: logparser.exe "SELECT DISTINCT c-ip FROM ''C:\inetpub\logs\*.log'' WHERE cs-uri-stem LIKE ''%%winsxs%%''" -i:IISW3C -recurse:-1 -o:CSV'
+  cat: dfir
+  team: blue
+  kind: reference
+- name: CISA Eviction Strategies Tool
+  url: https://www.cisa.gov/news-events/alerts/2025/07/30/eviction-strategies-tool-released
+  desc: Builds a containment and eviction plan from observed ATT&CK techniques, with MITRE countermeasures.
+  cat: respond
+  team: blue
+  kind: tool
+- name: garak
+  url: https://github.com/NVIDIA/garak
+  desc: 'LLM vulnerability scanner (NVIDIA): jailbreaks, prompt injection, data leakage.'
+  cat: ai
+  team: red
+  kind: tool
+- name: PyRIT
+  url: https://github.com/Azure/PyRIT
+  desc: Microsoft's red-teaming framework for generative AI systems.
+  cat: ai
+  team: red
+  kind: tool
+- name: promptfoo
+  url: https://github.com/promptfoo/promptfoo
+  desc: Test and red-team LLM apps and agents, also in CI.
+  cat: ai
+  team: purple
+  kind: tool
+- name: Inspect (UK AI Security Institute)
+  url: https://github.com/UKGovernmentBEIS/inspect_ai
+  desc: Evaluation framework used by AISI to test model safety and security.
+  cat: ai
+  team: purple
+  kind: tool
+- name: PurpleLlama · LlamaFirewall / Prompt Guard
+  url: https://github.com/meta-llama/PurpleLlama
+  desc: Meta's tools to detect prompt injection and secure LLM apps.
+  cat: ai
+  team: blue
+  kind: tool
+- name: LLM Guard
+  url: https://github.com/protectai/llm-guard
+  desc: 'Input/output scanners for LLM apps: injection, secrets, PII, toxicity.'
+  cat: ai
+  team: blue
+  kind: tool
+- name: NeMo Guardrails
+  url: https://github.com/NVIDIA/NeMo-Guardrails
+  desc: Programmable guardrails to keep LLM apps on safe paths.
+  cat: ai
+  team: blue
+  kind: tool
+- name: mcp-scan
+  url: https://github.com/invariantlabs-ai/mcp-scan
+  desc: Scans MCP servers and agent configs for tool poisoning and injection.
+  cat: ai
+  team: blue
+  kind: tool
+- name: ModelScan
+  url: https://github.com/protectai/modelscan
+  desc: Detects malicious code hidden in model files (pickle, H5, SavedModel).
+  cat: ai
+  team: blue
+  kind: tool
+- name: Giskard
+  url: https://github.com/Giskard-AI/giskard
+  desc: Open-source scanner for LLM and ML model weaknesses.
+  cat: ai
+  team: purple
+  kind: tool
+- name: Adversarial Robustness Toolbox
+  url: https://github.com/Trusted-AI/adversarial-robustness-toolbox
+  desc: Library to attack and defend ML models (evasion, poisoning, extraction).
+  cat: ai
+  team: purple
+  kind: tool
+- name: Counterfit
+  url: https://github.com/Azure/counterfit
+  desc: Microsoft CLI to assess ML model security.
+  cat: ai
+  team: red
+  kind: tool
+- name: Gandalf (Lakera)
+  url: https://gandalf.lakera.ai/
+  desc: 'Prompt-injection training game: learn by breaking an LLM''s defences.'
+  cat: ai
+  team: purple
+  kind: tool
+- name: Microsoft AI Red Team
+  url: https://learn.microsoft.com/en-us/security/ai-red-team/
+  desc: 'How Microsoft red-teams AI: methods, lessons and resources.'
+  cat: ai
+  team: purple
+  kind: tool
+- name: Agentic Radar
+  url: https://github.com/splx-ai/agentic-radar
+  desc: Maps the tools, agents and data flows of agentic apps and flags risky ones.
+  cat: ai
+  team: blue
+  kind: tool
+- name: ps-fuzz (Prompt Fuzzer)
+  url: https://github.com/prompt-security/ps-fuzz
+  desc: Fuzzes your system prompt against dozens of injection and jailbreak attacks.
+  cat: ai
+  team: red
+  kind: tool
+- name: Vigil
+  url: https://github.com/deadbits/vigil-llm
+  desc: Detects prompt injection and jailbreak attempts in LLM inputs.
+  cat: ai
+  team: blue
+  kind: tool
+- name: Microsoft Presidio
+  url: https://github.com/microsoft/presidio
+  desc: Finds and masks personal data before it reaches an LLM.
+  cat: ai
+  team: blue
+  kind: tool
+- name: HarmBench
+  url: https://github.com/centerforaisafety/HarmBench
+  desc: Standard benchmark to evaluate automated red-teaming and model refusals.
+  cat: ai
+  team: purple
+  kind: tool
+- name: MITRE ATLAS Arsenal
+  url: https://github.com/mitre-atlas/arsenal
+  desc: CALDERA plugin that emulates ATLAS attacks on AI systems.
+  cat: ai
+  team: red
+  kind: tool
+- name: Damn Vulnerable LLM Agent
+  url: https://github.com/WithSecureLabs/damn-vulnerable-llm-agent
+  desc: Deliberately vulnerable agent to practise prompt-injection attacks (WithSecure).
+  cat: ai
+  team: red
+  kind: tool
+- name: AI Goat
+  url: https://github.com/orcasecurity-research/AIGoat
+  desc: Vulnerable AI infrastructure lab mapped to the OWASP ML Top 10.
+  cat: ai
+  team: red
+  kind: tool
+- name: DeepTeam
+  url: https://github.com/confident-ai/deepteam
+  desc: Open-source red-teaming framework covering 40+ LLM vulnerabilities and attack methods.
+  cat: ai
+  team: red
+  kind: tool
+- name: LLMFuzzer
+  url: https://github.com/mnns/LLMFuzzer
+  desc: Fuzzing framework for LLM APIs and integrations.
+  cat: ai
+  team: red
+  kind: tool
+- name: Rebuff
+  url: https://github.com/protectai/rebuff
+  desc: Self-hardening prompt-injection detector (heuristics, LLM check, canary tokens).
+  cat: ai
+  team: blue
+  kind: tool
+- name: Fickling
+  url: https://github.com/trailofbits/fickling
+  desc: Trail of Bits tool to decompile and audit Python pickle files used for models.
+  cat: ai
+  team: blue
+  kind: tool
+- name: Picklescan
+  url: https://github.com/mmaitre314/picklescan
+  desc: Scans pickle model files (Hugging Face, PyTorch) for dangerous imports.
+  cat: ai
+  team: blue
+  kind: tool
+- name: Azure AI Content Safety · Prompt Shields
+  url: https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/jailbreak-detection
+  desc: Microsoft service that detects direct and indirect prompt injection.
+  cat: ai
+  team: blue
+  kind: tool
+- name: Google Model Armor
+  url: https://cloud.google.com/security-command-center/docs/model-armor-overview
+  desc: 'Google Cloud filter for prompts and responses: injection, data leaks, harmful content.'
+  cat: ai
+  team: blue
+  kind: tool
+- name: Amazon Bedrock Guardrails
+  url: https://aws.amazon.com/bedrock/guardrails/
+  desc: AWS guardrails for prompt attacks, sensitive data and denied topics.
+  cat: ai
+  team: blue
+  kind: tool
+- name: PortSwigger · LLM attacks labs
+  url: https://portswigger.net/web-security/llm-attacks
+  desc: Free hands-on labs on attacking LLM-integrated web apps.
+  cat: ai
+  team: purple
+  kind: tool
+- name: Crucible (Dreadnode)
+  url: https://crucible.dreadnode.io/
+  desc: 'AI hacking challenges: prompt injection, model evasion, data extraction.'
+  cat: ai
+  team: purple
+  kind: tool
+- name: Spikee (WithSecure)
+  url: https://github.com/WithSecureLabs/spikee
+  desc: Prompt-injection test kit for LLM apps and pipelines, with reusable datasets.
+  cat: ai
+  team: red
+  kind: tool
+- name: promptmap
+  url: https://github.com/utkusen/promptmap
+  desc: Automated prompt-injection scanner for your own LLM applications.
+  cat: ai
+  team: red
+  kind: tool
+- name: Agentic Security
+  url: https://github.com/msoedov/agentic_security
+  desc: Open-source vulnerability scanner for LLM and agent endpoints (jailbreak, fuzzing).
+  cat: ai
+  team: red
+  kind: tool
+- name: Cisco MCP Scanner
+  url: https://github.com/cisco-ai-defense/mcp-scanner
+  desc: Scans MCP servers and tools for poisoning, hidden instructions and risky capabilities.
+  cat: ai
+  team: blue
+  kind: tool
+- name: OWASP Top 10 for Agentic Applications
+  url: https://genai.owasp.org/
+  desc: 'OWASP GenAI project: Top 10 for LLMs and for agentic applications, with mitigations.'
+  cat: ai
+  team: blue
+  kind: tool
+- name: AgentDojo (ETH Zurich)
+  url: https://github.com/ethz-spylab/agentdojo
+  desc: Benchmark of prompt-injection attacks and defences on AI agents that use tools (e-mail, bank, travel).
+  cat: ai
+  team: purple
+  kind: tool
+- name: NIST Dioptra
+  url: https://github.com/usnistgov/dioptra
+  desc: NIST test platform to measure how AI models resist attacks, with reproducible experiments.
+  cat: ai
+  team: purple
+  kind: tool
+- name: OWASP AI Testing Guide
+  url: https://github.com/OWASP/www-project-ai-testing-guide
+  desc: OWASP method to test the security of AI systems, step by step.
+  cat: ai
+  team: purple
+  kind: tool
+- name: Damn Vulnerable MCP Server
+  url: https://github.com/harishsg993010/damn-vulnerable-MCP-server
+  desc: Deliberately vulnerable MCP server to practise tool poisoning and agent attacks.
+  cat: ai
+  team: purple
+  kind: tool
+- name: Guardrails AI
+  url: https://github.com/guardrails-ai/guardrails
+  desc: Validates LLM inputs and outputs (injection, PII, toxic content) with ready-made checks.
+  cat: ai
+  team: blue
+  kind: tool
+- name: Invariant Guardrails
+  url: https://github.com/invariantlabs-ai/invariant
+  desc: Rule-based guardrails for agents and MCP tool calls (data flows, secrets, dangerous actions).
+  cat: ai
+  team: blue
+  kind: tool
+- name: FuzzyAI (CyberArk)
+  url: https://github.com/cyberark/FuzzyAI
+  desc: Automated LLM fuzzer to find jailbreaks in your own models and apps.
+  cat: ai
+  team: red
+  kind: tool
+- name: BrokenHill (Bishop Fox)
+  url: https://github.com/BishopFox/BrokenHill
+  desc: Generates adversarial jailbreak prompts (GCG attack) against open-weight models.
+  cat: ai
+  team: red
+  kind: tool
+- name: ARES (IBM)
+  url: https://github.com/IBM/ares
+  desc: IBM framework to run automated red-team scenarios against AI apps and agents.
+  cat: ai
+  team: red
+  kind: tool
+- name: AI-Infra-Guard (Tencent)
+  url: https://github.com/Tencent/AI-Infra-Guard
+  desc: Scans AI services, MCP servers and agent skills for known CVEs and risks, and tests models against jailbreaks.
+  cat: ai
+  team: purple
+  kind: tool
+- name: SingGuard-NSFA (Ant Group)
+  url: https://github.com/inclusionAI/SingGuard-NSFA
+  desc: Guardrail models that check agent prompts, tool calls and answers against 185 risk types, in real time.
+  cat: ai
+  team: blue
+  kind: tool
+- name: OpenAI Guardrails (OpenAI)
+  url: https://github.com/openai/openai-guardrails-python
+  desc: 'Wraps your LLM calls with configurable checks on inputs and outputs: jailbreak, PII, off-topic and hallucination.'
+  cat: ai
+  team: blue
+  kind: tool
+- name: Sage (Gen Digital)
+  url: https://github.com/avast/sage
+  desc: Checks the shell commands, URL fetches and file writes of your AI agents and blocks malware, phishing and supply-chain threats.
+  cat: ai
+  team: blue
+  kind: tool
+- name: OpenGuardrails
+  url: https://github.com/openguardrails/openguardrails
+  desc: Write one policy and enforce it on the inputs, outputs and tool calls of your AI agents.
+  cat: ai
   team: blue
   kind: tool
