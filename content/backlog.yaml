@@ -1,0 +1,54 @@
+# Backlog for the daily writer. The scheduled task takes the first 2 items with status: todo,
+# writes them, and sets status: done. Add new topics at the end. Never internal or company topics.
+# section: learn | commands | troubleshoot | harden | tools | links | scripts
+items:
+  - {section: learn, slug: ipv6-basics, title: "IPv6 basics: addresses, SLAAC, DHCPv6", status: todo}
+  - {section: commands, slug: proxmox-cli, title: "Proxmox VE CLI (qm, pct, pvecm, pvesm)", status: todo}
+  - {section: harden, slug: adcs-hardening, title: "AD CS hardening (ESC1 to ESC8)", status: todo}
+  - {section: troubleshoot, slug: ad-replication, title: "AD replication problems", status: todo}
+  - {section: learn, slug: pki-adcs, title: "PKI and Active Directory Certificate Services", status: todo}
+  - {section: scripts, slug: Get-ClxAdcsTemplateAudit, title: "Audit AD CS certificate templates", status: todo}
+  - {section: learn, slug: windows-laps, title: "Windows LAPS in practice", status: todo}
+  - {section: commands, slug: hyper-v-powershell, title: "Hyper-V PowerShell", status: todo}
+  - {section: harden, slug: sysmon, title: "Sysmon: deploy and tune", status: todo}
+  - {section: troubleshoot, slug: gpo-not-applying, title: "GPO not applying", status: todo}
+  - {section: learn, slug: entra-connect, title: "Entra Connect Sync and Cloud Sync", status: todo}
+  - {section: scripts, slug: Get-ClxLapsReport, title: "Report Windows LAPS coverage", status: todo}
+  - {section: learn, slug: routing-ospf-bgp, title: "OSPF and BGP in a nutshell", status: todo}
+  - {section: commands, slug: microsoft-graph-powershell, title: "Microsoft Graph PowerShell for admins", status: todo}
+  - {section: harden, slug: exchange-hardening, title: "Exchange Server hardening", status: todo}
+  - {section: troubleshoot, slug: kerberos-troubleshooting, title: "Kerberos errors", status: todo}
+  - {section: learn, slug: wifi-8021x, title: "Wi-Fi and 802.1X with NPS / RADIUS", status: todo}
+  - {section: scripts, slug: Get-ClxDfsrHealth, title: "DFS-R replication health", status: todo}
+  - {section: learn, slug: intune-basics, title: "Intune basics", status: todo}
+  - {section: commands, slug: nmap, title: "Nmap cheat sheet", status: todo}
+  - {section: harden, slug: m365-baseline, title: "Microsoft 365 security baseline", status: todo}
+  - {section: troubleshoot, slug: exchange-certificates, title: "Exchange certificate problems", status: todo}
+  - {section: learn, slug: defender-for-endpoint, title: "Microsoft Defender for Endpoint basics", status: todo}
+  - {section: scripts, slug: Get-ClxHyperVReport, title: "Hyper-V hosts and VMs report", status: todo}
+  - {section: learn, slug: failover-clustering, title: "Windows Failover Clustering", status: todo}
+  - {section: commands, slug: openssl, title: "OpenSSL cheat sheet", status: todo}
+  - {section: harden, slug: sigma-rules, title: "Sigma rules: write and convert", status: todo}
+  - {section: troubleshoot, slug: mail-queue, title: "Exchange mail stuck in queues", status: todo}
+  - {section: learn, slug: dfs-namespaces, title: "DFS Namespaces and Replication", status: todo}
+  - {section: scripts, slug: clx-proxmox-report, title: "Proxmox VE report through the API (bash)", status: todo}
+  - {section: learn, slug: ceph-basics, title: "Ceph basics for Proxmox", status: todo}
+  - {section: commands, slug: tshark-tcpdump, title: "tcpdump and tshark", status: todo}
+  - {section: harden, slug: ransomware-response, title: "Ransomware: first 24 hours", status: todo}
+  - {section: troubleshoot, slug: esxi-psod, title: "ESXi purple screen (PSOD)", status: todo}
+  - {section: learn, slug: kubernetes-basics, title: "Kubernetes basics for sysadmins", status: todo}
+  - {section: scripts, slug: Get-ClxM365MfaStatus, title: "Microsoft 365 MFA and sign-in methods report (Graph)", status: todo}
+  - {section: learn, slug: proxmox-ve, title: "Proxmox VE in detail", status: todo}
+  - {section: commands, slug: git-basics, title: "Git for admins", status: todo}
+  - {section: harden, slug: phishing-analysis, title: "Analyse a suspicious email", status: todo}
+  - {section: troubleshoot, slug: proxmox-cluster, title: "Proxmox cluster and quorum problems", status: todo}
+  - {section: learn, slug: backup-321, title: "Backup strategy: 3-2-1-1-0 and immutability", status: todo}
+  - {section: commands, slug: fortinet-cli, title: "FortiGate CLI", status: todo}
+  - {section: harden, slug: windows-server-baseline, title: "Windows Server security baseline", status: todo}
+  - {section: troubleshoot, slug: windows-update-errors, title: "Windows Update errors", status: todo}
+  - {section: learn, slug: rds-architecture, title: "Remote Desktop Services architecture", status: todo}
+  - {section: scripts, slug: Get-ClxCertificateTemplateUsage, title: "Certificates issued by an internal CA, expiring soon", status: todo}
+  - {section: learn, slug: siem-wazuh, title: "Wazuh as an open-source SIEM", status: todo}
+  - {section: commands, slug: docker-cli, title: "Docker CLI", status: todo}
+  - {section: harden, slug: linux-hardening, title: "Linux server hardening", status: todo}
+  - {section: troubleshoot, slug: rds-issues, title: "RDS session problems", status: todo}
