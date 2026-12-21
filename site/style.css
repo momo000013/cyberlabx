@@ -103,3 +103,10 @@ code{font-family:var(--mono);background:var(--card2);padding:1px 5px;border-radi
 .tag.script{background:#a78bfa}
 .sister{margin-top:8px;font-size:13px}
 article img{display:block;max-width:100%;height:auto;margin:16px 0;border-radius:14px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0}
+.row2{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row2 .tq{flex:1;min-width:200px;margin:0}
+.kv{display:grid;grid-template-columns:200px 1fr;gap:6px 14px;margin-top:12px;font-size:15px}
+.kv div:nth-child(odd){color:var(--muted)}.kv div:nth-child(even){font-family:var(--mono);color:var(--accent2)}
+.res{border-top:1px solid var(--line);padding:10px 0}.res h4{margin:0 0 4px}
+.ok{color:var(--accent2)}.warn{color:var(--warn)}.bad{color:var(--danger)}
+.res pre{white-space:pre-wrap;word-break:break-all;font:13px var(--mono);color:var(--text);margin:4px 0}

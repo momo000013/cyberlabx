@@ -216,6 +216,17 @@ def build() -> None:
         (OUT / sid / "index.html").write_text(page(f'{sec["title"]} · {CFG["name"]}', body, sec["desc"], "../", sid), encoding="utf-8")
 
     ntools = toolbox(index)
+    # Data for the online tools: tables of the ports and event ID pages as JSON
+    for src, dst in (("tools/ports.md", "ports.json"), ("harden/event-ids.md", "events.json")):
+        rows = []
+        for tbl in re.findall(r"((?:^\|.*\|\s*\n)+)", read(ROOT / "content" / src)[1], re.M):
+            lines = [l.strip().strip("|").split("|") for l in tbl.strip().splitlines()]
+            hdr = [h.strip() for h in lines[0]]
+            for cells in lines[2:]:
+                cells = [c.strip().replace("**", "").replace("`", "") for c in cells]
+                if cells and re.match(r"^\d", cells[0]):
+                    rows.append(dict(zip(hdr, cells)))
+        (OUT / dst).write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
     tiles = "".join(f'<a class="tile" href="{s["id"]}/index.html"><h3>{esc(s["title"])}</h3><p>{esc(s["desc"])}</p>'
                     f'<div class="n">{planned[s["id"]]} page(s)</div></a>' for s in CFG["sections"])
     home = (f'<section class="hero"><h1>Cyber<span>LabX</span></h1><p>{esc(CFG["tagline"])}</p>'

@@ -46,3 +46,108 @@ if (tl) {
   tq.addEventListener("input", apply);
   apply();
 }
+
+// ---------- Subnet calculator ----------
+(() => {
+  const inp = document.getElementById("sn-in"), out = document.getElementById("sn-out");
+  if (!inp) return;
+  const toInt = s => s.split(".").reduce((a, o) => (a << 8) + (+o), 0) >>> 0;
+  const toIp = n => [24, 16, 8, 0].map(s => (n >>> s) & 255).join(".");
+  const validIp = s => /^(\d{1,3}\.){3}\d{1,3}$/.test(s) && s.split(".").every(o => +o <= 255);
+  const calc = () => {
+    const v = inp.value.trim().replace(/\s+/g, " ");
+    let ip, pfx, m;
+    if ((m = v.match(/^([\d.]+)\s*\/\s*(\d{1,2})$/))) { ip = m[1]; pfx = +m[2]; }
+    else if ((m = v.match(/^([\d.]+) ([\d.]+)$/)) && validIp(m[2])) {
+      ip = m[1]; const mk = toInt(m[2]); const bits = mk.toString(2).padStart(32, "0");
+      if (!/^1*0*$/.test(bits)) { out.innerHTML = '<p class="bad">Invalid mask: ones must be contiguous.</p>'; return; }
+      pfx = (bits.match(/1/g) || []).length;
+    } else { out.innerHTML = '<p class="meta">Format: 10.10.1.77/27 or 10.10.1.77 255.255.255.224</p>'; return; }
+    if (!validIp(ip) || pfx > 32) { out.innerHTML = '<p class="bad">Invalid address or prefix.</p>'; return; }
+    const a = toInt(ip), mask = pfx === 0 ? 0 : (0xFFFFFFFF << (32 - pfx)) >>> 0;
+    const net = (a & mask) >>> 0, bc = (net | (~mask >>> 0)) >>> 0, size = 2 ** (32 - pfx);
+    let first, last, hosts;
+    if (pfx === 32) { first = last = net; hosts = 1; }
+    else if (pfx === 31) { first = net; last = bc; hosts = 2; }
+    else { first = net + 1; last = bc - 1; hosts = size - 2; }
+    const o1 = a >>> 24, o2 = (a >>> 16) & 255;
+    const type = o1 === 10 || (o1 === 172 && o2 >= 16 && o2 <= 31) || (o1 === 192 && o2 === 168) ? "Private (RFC 1918)"
+      : o1 === 127 ? "Loopback" : (o1 === 169 && o2 === 254) ? "Link-local (APIPA)" : (o1 === 100 && o2 >= 64 && o2 <= 127) ? "Shared / CGNAT (100.64/10)"
+      : o1 >= 224 && o1 <= 239 ? "Multicast" : "Public";
+    const rows = [["Network", `${toIp(net)}/${pfx}`], ["Mask", toIp(mask)], ["Wildcard", toIp(~mask >>> 0)], ["Broadcast", pfx >= 31 ? "none" : toIp(bc)],
+      ["First host", toIp(first)], ["Last host", toIp(last)], ["Usable hosts", hosts.toLocaleString("en")], ["Total addresses", size.toLocaleString("en")], ["Address type", type]];
+    out.innerHTML = '<div class="kv">' + rows.map(([k, v]) => `<div>${k}</div><div>${v}</div>`).join("") + "</div>";
+  };
+  inp.addEventListener("input", calc); calc();
+})();
+
+// ---------- Port lookup and Event ID decoder (data built from the site's tables) ----------
+(() => {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const setup = (inId, outId, url, render) => {
+    const inp = document.getElementById(inId), out = document.getElementById(outId);
+    if (!inp) return;
+    let data = [];
+    fetch(url).then(r => r.json()).then(j => { data = j; show(); }).catch(() => (out.innerHTML = '<p class="bad">Data could not be loaded.</p>'));
+    const show = () => {
+      const q = inp.value.trim().toLowerCase();
+      const hits = data.filter(r => !q || Object.values(r).join(" ").toLowerCase().includes(q)).slice(0, 40);
+      out.innerHTML = hits.length ? hits.map(render).join("") : '<p class="meta">No match.</p>';
+    };
+    inp.addEventListener("input", show);
+  };
+  setup("pt-in", "pt-out", "../ports.json", r => `<div class="item"><b>${esc(r.Port)} ${esc(r.Proto)}</b> · ${esc(r.Service)}<p>${esc(r["Notes and risk if exposed"] || "")}</p></div>`);
+  setup("ev-in", "ev-out", "../events.json", r => `<div class="item"><b>${esc(r.ID)}</b> ${r.Log ? "· " + esc(r.Log) : ""} · ${esc(r.Event)}<p>${esc(r["Watch for"] || "")}</p></div>`);
+})();
+
+// ---------- Email security checker (DNS over HTTPS, Cloudflare JSON API) ----------
+(() => {
+  const go = document.getElementById("mt-go");
+  if (!go) return;
+  const out = document.getElementById("mt-out"), dIn = document.getElementById("mt-domain"), sIn = document.getElementById("mt-sel");
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const q = async (name, type) => {
+    const r = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(name)}&type=${type}`, { headers: { accept: "application/dns-json" } });
+    const j = await r.json();
+    return (j.Answer || []).filter(a => a.type === { TXT: 16, MX: 15 }[type]).map(a => a.data.replace(/^"|"$/g, "").replace(/" "/g, ""));
+  };
+  const block = (title, cls, verdict, records) =>
+    `<div class="res"><h4>${title} <span class="${cls}">${verdict}</span></h4>${records.map(r => `<pre>${esc(r)}</pre>`).join("")}</div>`;
+  const run = async () => {
+    const d = dIn.value.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+    if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(d)) { out.innerHTML = '<p class="bad">Enter a domain like example.com</p>'; return; }
+    out.innerHTML = '<p class="meta">Checking…</p>';
+    try {
+      const [mx, txt, dmarc, sts] = await Promise.all([q(d, "MX"), q(d, "TXT"), q("_dmarc." + d, "TXT"), q("_mta-sts." + d, "TXT")]);
+      let h = "";
+      h += mx.length ? block("MX", "ok", "found", mx) : block("MX", "warn", "none: this domain does not receive mail", []);
+      const spf = txt.filter(t => /^v=spf1/i.test(t));
+      if (!spf.length) h += block("SPF", "bad", "missing", []);
+      else if (spf.length > 1) h += block("SPF", "bad", "more than one SPF record = permanent error", spf);
+      else {
+        const s = spf[0], n = (s.match(/\b(include:|a\b|a:|mx\b|mx:|ptr|exists:|redirect=)/gi) || []).length;
+        const end = (s.match(/[-~?+]all\b/) || ["(no all)"])[0];
+        const cls = end === "-all" || end === "~all" ? (n > 10 ? "bad" : "ok") : "warn";
+        h += block("SPF", cls, `ends with ${end}, ${n} top-level DNS lookup(s)${n > 10 ? " — over the limit of 10" : ""}`, spf);
+      }
+      const dm = dmarc.filter(t => /^v=DMARC1/i.test(t));
+      if (!dm.length) h += block("DMARC", "bad", "missing", []);
+      else {
+        const p = ((dm[0].match(/\bp=(\w+)/i) || [])[1] || "?").toLowerCase(), rua = /\brua=/i.test(dm[0]);
+        const cls = p === "reject" || p === "quarantine" ? "ok" : "warn";
+        h += block("DMARC", cls, `policy p=${p}${rua ? ", reports enabled" : ", no rua reports"}`, dm);
+      }
+      const sel = sIn.value.trim();
+      if (sel) {
+        const dk = (await q(`${sel}._domainkey.${d}`, "TXT")).filter(t => /p=/.test(t));
+        h += dk.length ? block(`DKIM (${esc(sel)})`, "ok", "key found", dk.map(k => k.length > 140 ? k.slice(0, 140) + "…" : k))
+                       : block(`DKIM (${esc(sel)})`, "warn", "no key for this selector", []);
+      } else h += block("DKIM", "meta", "enter a selector to check (common: selector1, selector2, google, s1, k1)", []);
+      const st = sts.filter(t => /^v=STSv1/i.test(t));
+      h += st.length ? block("MTA-STS", "ok", "record found", st) : block("MTA-STS", "meta", "not published (optional)", []);
+      out.innerHTML = h;
+    } catch (e) { out.innerHTML = '<p class="bad">DNS query failed. Check your connection and try again.</p>'; }
+  };
+  go.addEventListener("click", run);
+  dIn.addEventListener("keydown", e => { if (e.key === "Enter") run(); });
+})();

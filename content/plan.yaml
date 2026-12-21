@@ -55,6 +55,10 @@ harden:
   - {slug: attack-detect, title: Attack then detect (purple team)}
   - {slug: incident-first-steps, title: Incident response first steps}
 tools:
+  - {slug: subnet-calculator, title: Subnet calculator}
+  - {slug: email-security-check, title: Email security checker}
+  - {slug: port-lookup, title: Port lookup}
+  - {slug: event-id-decoder, title: Windows Event ID decoder}
   - {slug: ports, title: Ports and protocols table}
   - {slug: search-engines, title: Security search engines}
 training:
