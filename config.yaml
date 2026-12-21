@@ -4,7 +4,7 @@ url: https://cyberlabx.ch
 contact: contact@cyberlabx.ch
 
 # true = the public site shows only the "Under construction" page
-construction: true
+construction: false
 
 # Order = order on the home page and in the menu
 sections:
