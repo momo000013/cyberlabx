@@ -56,8 +56,6 @@ harden:
   - {slug: incident-first-steps, title: Incident response first steps}
 tools:
   - {slug: ports, title: Ports and protocols table}
-  - {slug: network-tools, title: Network tools}
-  - {slug: security-tools, title: Security tools}
   - {slug: search-engines, title: Security search engines}
 training:
   - {slug: free-training, title: Free training sites}
