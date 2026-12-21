@@ -225,6 +225,104 @@ Write-Host "Get-ClxOldSnapshots.ps1 (PowerCLI)"
 }
 
 # ---------------------------------------------------------------------------
+Write-Host "Find-ClxAdObject.ps1"
+& {
+    function Import-Module { }
+    function Get-ADObject { param($LDAPFilter, $Properties, $SearchBase) $global:clxFilter = $LDAPFilter }
+    & "$ps/Find-ClxAdObject.ps1" -Text 'a*b(c)\d' -OutFile (New-TempCsv) *> $null
+    Assert ($global:clxFilter -like '*(sAMAccountName=*a\2ab\28c\29\5cd*)*') "search text is LDAP-escaped (RFC 4515)"
+    Assert ($global:clxFilter -notlike '*a*b(c)*') "raw special characters never reach the filter"
+}
+
+# ---------------------------------------------------------------------------
+Write-Host "New-ClxPassword.ps1"
+& {
+    $pw = @(& "$ps/New-ClxPassword.ps1" -Length 24 -Count 50 6> $null)
+    Assert ($pw.Count -eq 50) "50 passwords generated"
+    Assert (-not ($pw | Where-Object { $_.Length -ne 24 })) "every password has the requested length"
+    Assert (-not ($pw | Where-Object { $_ -cnotmatch '[a-z]' -or $_ -cnotmatch '[A-Z]' -or $_ -notmatch '\d' -or $_ -notmatch '[^A-Za-z0-9]' })) "each has lower, upper, digit and symbol"
+    Assert (-not ($pw | Where-Object { $_ -cmatch '[0O1lI|]' })) "no ambiguous characters by default"
+    Assert (@($pw | Select-Object -Unique).Count -eq 50) "no repeats"
+}
+
+# ---------------------------------------------------------------------------
+Write-Host "Compare-ClxFolders.ps1"
+& {
+    $a = Join-Path ([IO.Path]::GetTempPath()) ("clx-a-" + [guid]::NewGuid()); $b = Join-Path ([IO.Path]::GetTempPath()) ("clx-b-" + [guid]::NewGuid())
+    New-Item -ItemType Directory $a, $b, "$a/sub", "$b/sub" | Out-Null
+    'same' | Set-Content "$a/same.txt"; 'same' | Set-Content "$b/same.txt"
+    'v1'   | Set-Content "$a/sub/changed.txt"; 'v2' | Set-Content "$b/sub/changed.txt"
+    'x'    | Set-Content "$a/only-ref.txt"; 'y' | Set-Content "$b/only-target.txt"
+    $csv = New-TempCsv
+    & "$ps/Compare-ClxFolders.ps1" -Reference $a -Target $b -OutFile $csv *> $null
+    $r = @(Import-Csv $csv)
+    Assert ($r.Count -eq 3) "identical files are hidden"
+    Assert (($r | Where-Object State -eq 'Different').File -match 'changed\.txt$') "changed file detected by hash"
+    Assert (($r | Where-Object State -eq 'Missing').File -eq 'only-ref.txt') "missing file detected"
+    Assert (($r | Where-Object State -eq 'Extra').File -eq 'only-target.txt') "extra file detected"
+    Remove-Item $a, $b -Recurse -Force
+}
+
+# ---------------------------------------------------------------------------
+Write-Host "Find-ClxDuplicateFiles.ps1"
+& {
+    $d = Join-Path ([IO.Path]::GetTempPath()) ("clx-dup-" + [guid]::NewGuid()); New-Item -ItemType Directory $d, "$d/x" | Out-Null
+    $blob = 'A' * 2048
+    $blob | Set-Content "$d/one.bin" -NoNewline; $blob | Set-Content "$d/x/two.bin" -NoNewline
+    ('B' * 2048) | Set-Content "$d/same-size-other.bin" -NoNewline
+    $csv = New-TempCsv
+    & "$ps/Find-ClxDuplicateFiles.ps1" -Path $d -MinSizeKB 1 -OutFile $csv *> $null
+    $r = @(Import-Csv $csv)
+    Assert ($r.Count -eq 2 -and @($r.Group | Select-Object -Unique).Count -eq 1) "one set of two identical files"
+    Assert (-not ($r.Path -match 'same-size-other')) "same size but different content is not a duplicate"
+    Remove-Item $d -Recurse -Force
+}
+
+# ---------------------------------------------------------------------------
+Write-Host "Export-ClxServerLists.ps1"
+& {
+    $d = Join-Path ([IO.Path]::GetTempPath()) ("clx-sl-" + [guid]::NewGuid()); New-Item -ItemType Directory $d | Out-Null
+    @'
+Name,Environment,Application,Retired
+clx-ex01,PROD,Mail,no
+CLX-EX02 ,PROD,Mail,no
+clx-sql01,PROD,ERP,no
+clx-test01,TEST,ERP,no
+clx-old01,PROD,ERP,yes
+'@ | Set-Content "$d/inv.csv"
+    & "$ps/Export-ClxServerLists.ps1" -Csv "$d/inv.csv" -OutFolder "$d/servers" -Confirm:$false *> $null
+    $all = Get-Content "$d/servers/all.txt"
+    Assert ($all.Count -eq 4) "retired servers are skipped"
+    Assert ('CLX-EX02' -in $all) "names are trimmed and upper-cased"
+    Assert ((Get-Content "$d/servers/PROD/Mail/servers.txt").Count -eq 2) "one list per environment and application"
+    Assert ((Get-Content "$d/servers/PROD/servers.txt").Count -eq 3) "one list per environment"
+    Remove-Item $d -Recurse -Force
+}
+
+# ---------------------------------------------------------------------------
+Write-Host "Get-ClxLogonEvents.ps1"
+& {
+    function New-Evt($id, $data) {
+        $x = '<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event"><EventData>' +
+             (($data.GetEnumerator() | ForEach-Object { "<Data Name=""$($_.Key)"">$($_.Value)</Data>" }) -join '') + '</EventData></Event>'
+        $o = [pscustomobject]@{ Id = $id; TimeCreated = Get-Date }
+        $o | Add-Member ScriptMethod ToXml ([scriptblock]::Create("'$x'")) -PassThru
+    }
+    function Get-WinEvent { param($ComputerName, $MaxEvents, $ErrorAction, $FilterHashtable)
+        New-Evt 4625 @{ TargetUserName = 'j.doe'; TargetDomainName = 'CLX'; LogonType = 3; IpAddress = '10.10.5.9'; SubStatus = '0xc000006a'; Status = '0xc000006d' }
+        New-Evt 4624 @{ TargetUserName = 'CLX-EX01$'; TargetDomainName = 'CLX'; LogonType = 3; IpAddress = '10.10.1.2' }
+        New-Evt 4624 @{ TargetUserName = 'clx.admin'; TargetDomainName = 'CLX'; LogonType = 10; IpAddress = '10.10.5.20' } }
+    $csv = New-TempCsv
+    & "$ps/Get-ClxLogonEvents.ps1" -ComputerName CLX-DC01 -OutFile $csv *> $null
+    $r = @(Import-Csv $csv)
+    Assert ($r.Count -eq 2) "machine accounts are left out"
+    Assert (($r | Where-Object Result -eq 'Failed').Reason -eq 'Wrong password (0xc000006a)') "4625 sub-status is translated"
+    $csv2 = New-TempCsv
+    & "$ps/Get-ClxLogonEvents.ps1" -ComputerName CLX-DC01 -LogonType 10 -OutFile $csv2 *> $null
+    Assert (@(Import-Csv $csv2).Count -eq 1) "-LogonType 10 keeps only RDP logons"
+}
+
+# ---------------------------------------------------------------------------
 Write-Host ""
 if ($failed) { Write-Host "$failed test(s) failed" -ForegroundColor Red; exit 1 }
 Write-Host "All tests passed" -ForegroundColor Green

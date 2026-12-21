@@ -58,6 +58,7 @@ harden:
   - ssh-hardening
   - sophos-xgs-hardening
   - sql-hardening
+  - script-credentials
 troubleshoot:
   Network:
   - network-troubleshooting
@@ -86,25 +87,78 @@ training:
   - labs
 scripts:
   Active Directory:
+  - get-clxadinfrastructure
+  - find-clxadobject
+  - get-clxaduserlogoninfo
+  - get-clxaduserchanges
   - get-clxinactiveadusers
-  - get-clxprivilegedgroupmembers
   - get-clxadaccounthygiene
+  - get-clxgroupmembersrecursive
+  - get-clxprivilegedgroupmembers
+  - find-clxcomputersnotingroups
+  - get-clxgpolinks
+  Security:
+  - get-clxkevreport
+  - get-clxadspninventory
+  - get-clxkrbtgtstatus
+  - get-clxntlmusage
+  - get-clxlogonevents
+  - test-clxsecurebootcertificates
+  - get-clxnetconnections
+  - get-clxscheduledtaskreport
+  - new-clxpassword
   Exchange:
+  - test-clxexchangehealth
+  - search-clxmessagetracking
   - get-clxmailboxsizes
   - get-clxmailboxpermissionaudit
   - get-clxmailforwardingaudit
+  - find-clxpstfiles
   Windows servers:
+  - get-clxserverbaseline
+  - get-clxpatchstatus
+  - get-clxsoftwareinventory
   - get-clxlocaladmins
-  - get-clxexpiringcertificates
-  - get-clxdiskspace
   - get-clxstoppedautoservices
+  - get-clxexpiringcertificates
+  - get-clxslowlogons
+  - get-clxstaleuserprofiles
+  - set-clxcodesignature
+  Files and shares:
+  - get-clxdiskspace
+  - get-clxlargefiles
+  - find-clxduplicatefiles
+  - get-clxsmbshareaudit
+  - get-clxntfspermissionreport
+  - compare-clxfolders
+  Remote Desktop:
+  - get-clxrdssessions
+  - get-clxrdpsessionhistory
+  - set-clxrdpfilesignature
+  DNS and DHCP:
+  - find-clxdnsrecord
+  - find-clxdhcplease
   - get-clxdhcpscopeusage
+  Network devices:
+  - invoke-clxsshcommands
   - test-clxtcpports
   VMware:
   - get-clxoldsnapshots
+  - get-clxesxdriverfirmware
+  - get-clxvcenterevents
+  - get-clxvcenterlicenses
+  Backup:
+  - get-clxveeamrestorepoints
   SQL Server:
   - clx-backup-status
   - clx-database-sizes
+  - clx-agent-job-failures
+  - clx-login-audit
   Linux:
+  - clx-linux-sysinfo
+  - clx-docker-report
   - clx-ssh-audit
   - clx-listening-ports
+  Utilities:
+  - new-clxisofile
+  - export-clxserverlists
