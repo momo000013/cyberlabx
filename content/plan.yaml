@@ -1,0 +1,59 @@
+# Planned pages (50). A planned page shows as "Coming soon" until content/<section>/<slug>.md exists.
+learn:
+  - {slug: tcp-vs-udp, title: TCP vs UDP}
+  - {slug: osi-tcpip, title: OSI and TCP/IP models}
+  - {slug: ipv4-subnetting, title: IPv4 and subnetting}
+  - {slug: dns, title: How DNS works}
+  - {slug: dhcp, title: How DHCP works}
+  - {slug: vlan-trunking, title: VLANs and trunking}
+  - {slug: routing-basics, title: Routing basics}
+  - {slug: nat-pat, title: NAT and PAT}
+  - {slug: active-directory, title: Active Directory structure}
+  - {slug: group-policy, title: Group Policy}
+  - {slug: kerberos-ntlm, title: Kerberos and NTLM}
+  - {slug: mail-flow, title: How email flows (SMTP, MX)}
+  - {slug: spf-dkim-dmarc, title: SPF, DKIM and DMARC}
+  - {slug: exchange-architecture, title: Exchange on-premises architecture}
+  - {slug: exchange-online, title: Exchange Online basics}
+  - {slug: vmware-esxi-vcenter, title: VMware ESXi and vCenter}
+  - {slug: vsphere-networking, title: vSphere networking}
+  - {slug: hyper-v, title: Hyper-V basics}
+  - {slug: sql-server-basics, title: SQL Server basics}
+  - {slug: siem, title: How a SIEM works}
+  - {slug: sso, title: How single sign-on works}
+commands:
+  - {slug: cisco-ios, title: Cisco IOS cheat sheet}
+  - {slug: powershell-essentials, title: PowerShell essentials}
+  - {slug: windows-cmd, title: Windows CMD network commands}
+  - {slug: exchange-shell, title: Exchange Management Shell}
+  - {slug: powercli, title: VMware PowerCLI}
+  - {slug: tsql-admin, title: Useful T-SQL admin queries}
+  - {slug: linux-essentials, title: Linux essentials}
+  - {slug: linux-services-logs, title: Linux services and logs}
+  - {slug: sophos-xgs-cli, title: Sophos Firewall console}
+troubleshoot:
+  - {slug: windows-troubleshooting, title: Windows troubleshooting}
+  - {slug: mail-troubleshooting, title: Mail delivery troubleshooting}
+  - {slug: dns-troubleshooting, title: DNS does not resolve}
+  - {slug: network-troubleshooting, title: No network connectivity}
+  - {slug: vm-snapshots-backups, title: VM snapshots and backups}
+  - {slug: sql-backup-restore, title: SQL Server backup and restore}
+harden:
+  - {slug: ad-hardening, title: Active Directory hardening}
+  - {slug: event-ids, title: Windows Event IDs that matter}
+  - {slug: ssh-hardening, title: SSH hardening}
+  - {slug: rdp-hardening, title: RDP hardening}
+  - {slug: sophos-xgs-hardening, title: Sophos Firewall hardening}
+  - {slug: sql-hardening, title: SQL Server hardening}
+  - {slug: attack-detect, title: Attack then detect (purple team)}
+  - {slug: incident-first-steps, title: Incident response first steps}
+tools:
+  - {slug: ports, title: Ports and protocols table}
+  - {slug: network-tools, title: Network tools}
+  - {slug: security-tools, title: Security tools}
+  - {slug: github-repos, title: GitHub repositories worth knowing}
+training:
+  - {slug: free-training, title: Free training sites}
+  - {slug: certifications, title: Certification paths}
+  - {slug: labs, title: Hands-on labs}
+scripts: []

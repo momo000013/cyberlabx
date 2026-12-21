@@ -1,0 +1,31 @@
+name: CyberLabX
+tagline: Practical IT and security reference. Commands, scripts and how things work, checked against official sources.
+url: https://cyberlabx.ch
+contact: contact@cyberlabx.ch
+
+# true = the public site shows only the "Under construction" page
+construction: true
+
+# Order = order on the home page and in the menu
+sections:
+  - id: learn
+    title: Learn
+    desc: How things work. Protocols, Windows, Exchange, VMware, SQL.
+  - id: commands
+    title: Commands
+    desc: Cheat sheets by tool. PowerShell, CMD, Linux, Cisco IOS, Sophos, Exchange Shell.
+  - id: scripts
+    title: Scripts
+    desc: Generic, commented scripts to download and adapt.
+  - id: troubleshoot
+    title: Troubleshoot
+    desc: Symptom, cause, fix.
+  - id: harden
+    title: Harden
+    desc: Hardening and purple team. Attack, then detect.
+  - id: tools
+    title: Tools
+    desc: Online tools, plus the network, security and admin tools worth knowing.
+  - id: training
+    title: Training
+    desc: Free training sites, certification paths and labs.
