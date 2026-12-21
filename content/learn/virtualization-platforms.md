@@ -12,6 +12,9 @@ sources:
   - {title: "Red Hat · Migration Toolkit for Virtualization", url: "https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/"}
   - {title: "VMware EUC blog · Introducing Omnissa", url: "https://blogs.vmware.com/euc/2024/04/introducing-omnissa-the-former-vmware-end-user-computing-business.html"}
   - {title: "Citrix · LTSR lifecycle", url: "https://www.citrix.com/support/LTSR"}
+  - {title: "Microsoft Learn · Hyper-V in Windows Server", url: "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/hyper-v-overview"}
+  - {title: "Microsoft Learn · Azure Virtual Desktop", url: "https://learn.microsoft.com/en-us/azure/virtual-desktop/"}
+  - {title: "Microsoft Learn · Remote Desktop Services overview", url: "https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/remote-desktop-services-overview"}
 ---
 
 ## The landscape

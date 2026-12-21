@@ -9,6 +9,9 @@ sources:
   - {title: "RFC 9989 · DMARC (DMARCbis, replaces RFC 7489)", url: "https://www.rfc-editor.org/rfc/rfc9989"}
   - {title: "RFC 8461 · SMTP MTA Strict Transport Security (MTA-STS)", url: "https://www.rfc-editor.org/rfc/rfc8461"}
   - {title: "Internet.nl · Email test", url: "https://internet.nl/"}
+  - {title: "Microsoft Learn · How email authentication works in Microsoft 365", url: "https://learn.microsoft.com/en-us/defender-office-365/email-authentication-about"}
+  - {title: "Microsoft Learn · Set up SPF for Microsoft 365", url: "https://learn.microsoft.com/en-us/defender-office-365/email-authentication-spf-configure"}
+  - {title: "Microsoft Learn · Set up DKIM for Microsoft 365", url: "https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dkim-configure"}
 ---
 
 ## The three records
@@ -61,6 +64,15 @@ Resolve-DnsName s1._domainkey.cyberlabx.lab -Type TXT — DKIM key of selector s
 ## In a received message
 Authentication-Results — header line with spf=, dkim=, dmarc= results
 :::
+
+## Microsoft 365 / Exchange Online
+
+Microsoft's guidance for domains that send through Microsoft 365:
+
+- **SPF**: start with every known sender and `~all` (soft fail), find the forgotten ones (on-premises servers, SaaS, marketing tools), then move to `-all`, which is what Microsoft recommends. For Exchange Online the record contains `include:spf.protection.outlook.com`, for example `v=spf1 include:spf.protection.outlook.com -all`.
+- **DKIM**: Microsoft 365 signs automatically only for the initial `*.onmicrosoft.com` domain. Each custom domain needs DKIM turned on, with two CNAME records (`selector1._domainkey` and `selector2._domainkey`); until then its mail has no DKIM signature that aligns for DMARC.
+- **DMARC**: check that the From domain aligns with SPF or DKIM, set reporting first (`p=none` with `rua=`), then quarantine or reject.
+- Microsoft's position: SPF, DKIM and DMARC work together; using only one or two gives weaker protection.
 
 ## Pitfalls
 

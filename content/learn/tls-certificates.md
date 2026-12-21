@@ -9,6 +9,7 @@ sources:
   - {title: "RFC 8996 · Deprecating TLS 1.0 and TLS 1.1", url: "https://www.rfc-editor.org/rfc/rfc8996"}
   - {title: "Qualys SSL Labs · Server test", url: "https://www.ssllabs.com/ssltest/"}
   - {title: "OpenSSL · s_client manual", url: "https://docs.openssl.org/master/man1/openssl-s_client/"}
+  - {title: "Microsoft Learn · TLS registry settings (SCHANNEL)", url: "https://learn.microsoft.com/en-us/windows-server/security/tls/tls-registry-settings"}
 ---
 
 ## The TLS 1.3 handshake, simplified
@@ -54,6 +55,24 @@ Get-ChildItem Cert:\LocalMachine\My — machine certificates
 ```bash run
 echo | openssl s_client -connect www.example.com:443 -servername www.example.com 2>/dev/null | openssl x509 -noout -subject -issuer -enddate
 ```
+
+## Windows: enable or disable protocol versions
+
+Windows (SCHANNEL) reads one key per protocol and side:
+
+```text extract
+HKLM\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\<protocol>\<Client|Server>
+   Enabled            DWORD  1 = on, 0 = off
+```
+
+```powershell run
+# Disable TLS 1.0 on the server side (reboot required). Test applications first: old clients will fail to connect.
+$k = 'HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.0\Server'
+New-Item $k -Force | Out-Null
+New-ItemProperty $k -Name Enabled -Value 0 -PropertyType DWord -Force | Out-Null
+```
+
+Do the same for `TLS 1.1`. On Exchange, use the TLS settings check of HealthChecker instead of changing keys by hand: Exchange needs the .NET settings to match.
 
 ## Pitfalls
 

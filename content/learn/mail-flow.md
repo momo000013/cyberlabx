@@ -9,6 +9,7 @@ sources:
   - {title: "RFC 6409 · Message Submission for Mail", url: "https://www.rfc-editor.org/rfc/rfc6409"}
   - {title: "RFC 8314 · Cleartext Considered Obsolete (TLS for mail submission and access)", url: "https://www.rfc-editor.org/rfc/rfc8314"}
   - {title: "RFC 3463 · Enhanced Mail System Status Codes", url: "https://www.rfc-editor.org/rfc/rfc3463"}
+  - {title: "Microsoft Learn · Mail flow and the transport pipeline (Exchange Server)", url: "https://learn.microsoft.com/en-us/exchange/mail-flow/mail-flow"}
 ---
 
 ## The path of one email
@@ -51,6 +52,20 @@ dig cyberlabx.lab MX +short — Linux
 Test-NetConnection mx1.cyberlabx.lab -Port 25 — port open?
 openssl s_client -connect mx1.cyberlabx.lab:25 -starttls smtp — TLS and certificate
 :::
+
+## Inside Exchange Server
+
+On an Exchange Mailbox server, one message crosses several transport services:
+
+| Service | Role |
+|---|---|
+| **Front End Transport** | Stateless SMTP proxy for mail from and to the internet. No content inspection, no queue |
+| **Transport** | All SMTP routing, categorisation and content inspection (transport rules, anti-malware). Never talks to the mailbox databases |
+| **Mailbox Transport Submission** | Takes outgoing mail from the local mailbox database (RPC) and hands it to Transport over SMTP |
+| **Mailbox Transport Delivery** | Receives mail from Transport over SMTP and writes it into the local mailbox database (RPC) |
+| **Edge Transport** (optional) | Same job as Transport, on a server in the DMZ that talks to the internet |
+
+To follow a message through these hops, use [Search-ClxMessageTracking](../scripts/search-clxmessagetracking.html); for queues, `Get-Queue` in the [Exchange cheat sheet](../commands/exchange-shell.html).
 
 ## Pitfalls
 

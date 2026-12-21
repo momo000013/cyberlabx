@@ -9,6 +9,7 @@ sources:
   - {title: "WireGuard · Protocol and cryptography", url: "https://www.wireguard.com/protocol/"}
   - {title: "NIST SP 800-77 Rev. 1 · Guide to IPsec VPNs", url: "https://csrc.nist.gov/pubs/sp/800/77/r1/final"}
   - {title: "CISA and NSA · Selecting and Hardening Remote Access VPN Solutions", url: "https://www.cisa.gov/news-events/alerts/2021/09/28/cisa-and-nsa-release-guidance-selecting-and-hardening-vpns"}
+  - {title: "Microsoft Learn · About Always On VPN", url: "https://learn.microsoft.com/en-us/windows-server/remote/remote-access/overview-always-on-vpn"}
 ---
 
 ## How it works, step by step
@@ -51,6 +52,14 @@ sources:
 ## Windows client
 Get-VpnConnection — built-in VPN profiles
 route print -4 — which networks go through the tunnel
+## Windows Always On VPN
+
+Microsoft's built-in VPN for managed Windows devices:
+
+- **Device tunnel**: connects before the user signs in (so GPO, password reset and remote support work at the logon screen). Domain-joined Windows Enterprise or Education only, and **IKEv2 only**.
+- **User tunnel**: connects after logon, with the user's identity. IKEv2, with SSTP (TLS on 443) as a fallback when a firewall or proxy blocks IKE.
+- Both can run at the same time, with separate profiles. Profiles are pushed with Intune or a script, not configured by hand.
+
 ## Linux / WireGuard
 wg show — peers, last handshake, traffic
 ip route — routes via the tunnel interface
