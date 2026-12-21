@@ -118,3 +118,21 @@ main .tiles{margin-top:12px}
 .tile{display:flex;flex-direction:column;min-height:150px}
 .tile p{flex:1}
 .tile.soon{opacity:.45;border-style:dashed}
+
+/* Exploited-now ticker (CISA KEV) on the home page */
+.kev{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:10px;padding:8px 12px;margin:4px 0 0;background:rgba(245,158,11,.05);font-size:13.5px}
+.kev-tag{flex:none;color:var(--warn);text-transform:uppercase;letter-spacing:.06em;font-size:12px;font-weight:700}
+.kev-more{flex:none;font-size:12.5px}
+.kev-win{flex:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.kev-track{display:flex;width:max-content;animation:kev-scroll 60s linear infinite}
+.kev:hover .kev-track,.kev:focus-within .kev-track{animation-play-state:paused}
+.kev-run{display:flex;gap:28px;padding-right:28px}
+.kev-i{white-space:nowrap;color:var(--text)}
+.kev-i b{font-family:var(--mono);font-weight:500;color:var(--accent2)}
+.kev-i:hover b{text-decoration:underline}
+.kev-d{font-family:var(--mono);color:var(--muted);font-size:12px}
+.kev-rw{font-size:11px;color:#fca5a5;border:1px solid #7f1d1d;border-radius:4px;padding:0 5px}
+@keyframes kev-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* People who ask the system for less motion get a still line they can scroll by hand */
+@media(prefers-reduced-motion:reduce){.kev-track{animation:none}.kev-win{overflow-x:auto}.kev-run[aria-hidden]{display:none}}
+@media(max-width:640px){.kev-more{display:none}.kev-tag{font-size:11px}}

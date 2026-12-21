@@ -159,6 +159,40 @@ def read(p: Path) -> tuple[dict, str]:
     return (yaml.safe_load(m.group(1)) or {}, m.group(2)) if m else ({}, raw)
 
 
+KEV_URLS = ["https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json"]
+
+
+def kev_band(n: int = 10) -> str:
+    """Scrolling home-page ticker with the newest CISA KEV entries. Built at build time; empty if the feed is unreachable."""
+    import urllib.request
+    data = None
+    for u in KEV_URLS:
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "cyberlabx-build"}), timeout=20) as r:
+                data = json.load(r)
+            break
+        except Exception:
+            continue
+    if not data:
+        return ""
+    vulns = sorted(data.get("vulnerabilities", []), key=lambda v: v.get("dateAdded", ""), reverse=True)[:n]
+    items = []
+    for v in vulns:
+        cve = esc(v.get("cveID", ""))
+        rw = ' <span class="kev-rw">ransomware</span>' if v.get("knownRansomwareCampaignUse") == "Known" else ""
+        items.append(f'<a class="kev-i" href="https://nvd.nist.gov/vuln/detail/{cve}" rel="noopener">'
+                     f'<span class="kev-d">{esc(v.get("dateAdded", "")[5:])}</span> <b>{cve}</b> '
+                     f'{esc(v.get("vendorProject", ""))} {esc(v.get("product", ""))}{rw}</a>')
+    run = "".join(items)
+    # The run is written twice so the CSS animation loops without a gap; the copy is hidden from screen readers.
+    return (f'<section class="kev" aria-label="Exploited vulnerabilities, newest first">'
+            f'<a class="kev-tag" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener" '
+            f'title="CISA Known Exploited Vulnerabilities catalog, version {esc(str(data.get("catalogVersion", "")))}">Exploited now</a>'
+            f'<div class="kev-win"><div class="kev-track"><div class="kev-run">{run}</div>'
+            f'<div class="kev-run" aria-hidden="true">{run}</div></div></div>'
+            f'<a class="kev-more" href="https://exploitwatch.net" rel="noopener">ExploitWatch →</a></section>')
+
 def page(title: str, body: str, desc: str = "", root: str = "", on: str = "") -> str:
     nav = "".join(f'<a href="{root}{s["id"]}/index.html"{" class=on" if s["id"] == on else ""}>{esc(s["title"])}</a>'
                   for s in CFG["sections"])
@@ -276,7 +310,7 @@ def build() -> None:
                     f'<div class="n">{planned[s["id"]]} page(s)</div></a>' for s in CFG["sections"])
     home = (f'<section class="hero"><h1>Cyber<span>LabX</span></h1><p>{esc(CFG["tagline"])}</p>'
             f'<div class="search"><input id="q" type="search" placeholder="Search: port 445, mailbox, DNS, ssh…" autocomplete="off">'
-            f'<div class="results" id="res"></div></div></section><div class="tiles">{tiles}</div>')
+            f'<div class="results" id="res"></div></div></section>{kev_band()}<div class="tiles">{tiles}</div>')
     (OUT / "index.html").write_text(page(f'{CFG["name"]} · IT and security reference', home), encoding="utf-8")
     (OUT / "search.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
     print(f"Built {len(index)} page(s)")

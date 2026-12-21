@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Daily rebuild so the "Exploited now" ticker stays current: 05:07 UTC = 06:07 in Zurich in winter, 07:07 in summer
+  schedule:
+    - cron: "7 5 * * *"
 permissions:
   contents: read
   pages: write
