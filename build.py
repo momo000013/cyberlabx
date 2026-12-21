@@ -25,6 +25,7 @@ ROOT = Path(__file__).parent
 OUT = ROOT / "_site"
 CFG = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
 esc = html.escape
+GROUPS = yaml.safe_load((ROOT / "content" / "groups.yaml").read_text(encoding="utf-8")) if (ROOT / "content" / "groups.yaml").exists() else {}
 LABELS = {"run": "Run", "extract": "Script extract", "danger": "Danger", "script": "Full script"}
 REPO = "https://github.com/momo000013/cyberlabx/blob/main/"
 LANG = {".ps1": "powershell", ".sql": "sql", ".sh": "bash"}
@@ -210,10 +211,26 @@ def build() -> None:
         planned[sid] = len(items)
         if sid == "tools" and (ROOT / "data" / "toolbox.yaml").exists():
             items.insert(0, {"slug": "toolbox", "title": "Toolbox", "summary": "All tools, filterable by blue, red and purple team"})
-        lst = "".join(f'<a class="item" href="{i["slug"]}.html"><b>{esc(i["title"])}</b><p>{esc(i["summary"])}</p></a>' for i in items)
-        lst += "".join(f'<div class="item soon"><b>{esc(x["title"])}</b><p>Coming soon</p></div>' for x in soon)
+        tile = lambda i: (f'<a class="tile" href="{i["slug"]}.html"><h3>{esc(i["title"])}</h3><p>{esc(i["summary"])}</p></a>')
+        soon_tile = lambda x: f'<div class="tile soon"><h3>{esc(x["title"])}</h3><p>Coming soon</p></div>'
+        grp = GROUPS.get(sid)
+        if grp:
+            by_slug, used, parts = {i["slug"]: i for i in items}, set(), []
+            for gname, slugs in grp.items():
+                tiles = "".join(tile(by_slug[s]) for s in slugs if s in by_slug)
+                used.update(slugs)
+                if tiles:
+                    parts.append(f'<h2 class="group">{esc(gname)}</h2><div class="tiles">{tiles}</div>')
+            rest = [i for i in items if i["slug"] not in used]
+            if rest:
+                parts.append('<h2 class="group">More</h2><div class="tiles">' + "".join(tile(i) for i in rest) + "</div>")
+            lst = "".join(parts)
+        else:
+            lst = '<div class="tiles">' + "".join(tile(i) for i in items) + "</div>"
+        if soon:
+            lst += '<h2 class="group">Coming soon</h2><div class="tiles">' + "".join(soon_tile(x) for x in soon) + "</div>"
         body = (f'<div class="crumbs"><a href="../index.html">Home</a></div><h1>{esc(sec["title"])}</h1>'
-                f'<p class="meta">{esc(sec["desc"])}</p><div class="list">{lst}</div>')
+                f'<p class="meta">{esc(sec["desc"])}</p>{lst}')
         (OUT / sid / "index.html").write_text(page(f'{sec["title"]} · {CFG["name"]}', body, sec["desc"], "../", sid), encoding="utf-8")
 
     ntools = toolbox(index)

@@ -1,0 +1,110 @@
+# Grouping and order of pages on each section page
+learn:
+  Networking:
+  - tcp-vs-udp
+  - osi-tcpip
+  - ipv4-subnetting
+  - dns
+  - dhcp
+  - vlan-trunking
+  - routing-basics
+  - nat-pat
+  - switch-vs-router
+  - vpn
+  - tls-certificates
+  Windows & Active Directory:
+  - active-directory
+  - group-policy
+  - kerberos-ntlm
+  Messaging:
+  - mail-flow
+  - spf-dkim-dmarc
+  - exchange-architecture
+  - exchange-online
+  Virtualization & databases:
+  - vmware-esxi-vcenter
+  - vsphere-networking
+  - hyper-v
+  - sql-server-basics
+  Security concepts:
+  - zero-trust
+  - iam
+  - defense-in-depth
+  - siem
+  - soc
+  - sso
+commands:
+  Windows:
+  - powershell-essentials
+  - windows-cmd
+  - exchange-shell
+  Network & firewall:
+  - cisco-ios
+  - sophos-xgs-cli
+  Linux:
+  - linux-essentials
+  - linux-services-logs
+  Virtualization & databases:
+  - powercli
+  - tsql-admin
+harden:
+  Blue & purple team:
+  - event-ids
+  - attack-detect
+  - incident-first-steps
+  Hardening:
+  - ad-hardening
+  - rdp-hardening
+  - ssh-hardening
+  - sophos-xgs-hardening
+  - sql-hardening
+troubleshoot:
+  Network:
+  - network-troubleshooting
+  - dns-troubleshooting
+  Systems:
+  - windows-troubleshooting
+  - mail-troubleshooting
+  Virtualization & databases:
+  - vm-snapshots-backups
+  - sql-backup-restore
+tools:
+  Online tools:
+  - subnet-calculator
+  - email-security-check
+  - port-lookup
+  - event-id-decoder
+  References:
+  - toolbox
+  - ports
+  - search-engines
+training:
+  Training & practice:
+  - free-training
+  - hacking-platforms
+  - certifications
+  - labs
+scripts:
+  Active Directory:
+  - get-clxinactiveadusers
+  - get-clxprivilegedgroupmembers
+  - get-clxadaccounthygiene
+  Exchange:
+  - get-clxmailboxsizes
+  - get-clxmailboxpermissionaudit
+  - get-clxmailforwardingaudit
+  Windows servers:
+  - get-clxlocaladmins
+  - get-clxexpiringcertificates
+  - get-clxdiskspace
+  - get-clxstoppedautoservices
+  - get-clxdhcpscopeusage
+  - test-clxtcpports
+  VMware:
+  - get-clxoldsnapshots
+  SQL Server:
+  - clx-backup-status
+  - clx-database-sizes
+  Linux:
+  - clx-ssh-audit
+  - clx-listening-ports
