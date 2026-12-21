@@ -16,12 +16,14 @@ learn:
   - active-directory
   - group-policy
   - kerberos-ntlm
+  - ad-tiering
   Messaging:
   - mail-flow
   - spf-dkim-dmarc
   - exchange-architecture
   - exchange-online
   Virtualization & databases:
+  - virtualization-platforms
   - vmware-esxi-vcenter
   - vsphere-networking
   - hyper-v
@@ -162,3 +164,13 @@ scripts:
   Utilities:
   - new-clxisofile
   - export-clxserverlists
+links:
+  Vendors:
+  - microsoft
+  - virtualization
+  - vdi
+  - backup-hardware
+  - network-security-vendors
+  Security and open source:
+  - security-agencies
+  - github

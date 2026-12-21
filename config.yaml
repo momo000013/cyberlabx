@@ -29,3 +29,6 @@ sections:
   - id: training
     title: Training
     desc: Free training sites, certification paths and labs.
+  - id: links
+    title: Links
+    desc: Official docs, security advisories and downloads by vendor. Microsoft, VMware, Proxmox, Red Hat, Citrix, Veeam, Dell and more.
