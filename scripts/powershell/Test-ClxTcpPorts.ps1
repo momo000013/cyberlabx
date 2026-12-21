@@ -7,7 +7,7 @@
     For each host and port it records whether the TCP handshake succeeded.
     UDP cannot be tested this way (no handshake), see the TCP vs UDP page.
 
-.REQUIREMENTS
+    Requirements:
     Windows PowerShell 5.1 or PowerShell 7+ on Windows (uses Test-NetConnection).
     No admin rights needed.
 

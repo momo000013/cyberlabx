@@ -1,0 +1,1069 @@
+# CyberLabX toolbox. One block per tool.
+# team: blue | purple | red (red = authorised testing only)
+# cat: one of the categories below
+categories:
+  network: Network tools
+  admin: Admin utilities
+  check: Patch & compromise checks
+  dfir: Forensics & incident response
+  detect: Detection engineering
+  purple: Purple team & ATT&CK
+  harden: Hardening & baselines
+  analyze: Analysis & lookup
+  assess: Assessment & scanning
+  redteam: Red team (authorised testing only)
+  osint: OSINT & exposure
+  respond: Response playbooks
+  ch: Switzerland
+tools:
+- name: Exchange HealthChecker
+  url: https://microsoft.github.io/CSS-Exchange/Diagnostics/HealthChecker/
+  desc: Microsoft script that reports build, missing security updates, mitigations and risky configuration on each Exchange server.
+  cat: check
+  team: blue
+  kind: script
+- name: CSS-Exchange security scripts
+  url: https://microsoft.github.io/CSS-Exchange/
+  desc: Microsoft support team's collection of PowerShell scripts for Exchange, including vulnerability checks and emergency mitigations.
+  cat: check
+  team: blue
+  kind: script
+- name: Exchange Server build numbers
+  url: https://learn.microsoft.com/en-us/exchange/new-features/build-numbers-and-release-dates
+  desc: Official list of Exchange builds and release dates, to confirm a server runs the latest security update.
+  cat: check
+  team: blue
+  kind: reference
+- name: Microsoft Security Update Guide
+  url: https://msrc.microsoft.com/update-guide
+  desc: Every Microsoft CVE with affected products, KB articles, exploitation status and mitigations.
+  cat: check
+  team: blue
+  kind: reference
+- name: IIS Crypto
+  url: https://www.nartac.com/Products/IISCrypto
+  desc: Free tool to review and set TLS protocols, ciphers and hashes on Windows Server and IIS in one click, with best-practice templates.
+  cat: check
+  team: blue
+  kind: tool
+- name: FortiGuard PSIRT advisories
+  url: https://www.fortiguard.com/psirt
+  desc: Fortinet's advisories with affected versions, fixed releases and workarounds.
+  cat: check
+  team: blue
+  kind: reference
+- name: Fortinet upgrade path tool
+  url: https://docs.fortinet.com/upgrade-tool
+  desc: Official tool that gives the supported upgrade path from your FortiOS version to a patched release.
+  cat: check
+  team: blue
+  kind: tool
+- name: Cisco Security Advisories
+  url: https://sec.cloudapps.cisco.com/security/center/publicationListing.x
+  desc: Cisco PSIRT advisories with fixed software and the Cisco Software Checker.
+  cat: check
+  team: blue
+  kind: reference
+- name: Palo Alto Networks security advisories
+  url: https://security.paloaltonetworks.com/
+  desc: PAN-OS and GlobalProtect advisories with fixed versions and threat-prevention signatures.
+  cat: check
+  team: blue
+  kind: reference
+- name: VMware (Broadcom) security advisories
+  url: https://support.broadcom.com/web/ecx/security-advisory
+  desc: Advisories for ESXi, vCenter and other VMware products, with fixed builds and workarounds.
+  cat: check
+  team: blue
+  kind: reference
+- name: PingCastle
+  url: https://www.pingcastle.com/
+  desc: Active Directory risk assessment with a scored report and remediation steps. Free for internal use.
+  cat: harden
+  team: blue
+  kind: tool
+- name: Purple Knight
+  url: https://www.purple-knight.com/
+  desc: Free Active Directory and Entra ID security assessment with indicators of exposure and compromise.
+  cat: harden
+  team: blue
+  kind: tool
+- name: BloodHound Community Edition
+  url: https://github.com/SpecterOps/BloodHound
+  desc: Maps attack paths in Active Directory; used by defenders to find and remove privilege-escalation paths.
+  cat: purple
+  team: purple
+  kind: tool
+- name: HardeningKitty
+  url: https://github.com/scipag/HardeningKitty
+  desc: PowerShell tool from Swiss firm scip AG that audits and applies Windows hardening against CIS and Microsoft baselines.
+  cat: harden
+  team: blue
+  kind: script
+- name: Microsoft security baselines
+  url: https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/windows-security-baselines
+  desc: Microsoft-recommended Group Policy settings for Windows, Windows Server, Edge and Microsoft 365.
+  cat: harden
+  team: blue
+  kind: guide
+- name: CIS Benchmarks
+  url: https://www.cisecurity.org/cis-benchmarks
+  desc: Consensus hardening guides for operating systems, cloud, network devices and applications.
+  cat: harden
+  team: blue
+  kind: guide
+- name: ANSSI guides
+  url: https://cyber.gouv.fr/publications
+  desc: French national agency's hardening and architecture guides (Active Directory, Windows, networks), many in French.
+  cat: harden
+  team: blue
+  kind: guide
+- name: DISA STIGs
+  url: https://public.cyber.mil/stigs/
+  desc: US Department of Defense configuration standards, with automated checks.
+  cat: harden
+  team: blue
+  kind: guide
+- name: Volatility 3
+  url: https://github.com/volatilityfoundation/volatility3
+  desc: Reference framework for memory forensics on Windows, Linux and macOS images.
+  cat: dfir
+  team: blue
+  kind: tool
+- name: Velociraptor
+  url: https://docs.velociraptor.app/
+  desc: Open-source endpoint visibility and forensic collection at scale, with ready-made hunts.
+  cat: dfir
+  team: blue
+  kind: tool
+- name: KAPE
+  url: https://www.kroll.com/en/services/cyber-risk/incident-response-litigation-support/kroll-artifact-parser-extractor-kape
+  desc: Fast triage collection and parsing of Windows forensic artifacts.
+  cat: dfir
+  team: blue
+  kind: tool
+- name: Eric Zimmerman's tools
+  url: https://ericzimmerman.github.io/
+  desc: Parsers for Windows artifacts (registry, event logs, prefetch, MFT, shellbags) used in most investigations.
+  cat: dfir
+  team: blue
+  kind: tool
+- name: Hayabusa
+  url: https://github.com/Yamato-Security/hayabusa
+  desc: Fast Windows event-log timeline and threat hunting with Sigma rules.
+  cat: dfir
+  team: blue
+  kind: tool
+- name: Chainsaw
+  url: https://github.com/WithSecureLabs/chainsaw
+  desc: Rapidly searches and hunts through Windows event logs with Sigma rules.
+  cat: dfir
+  team: blue
+  kind: tool
+- name: Sysinternals Suite
+  url: https://learn.microsoft.com/en-us/sysinternals/
+  desc: Microsoft utilities (Autoruns, Process Explorer, Sysmon, TCPView) for live analysis of Windows hosts.
+  cat: dfir
+  team: blue
+  kind: tool
+- name: Autopsy
+  url: https://www.autopsy.com/
+  desc: Graphical digital forensics platform for disk images.
+  cat: dfir
+  team: blue
+  kind: tool
+- name: Loki IOC scanner
+  url: https://github.com/Neo23x0/Loki
+  desc: Simple scanner for indicators of compromise (YARA, hashes, filenames) on a host.
+  cat: dfir
+  team: blue
+  kind: tool
+- name: Sigma rules
+  url: https://github.com/SigmaHQ/sigma
+  desc: Generic detection rules that convert to any SIEM query language.
+  cat: detect
+  team: blue
+  kind: reference
+- name: YARA
+  url: https://virustotal.github.io/yara/
+  desc: Pattern-matching language for identifying and classifying malware.
+  cat: detect
+  team: blue
+  kind: tool
+- name: Sysmon config (SwiftOnSecurity)
+  url: https://github.com/SwiftOnSecurity/sysmon-config
+  desc: Widely used Sysmon configuration with good signal-to-noise for Windows logging.
+  cat: detect
+  team: blue
+  kind: reference
+- name: sysmon-modular
+  url: https://github.com/olafhartong/sysmon-modular
+  desc: Modular Sysmon configuration mapped to MITRE ATT&CK techniques.
+  cat: detect
+  team: blue
+  kind: reference
+- name: Wazuh
+  url: https://wazuh.com/
+  desc: Open-source SIEM and XDR with file integrity, vulnerability detection and compliance.
+  cat: detect
+  team: blue
+  kind: tool
+- name: Security Onion
+  url: https://securityonionsolutions.com/
+  desc: Free platform for network security monitoring, log management and threat hunting.
+  cat: detect
+  team: blue
+  kind: tool
+- name: MITRE ATT&CK
+  url: https://attack.mitre.org/
+  desc: Knowledge base of adversary tactics and techniques, the common language of detection and red teaming.
+  cat: purple
+  team: purple
+  kind: reference
+- name: ATT&CK Navigator
+  url: https://mitre-attack.github.io/attack-navigator/
+  desc: Visualise detection coverage and threat-actor techniques on the ATT&CK matrix.
+  cat: purple
+  team: purple
+  kind: tool
+- name: MITRE D3FEND
+  url: https://d3fend.mitre.org/
+  desc: Knowledge graph of defensive countermeasures mapped to ATT&CK techniques.
+  cat: purple
+  team: blue
+  kind: reference
+- name: Atomic Red Team
+  url: https://github.com/redcanaryco/atomic-red-team
+  desc: Small, safe tests mapped to ATT&CK to check that your detections fire.
+  cat: purple
+  team: purple
+  kind: script
+- name: MITRE CALDERA
+  url: https://caldera.mitre.org/
+  desc: Automated adversary emulation platform for purple team exercises.
+  cat: purple
+  team: purple
+  kind: tool
+- name: VECTR
+  url: https://vectr.io/
+  desc: Tracks purple team test cases, detections and progress over time.
+  cat: purple
+  team: purple
+  kind: tool
+- name: LOLBAS
+  url: https://lolbas-project.github.io/
+  desc: Windows binaries and scripts attackers abuse, with detection notes.
+  cat: purple
+  team: purple
+  kind: reference
+- name: CALDERA Pathfinder
+  url: https://github.com/center-for-threat-informed-defense/caldera_pathfinder
+  desc: MITRE CTID plugin that turns vulnerability scan results into attack paths you can emulate in CALDERA.
+  cat: purple
+  team: purple
+  kind: tool
+- name: PurpleLab
+  url: https://github.com/Krook9d/PurpleLab
+  desc: 'Ready-to-deploy purple team lab: simulate attacks, test detection rules and train analysts in one environment.'
+  cat: purple
+  team: purple
+  kind: tool
+- name: SwiftOnSecurity (GitHub)
+  url: https://github.com/SwiftOnSecurity
+  desc: Author of the reference Sysmon configuration and other Windows logging resources.
+  cat: detect
+  team: blue
+  kind: reference
+- name: Impacket
+  url: https://github.com/fortra/impacket
+  desc: Python classes for Windows network protocols (SMB, Kerberos, LDAP, MSRPC). Standard in AD assessments; defenders use it to reproduce and detect lateral movement.
+  cat: redteam
+  team: red
+  kind: tool
+- name: Rubeus
+  url: https://github.com/GhostPack/Rubeus
+  desc: Kerberos interaction toolkit. In authorised tests, validates that Kerberoasting, AS-REP roasting and ticket abuse are detected.
+  cat: redteam
+  team: red
+  kind: tool
+- name: Kerbrute
+  url: https://github.com/ropnop/kerbrute
+  desc: Kerberos-based user enumeration and password spraying, to test account lockout and detection of event IDs 4768/4771.
+  cat: redteam
+  team: red
+  kind: tool
+- name: TokenSmith
+  url: https://github.com/JumpsecLabs/TokenSmith
+  desc: Entra ID / Microsoft 365 token tooling from JUMPSEC, to test conditional access and token-theft detection.
+  cat: redteam
+  team: red
+  kind: tool
+- name: PassTester
+  url: https://github.com/Elymaro/PassTester
+  desc: Password audit tool for Active Directory accounts, to find weak or reused passwords before attackers do.
+  cat: redteam
+  team: red
+  kind: tool
+- name: PassGAN
+  url: https://github.com/brannondorsey/PassGAN
+  desc: Machine-learning password guessing research; useful to show why length and passphrases beat complexity rules.
+  cat: redteam
+  team: red
+  kind: tool
+- name: theHarvester
+  url: https://github.com/laramies/theHarvester
+  desc: 'Collects e-mails, subdomains and hosts about a domain from public sources: check what your own organisation exposes.'
+  cat: osint
+  team: red
+  kind: tool
+- name: holehe
+  url: https://github.com/megadose/holehe
+  desc: Checks which online services an e-mail address is registered on; useful to gauge staff exposure to phishing and credential stuffing.
+  cat: osint
+  team: red
+  kind: tool
+- name: Nmap
+  url: https://nmap.org/
+  desc: Network discovery and port scanning, to verify what your perimeter really exposes.
+  cat: assess
+  team: red
+  kind: tool
+- name: Greenbone OpenVAS
+  url: https://www.greenbone.net/en/
+  desc: Open-source vulnerability scanner for networks and hosts.
+  cat: assess
+  team: blue
+  kind: tool
+- name: testssl.sh
+  url: https://testssl.sh/
+  desc: Command-line check of TLS configuration and known TLS weaknesses on any port.
+  cat: assess
+  team: blue
+  kind: script
+- name: OWASP ZAP
+  url: https://www.zaproxy.org/
+  desc: Web application security scanner for testing your own applications.
+  cat: assess
+  team: red
+  kind: tool
+- name: OWASP Web Security Testing Guide
+  url: https://owasp.org/www-project-web-security-testing-guide/
+  desc: Reference methodology for web application security testing.
+  cat: assess
+  team: red
+  kind: guide
+- name: CyberChef
+  url: https://gchq.github.io/CyberChef/
+  desc: Browser tool to decode, decrypt and transform data; indispensable during investigations.
+  cat: analyze
+  team: blue
+  kind: tool
+- name: VirusTotal
+  url: https://www.virustotal.com/
+  desc: Multi-engine scan and reputation of files, URLs, domains and IPs.
+  cat: analyze
+  team: blue
+  kind: service
+- name: urlscan.io
+  url: https://urlscan.io/
+  desc: Safely loads a suspicious URL and shows what it does.
+  cat: analyze
+  team: blue
+  kind: service
+- name: MalwareBazaar
+  url: https://bazaar.abuse.ch/
+  desc: Malware sample sharing and hash lookup by abuse.ch (Swiss).
+  cat: analyze
+  team: blue
+  kind: service
+- name: AbuseIPDB
+  url: https://www.abuseipdb.com/
+  desc: Community reputation of IP addresses seen in attacks.
+  cat: analyze
+  team: blue
+  kind: service
+- name: GreyNoise
+  url: https://viz.greynoise.io/
+  desc: Tells whether an IP is mass-scanning the internet or targeting you specifically.
+  cat: analyze
+  team: blue
+  kind: service
+- name: Qualys SSL Labs
+  url: https://www.ssllabs.com/ssltest/
+  desc: Grades the TLS configuration of a public web server.
+  cat: analyze
+  team: blue
+  kind: service
+- name: Internet.nl
+  url: https://internet.nl/
+  desc: Checks a domain's support of modern standards (DNSSEC, DMARC, DKIM, SPF, STARTTLS, IPv6).
+  cat: analyze
+  team: blue
+  kind: service
+- name: MXToolbox
+  url: https://mxtoolbox.com/
+  desc: DNS, mail server and blacklist diagnostics.
+  cat: analyze
+  team: blue
+  kind: service
+- name: NIST SP 800-61 Rev. 3
+  url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  desc: NIST incident response recommendations aligned with the Cybersecurity Framework 2.0.
+  cat: respond
+  team: blue
+  kind: guide
+- name: CISA
+  url: https://www.cisa.gov/stopransomware/ransomware-guide
+  desc: Prevention best practices and a step-by-step ransomware response checklist.
+  cat: respond
+  team: blue
+  kind: guide
+- name: No More Ransom
+  url: https://www.nomoreransom.org/
+  desc: Free decryptors for many ransomware families, from Europol and partners.
+  cat: respond
+  team: blue
+  kind: service
+- name: ID Ransomware
+  url: https://id-ransomware.malwarehunterteam.com/
+  desc: Identifies a ransomware family from a ransom note or encrypted file.
+  cat: respond
+  team: blue
+  kind: service
+- name: Report a cyber incident to the NCSC
+  url: https://www.report.ncsc.admin.ch/
+  desc: Official reporting form of the Swiss Federal Office for Cyber Security (NCSC / OFCS / BACS).
+  cat: ch
+  team: blue
+  kind: service
+- name: NCSC (OFCS / BACS)
+  url: https://www.ncsc.admin.ch/
+  desc: 'Swiss federal cyber security office: warnings, half-yearly reports, reporting obligation for critical infrastructure.'
+  cat: ch
+  team: blue
+  kind: reference
+- name: GovCERT.ch
+  url: https://www.govcert.ch/
+  desc: 'Swiss government CERT: technical blog posts and indicators.'
+  cat: ch
+  team: blue
+  kind: reference
+- name: S-U-P-E-R.ch
+  url: https://www.s-u-p-e-r.ch/
+  desc: Swiss national awareness campaign with simple security rules for staff and the public.
+  cat: ch
+  team: blue
+  kind: guide
+- name: iBarry
+  url: https://www.ibarry.ch/
+  desc: Swiss platform with practical security checklists for SMEs and individuals.
+  cat: ch
+  team: blue
+  kind: guide
+- name: Shodan Explore
+  url: https://www.shodan.io/explore
+  desc: 'Curated Shodan searches: exposed devices, industrial systems and services, to check what attackers can see from the Internet.'
+  cat: osint
+  team: blue
+  kind: service
+- name: OSINT Framework
+  url: https://osintframework.com/
+  desc: Map of free OSINT resources by topic (domains, e-mail, people, images, threat intel). Good starting point for investigations.
+  cat: osint
+  team: purple
+  kind: reference
+- name: HackTricks
+  url: https://hacktricks.wiki/en/generic-methodologies-and-resources/pentesting-methodology.html
+  desc: Pentesting methodology and techniques per service and platform. Useful to understand an attack path and to write detections.
+  cat: redteam
+  team: red
+  kind: reference
+- name: Hash Analyzer (TunnelsUp)
+  url: https://www.tunnelsup.com/hash-analyzer/
+  desc: Identifies the type of a hash (MD5, SHA, bcrypt, NTLM...). Never paste a hash of a live production password.
+  cat: analyze
+  team: purple
+  kind: service
+- name: Weakpass wordlists
+  url: https://weakpass.com/wordlists
+  desc: Large password wordlists for password-strength audits of your own directory (with PassTester or Hashcat), authorised audits only.
+  cat: redteam
+  team: red
+  kind: reference
+- name: abuse.ch Hunting
+  url: https://hunting.abuse.ch/
+  desc: Search one indicator (hash, domain, IP, URL) across all abuse.ch platforms at once.
+  cat: analyze
+  team: blue
+  kind: service
+- name: URLhaus
+  url: https://urlhaus.abuse.ch/
+  desc: Database of URLs distributing malware; check a link or a host, or block with its feeds.
+  cat: analyze
+  team: blue
+  kind: service
+- name: ThreatFox
+  url: https://threatfox.abuse.ch/
+  desc: Indicators of compromise (IPs, domains, hashes) linked to malware families and botnet C2.
+  cat: analyze
+  team: blue
+  kind: service
+- name: YARAify
+  url: https://yaraify.abuse.ch/
+  desc: Scan a file against thousands of public YARA rules, or hunt with your own rules.
+  cat: detect
+  team: blue
+  kind: service
+- name: Sysinternals Autoruns
+  url: https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns
+  desc: 'Lists everything that starts automatically on Windows (services, run keys, scheduled tasks, drivers): first place to look for persistence.'
+  cat: dfir
+  team: blue
+  kind: tool
+- name: Sysinternals Process Explorer
+  url: https://learn.microsoft.com/en-us/sysinternals/downloads/process-explorer
+  desc: 'Advanced task manager: process tree, loaded DLLs, signatures and VirusTotal check per process.'
+  cat: dfir
+  team: blue
+  kind: tool
+- name: Sysinternals Process Monitor
+  url: https://learn.microsoft.com/en-us/sysinternals/downloads/procmon
+  desc: Live trace of file, registry, network and process activity, to see what a suspicious program really does.
+  cat: dfir
+  team: blue
+  kind: tool
+- name: Sysinternals TCPView
+  url: https://learn.microsoft.com/en-us/sysinternals/downloads/tcpview
+  desc: 'Shows every TCP/UDP connection with the owning process: spots unexpected outbound connections.'
+  cat: dfir
+  team: blue
+  kind: tool
+- name: Sysinternals Sigcheck
+  url: https://learn.microsoft.com/en-us/sysinternals/downloads/sigcheck
+  desc: Checks file signatures and versions, and can query VirusTotal for every file in a folder.
+  cat: analyze
+  team: blue
+  kind: tool
+- name: Microsoft Safety Scanner (MSERT)
+  url: https://learn.microsoft.com/en-us/defender-endpoint/safety-scanner-download
+  desc: Free on-demand malware scanner from Microsoft, useful on servers without an EDR or for a second opinion.
+  cat: check
+  team: blue
+  kind: tool
+- name: Microsoft Security Compliance Toolkit
+  url: https://www.microsoft.com/en-us/download/details.aspx?id=55319
+  desc: Official Windows and Office security baselines with Policy Analyzer and LGPO to compare and apply GPOs.
+  cat: harden
+  team: blue
+  kind: tool
+- name: Windows LAPS
+  url: https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview
+  desc: 'Built-in rotation of local administrator passwords: stops lateral movement with a shared local admin password.'
+  cat: harden
+  team: blue
+  kind: guide
+- name: Locksmith (AD CS audit)
+  url: https://github.com/jakehildreth/Locksmith
+  desc: Finds and fixes misconfigured Active Directory Certificate Services templates (ESC1 to ESC16).
+  cat: assess
+  team: blue
+  kind: script
+- name: DeepBlueCLI
+  url: https://github.com/sans-blue-team/DeepBlueCLI
+  desc: 'PowerShell hunting in Windows event logs: password spraying, suspicious services, PowerShell abuse.'
+  cat: dfir
+  team: blue
+  kind: script
+- name: THOR Lite
+  url: https://www.nextron-systems.com/thor-lite/
+  desc: Free compromise-assessment scanner with YARA and Sigma rules (successor of Loki).
+  cat: check
+  team: blue
+  kind: tool
+- name: Microsoft Sentinel detections (GitHub)
+  url: https://github.com/Azure/Azure-Sentinel
+  desc: Thousands of KQL detection and hunting queries, also usable in Defender XDR advanced hunting.
+  cat: detect
+  team: blue
+  kind: reference
+- name: Maester (Entra / M365 tests)
+  url: https://maester.dev/
+  desc: Automated security tests for Microsoft Entra ID and Microsoft 365, with CISA and EIDSCA baselines.
+  cat: assess
+  team: blue
+  kind: tool
+- name: ScubaGear (CISA M365 baseline)
+  url: https://github.com/cisagov/ScubaGear
+  desc: CISA tool that checks a Microsoft 365 tenant against the SCuBA secure configuration baselines.
+  cat: assess
+  team: blue
+  kind: tool
+- name: Monkey365
+  url: https://github.com/silverhack/monkey365
+  desc: Security configuration review of Microsoft 365, Azure and Entra ID (CIS benchmarks).
+  cat: assess
+  team: blue
+  kind: tool
+- name: Microsoft Zero Trust Assessment
+  url: https://github.com/microsoft/zerotrustassessment
+  desc: Microsoft PowerShell module that scores an Entra / M365 tenant against Zero Trust recommendations.
+  cat: assess
+  team: blue
+  kind: tool
+- name: Microsoft-Extractor-Suite
+  url: https://github.com/invictus-ir/Microsoft-Extractor-Suite
+  desc: Collects M365 and Entra logs (unified audit log, sign-ins, mailbox rules) for incident response.
+  cat: dfir
+  team: blue
+  kind: script
+- name: CISA Untitled Goose Tool
+  url: https://github.com/cisagov/untitledgoosetool
+  desc: Exports Entra ID, M365 and Azure telemetry for investigating a cloud compromise.
+  cat: dfir
+  team: blue
+  kind: tool
+- name: AzureHound
+  url: https://github.com/SpecterOps/AzureHound
+  desc: Collects Entra ID and Azure data for BloodHound attack-path analysis in the cloud.
+  cat: purple
+  team: purple
+  kind: tool
+- name: ROADtools
+  url: https://github.com/dirkjanm/ROADtools
+  desc: Entra ID (Azure AD) exploration framework, used by both auditors and red teams (authorised use only).
+  cat: redteam
+  team: red
+  kind: tool
+- name: CISA Decider (ATT&CK mapping)
+  url: https://github.com/cisagov/Decider
+  desc: Guided questions to map observed adversary behaviour to MITRE ATT&CK techniques.
+  cat: purple
+  team: purple
+  kind: tool
+- name: ScubaGoggles (CISA Google Workspace baseline)
+  url: https://github.com/cisagov/ScubaGoggles
+  desc: Checks Google Workspace settings against CISA secure baselines, the sister tool of ScubaGear.
+  cat: assess
+  team: blue
+  kind: tool
+- name: CISA CSET
+  url: https://github.com/cisagov/cset
+  desc: 'Cyber Security Evaluation Tool: offline self-assessment of IT and OT posture against standards.'
+  cat: assess
+  team: blue
+  kind: tool
+- name: Malcolm (network traffic analysis)
+  url: https://github.com/cisagov/Malcolm
+  desc: Full-packet and Zeek/Suricata analysis stack from CISA, for IT and OT networks.
+  cat: detect
+  team: blue
+  kind: tool
+- name: Maltrail
+  url: https://github.com/stamparm/maltrail
+  desc: Lightweight detection of malicious traffic using public blacklists and heuristics.
+  cat: detect
+  team: blue
+  kind: tool
+- name: Falco
+  url: https://github.com/falcosecurity/falco
+  desc: Runtime threat detection for Linux hosts, containers and Kubernetes.
+  cat: detect
+  team: blue
+  kind: tool
+- name: Prowler
+  url: https://github.com/prowler-cloud/prowler
+  desc: Security posture checks for AWS, Azure, Google Cloud, Kubernetes and Microsoft 365.
+  cat: assess
+  team: blue
+  kind: tool
+- name: Trivy
+  url: https://github.com/aquasecurity/trivy
+  desc: Scans container images, file systems, repositories and IaC for CVEs, secrets and misconfigurations.
+  cat: assess
+  team: blue
+  kind: tool
+- name: Gitleaks
+  url: https://github.com/gitleaks/gitleaks
+  desc: Finds passwords, API keys and tokens committed in git repositories.
+  cat: check
+  team: blue
+  kind: tool
+- name: TruffleHog
+  url: https://github.com/trufflesecurity/trufflehog
+  desc: Finds leaked credentials across git, S3, Docker and more, and verifies whether they are live.
+  cat: check
+  team: blue
+  kind: tool
+- name: zizmor (GitHub Actions audit)
+  url: https://github.com/zizmorcore/zizmor
+  desc: 'Static analysis of GitHub Actions workflows: injection, excessive permissions, unpinned actions.'
+  cat: check
+  team: blue
+  kind: tool
+- name: Nuclei
+  url: https://github.com/projectdiscovery/nuclei
+  desc: Template-based scanner with community templates for new CVEs, to confirm your own exposure.
+  cat: assess
+  team: purple
+  kind: tool
+- name: OpenCanary
+  url: https://github.com/thinkst/opencanary
+  desc: 'Thinkst''s open-source honeypot: fake SSH, SMB, RDP, HTTP or MySQL services that alert the moment someone on your network touches them.'
+  cat: detect
+  team: blue
+  kind: tool
+- name: Canarytokens
+  url: https://canarytokens.org/
+  desc: Free tripwires (fake documents, AWS keys, URLs, DNS names) that e-mail you when an intruder opens or uses them.
+  cat: detect
+  team: blue
+  kind: service
+- name: T-Pot
+  url: https://github.com/telekom-security/tpotce
+  desc: All-in-one multi-honeypot platform from Deutsche Telekom, with Elastic dashboards to study real attacks.
+  cat: detect
+  team: blue
+  kind: tool
+- name: Cowrie
+  url: https://github.com/cowrie/cowrie
+  desc: SSH and Telnet honeypot that records attackers' commands and the files they try to download.
+  cat: detect
+  team: blue
+  kind: tool
+- name: Shadowserver Dashboard · Exploited vulnerabilities
+  url: https://dashboard.shadowserver.org/statistics/honeypot/vulnerability/monitoring/?category=monitoring&statistic=unique_ips&limit=100
+  desc: Vulnerabilities being exploited worldwide as seen by Shadowserver honeypots (1, 7, 30 and 90 days), with KEV and ransomware flags. Filter by country or region to compare Switzerland, Europe and
+    the world.
+  cat: analyze
+  team: blue
+  kind: reference
+- name: Shadowserver · Trending queries
+  url: https://dashboard.shadowserver.org/help/trending-queries/
+  desc: 'Ready-made Shadowserver views on the vulnerabilities of the moment: how many exposed or compromised devices, per country, day by day.'
+  cat: analyze
+  team: blue
+  kind: reference
+- name: CVE.org
+  url: https://www.cve.org/
+  desc: 'Official CVE registry: look up any CVE identifier and its original record.'
+  cat: analyze
+  team: blue
+  kind: reference
+- name: EUVD (ENISA)
+  url: https://euvd.enisa.europa.eu/
+  desc: European Union vulnerability database run by ENISA, with exploited and critical views.
+  cat: analyze
+  team: blue
+  kind: reference
+- name: CERT/CC Vulnerability Notes
+  url: https://kb.cert.org/vuls/
+  desc: Technical notes on coordinated multi-vendor vulnerabilities from CERT/CC.
+  cat: analyze
+  team: blue
+  kind: reference
+- name: OSV
+  url: https://osv.dev/
+  desc: 'Open source vulnerability database: search a package and version across ecosystems.'
+  cat: analyze
+  team: blue
+  kind: reference
+- name: GitHub Advisory Database
+  url: https://github.com/advisories
+  desc: Reviewed advisories for open source packages (pip, npm, Go, Maven…), often before NVD.
+  cat: analyze
+  team: blue
+  kind: reference
+- name: CIRCL Vulnerability-Lookup
+  url: https://vulnerability.circl.lu/
+  desc: 'Luxembourg CERT aggregator: one search across NVD, vendors, GitHub, EUVD and sightings.'
+  cat: analyze
+  team: blue
+  kind: service
+- name: OpenCVE
+  url: https://www.opencve.io/
+  desc: Follow vendors and products and get alerts on new CVEs.
+  cat: analyze
+  team: blue
+  kind: service
+- name: Vulners
+  url: https://vulners.com/
+  desc: Search engine across vulnerability databases, vendor bulletins and advisories.
+  cat: analyze
+  team: blue
+  kind: service
+- name: VulnCheck KEV
+  url: https://vulncheck.com/kev
+  desc: Extended catalogue of exploited vulnerabilities, broader than CISA KEV (free account).
+  cat: analyze
+  team: blue
+  kind: service
+- name: Zero Day Initiative advisories
+  url: https://www.zerodayinitiative.com/advisories/
+  desc: Published and upcoming advisories from Trend Micro's ZDI disclosure programme.
+  cat: analyze
+  team: blue
+  kind: reference
+- name: Tenable CVE pages
+  url: https://www.tenable.com/cve
+  desc: CVE pages with affected products, plugins and exploitability notes.
+  cat: analyze
+  team: blue
+  kind: reference
+- name: Rapid7 Vulnerability DB
+  url: https://www.rapid7.com/db/
+  desc: Vulnerability and module database with remediation notes.
+  cat: analyze
+  team: blue
+  kind: reference
+- name: MITRE CWE
+  url: https://cwe.mitre.org/
+  desc: Catalogue of software weakness types behind CVEs.
+  cat: analyze
+  team: blue
+  kind: reference
+- name: MITRE CAPEC
+  url: https://capec.mitre.org/
+  desc: Catalogue of attack patterns, linked to CWE and ATT&CK.
+  cat: purple
+  team: purple
+  kind: reference
+- name: AlienVault OTX
+  url: https://otx.alienvault.com/
+  desc: Community threat-intelligence pulses with indicators.
+  cat: analyze
+  team: blue
+  kind: service
+- name: Feodo Tracker
+  url: https://feodotracker.abuse.ch/
+  desc: Botnet command-and-control servers, with block lists.
+  cat: analyze
+  team: blue
+  kind: service
+- name: Spamhaus
+  url: https://www.spamhaus.org/
+  desc: Reputation lookup for IPs and domains, spam and botnet block lists.
+  cat: analyze
+  team: blue
+  kind: service
+- name: OpenPhish
+  url: https://openphish.com/
+  desc: Live feed of phishing URLs.
+  cat: analyze
+  team: blue
+  kind: service
+- name: Google Safe Browsing status
+  url: https://transparencyreport.google.com/safe-browsing/search
+  desc: Check whether Google flags a site as unsafe.
+  cat: analyze
+  team: blue
+  kind: service
+- name: Have I Been Pwned
+  url: https://haveibeenpwned.com/
+  desc: Check whether an e-mail address or domain appears in a known data breach.
+  cat: osint
+  team: blue
+  kind: service
+- name: MISP
+  url: https://www.misp-project.org/
+  desc: Open source platform to share threat intelligence between teams.
+  cat: detect
+  team: blue
+  kind: tool
+- name: SANS Internet Storm Center
+  url: https://isc.sans.edu/
+  desc: Daily handler diaries, port and scan activity seen on the internet.
+  cat: analyze
+  team: blue
+  kind: service
+- name: Verizon DBIR
+  url: https://www.verizon.com/business/resources/reports/dbir/
+  desc: Yearly analysis of breaches and incidents.
+  cat: respond
+  team: blue
+  kind: reference
+- name: ENISA Threat Landscape
+  url: https://www.enisa.europa.eu/topics/cyber-threats/threat-landscape
+  desc: Yearly European threat landscape report.
+  cat: respond
+  team: blue
+  kind: reference
+- name: Cybermalveillance.gouv.fr
+  url: https://www.cybermalveillance.gouv.fr/
+  desc: 'French victim support: diagnose an incident and find help.'
+  cat: respond
+  team: blue
+  kind: service
+- name: Wordfence Intelligence
+  url: https://www.wordfence.com/threat-intel/vulnerabilities/
+  desc: Vulnerability database for WordPress plugins and themes.
+  cat: analyze
+  team: blue
+  kind: reference
+- name: Snyk Vulnerability DB
+  url: https://security.snyk.io/
+  desc: Vulnerabilities in open source packages, with fixed versions.
+  cat: analyze
+  team: blue
+  kind: reference
+- name: Wireshark
+  url: https://www.wireshark.org/
+  desc: 'The reference packet analyser: capture and dissect traffic on any interface.'
+  cat: network
+  team: blue
+  kind: tool
+- name: Npcap
+  url: https://npcap.com/
+  desc: Packet capture driver for Windows, used by Wireshark and Nmap.
+  cat: network
+  team: blue
+  kind: tool
+- name: iperf3
+  url: https://iperf.fr/
+  desc: Measures real network throughput between two hosts (TCP and UDP).
+  cat: network
+  team: blue
+  kind: tool
+- name: Angry IP Scanner
+  url: https://angryip.org/
+  desc: Fast, simple IP and port scanner for inventory of a subnet.
+  cat: network
+  team: blue
+  kind: tool
+- name: Zeek
+  url: https://zeek.org/
+  desc: Network security monitor that turns traffic into rich, searchable logs.
+  cat: detect
+  team: blue
+  kind: tool
+- name: Suricata
+  url: https://suricata.io/
+  desc: Open-source IDS/IPS and network security monitoring engine.
+  cat: detect
+  team: blue
+  kind: tool
+- name: Arkime
+  url: https://arkime.com/
+  desc: Large-scale full packet capture, indexing and search.
+  cat: detect
+  team: blue
+  kind: tool
+- name: PuTTY
+  url: https://www.chiark.greenend.org.uk/~sgtatham/putty/
+  desc: Classic SSH, Telnet and serial client for Windows.
+  cat: admin
+  team: blue
+  kind: tool
+- name: WinSCP
+  url: https://winscp.net/
+  desc: SFTP, SCP and FTP client for Windows, scriptable.
+  cat: admin
+  team: blue
+  kind: tool
+- name: mRemoteNG
+  url: https://mremoteng.org/
+  desc: Multi-protocol remote connection manager (RDP, SSH, VNC) with tabs.
+  cat: admin
+  team: blue
+  kind: tool
+- name: RVTools
+  url: https://www.dell.com/en-us/shop/vmware/sl/rvtools
+  desc: Exports a full VMware vSphere inventory (VMs, hosts, snapshots, datastores) to Excel.
+  cat: admin
+  team: blue
+  kind: tool
+- name: KeePassXC
+  url: https://keepassxc.org/
+  desc: Offline, open-source password manager for admin credentials.
+  cat: admin
+  team: blue
+  kind: tool
+- name: NirSoft utilities
+  url: https://www.nirsoft.net/
+  desc: Hundreds of small free Windows utilities for network, system and forensic checks. Some are flagged by antivirus because attackers use them too.
+  cat: admin
+  team: blue
+  kind: tool
+- name: Portable Freeware
+  url: https://www.portablefreeware.com/
+  desc: Catalogue of portable Windows tools that run without installation.
+  cat: admin
+  team: blue
+  kind: reference
+- name: Microsoft PowerShell docs
+  url: https://learn.microsoft.com/en-us/powershell/
+  desc: Official PowerShell reference and module documentation.
+  cat: admin
+  team: blue
+  kind: reference
+- name: x64dbg
+  url: https://x64dbg.com/
+  desc: Open-source debugger for Windows binaries, used in malware analysis.
+  cat: analyze
+  team: blue
+  kind: tool
+- name: Ghidra
+  url: https://ghidra-sre.org/
+  desc: NSA's open-source reverse-engineering suite.
+  cat: analyze
+  team: blue
+  kind: tool
+- name: Censys Search
+  url: https://search.censys.io/
+  desc: Search engine for internet-exposed hosts and certificates.
+  cat: osint
+  team: blue
+  kind: service
+- name: crt.sh
+  url: https://crt.sh/
+  desc: 'Certificate Transparency search: find every certificate issued for a domain.'
+  cat: osint
+  team: blue
+  kind: service
+- name: Metasploit Framework
+  url: https://www.metasploit.com/
+  desc: Penetration testing framework for validating vulnerabilities, authorised tests only.
+  cat: redteam
+  team: red
+  kind: tool
+- name: Burp Suite Community
+  url: https://portswigger.net/burp/communitydownload
+  desc: Web application testing proxy, the standard for web pentests.
+  cat: assess
+  team: red
+  kind: tool
+- name: NetExec
+  url: https://github.com/Pennyw0rth/NetExec
+  desc: Network service exploitation tool for testing Windows/AD environments (successor of CrackMapExec).
+  cat: redteam
+  team: red
+  kind: tool
+- name: Responder
+  url: https://github.com/lgandx/Responder
+  desc: LLMNR/NBT-NS/mDNS poisoner, used to show why those protocols must be disabled.
+  cat: redteam
+  team: red
+  kind: tool
+- name: Hashcat
+  url: https://hashcat.net/hashcat/
+  desc: GPU password recovery, used to test password policy strength.
+  cat: redteam
+  team: red
+  kind: tool
+- name: John the Ripper
+  url: https://www.openwall.com/john/
+  desc: Password auditing tool supporting hundreds of hash types.
+  cat: redteam
+  team: red
+  kind: tool
+- name: Kali Linux
+  url: https://www.kali.org/
+  desc: Linux distribution packed with security testing tools.
+  cat: redteam
+  team: red
+  kind: tool
+- name: GTFOBins
+  url: https://gtfobins.github.io/
+  desc: 'Unix binaries that can be abused to bypass restrictions: know them to detect them.'
+  cat: purple
+  team: purple
+  kind: reference

@@ -93,3 +93,11 @@ code{font-family:var(--mono);background:var(--card2);padding:1px 5px;border-radi
 @media print{.top,footer,.copy,.btn{display:none}body{background:#fff;color:#000}}
 .code pre code{background:none;padding:0;font-size:inherit}
 .sources h2{margin-top:10px;padding-top:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn.f{font-size:13px;padding:4px 10px;border-color:var(--line);color:var(--muted)}
+.btn.f.on{border-color:var(--accent);color:var(--accent2);background:var(--card)}
+.tq{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font:15px var(--sans);margin:12px 0 4px}
+.team{font:11px var(--mono);border-radius:5px;padding:1px 6px;margin-left:6px}
+.team.blue{background:#1e3a8a;color:#bfdbfe}.team.red{background:#7f1d1d;color:#fecaca}.team.purple{background:#4c1d95;color:#ddd6fe}
+.kind{font:12px var(--mono);color:var(--muted);margin-left:6px}
+.tag.script{background:#a78bfa}

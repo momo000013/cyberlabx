@@ -12,7 +12,7 @@ FORBIDDEN = ["avasad", "contoso", "blogspot"]
 SCRIPT_FORBIDDEN = [r"@cyberlabx\.ch", r"\bcyberlabx\.ch\\"]
 
 errors = []
-for p in list(ROOT.glob("content/**/*.md")) + list(ROOT.glob("scripts/**/*")) + list(ROOT.glob("site/*")):
+for p in list(ROOT.glob("data/*")) + list(ROOT.glob("content/**/*.md")) + list(ROOT.glob("scripts/**/*")) + list(ROOT.glob("site/*")):
     if not p.is_file():
         continue
     text = p.read_text(encoding="utf-8", errors="ignore")

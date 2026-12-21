@@ -25,7 +25,75 @@ ROOT = Path(__file__).parent
 OUT = ROOT / "_site"
 CFG = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
 esc = html.escape
-LABELS = {"run": "Run", "extract": "Script extract", "danger": "Danger"}
+LABELS = {"run": "Run", "extract": "Script extract", "danger": "Danger", "script": "Full script"}
+REPO = "https://github.com/momo000013/cyberlabx/blob/main/"
+LANG = {".ps1": "powershell", ".sql": "sql", ".sh": "bash"}
+# Official documentation linked from script pages, chosen by keywords found in the script
+SCRIPT_SOURCES = [
+    ("ActiveDirectory", "Microsoft Learn · ActiveDirectory module", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/"),
+    ("DhcpServer", "Microsoft Learn · DhcpServer module", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"),
+    ("Get-Mailbox", "Microsoft Learn · Exchange PowerShell", "https://learn.microsoft.com/en-us/powershell/exchange/exchange-management-shell"),
+    ("Get-CimInstance", "Microsoft Learn · Get-CimInstance", "https://learn.microsoft.com/en-us/powershell/module/cimcmdlets/get-ciminstance"),
+    ("Invoke-Command", "Microsoft Learn · Invoke-Command", "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/invoke-command"),
+    ("Test-NetConnection", "Microsoft Learn · Test-NetConnection", "https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection"),
+    ("Get-LocalGroupMember", "Microsoft Learn · Get-LocalGroupMember", "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.localaccounts/get-localgroupmember"),
+    ("Cert:", "Microsoft Learn · Certificate provider", "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/about/about_certificate_provider"),
+    ("Connect-VIServer", "Broadcom Developer · VMware PowerCLI", "https://developer.broadcom.com/powercli"),
+    ("backupset", "Microsoft Learn · backupset (msdb)", "https://learn.microsoft.com/en-us/sql/relational-databases/system-tables/backupset-transact-sql"),
+    ("FILEPROPERTY", "Microsoft Learn · FILEPROPERTY", "https://learn.microsoft.com/en-us/sql/t-sql/functions/fileproperty-transact-sql"),
+    ("sshd -T", "man7.org · sshd_config(5)", "https://man7.org/linux/man-pages/man5/sshd_config.5.html"),
+    ("ss -H", "man7.org · ss(8)", "https://man7.org/linux/man-pages/man8/ss.8.html"),
+]
+
+
+def script_help(text: str) -> dict:
+    """Reads the header block of a .ps1/.sql/.sh script into sections."""
+    m = re.search(r"<#(.*?)#>", text, re.S) or re.search(r"/\*(.*?)\*/", text, re.S)
+    if m:
+        head = m.group(1)
+    else:  # bash: leading comment lines
+        head = "\n".join(re.sub(r"^# ?", "", l) for l in text.splitlines()[1:] if l.startswith("#"))
+    sec, cur = {}, None
+    for line in head.splitlines():
+        k = re.match(r"^\s*\.?(SYNOPSIS|DESCRIPTION|EXAMPLE|NOTES|REQUIREMENTS)\s*$", line)
+        if k:
+            cur = k.group(1).lower()
+            sec.setdefault(cur, []).append([])
+            continue
+        if cur and not re.match(r"^\s*=+\s*$", line):
+            sec[cur][-1].append(line.strip())
+    return {k: ["\n".join(x).strip() for x in v] for k, v in sec.items()}
+
+
+def script_pages(index: list) -> list:
+    items = []
+    for p in sorted((ROOT / "scripts").rglob("*")):
+        if p.suffix not in LANG:
+            continue
+        text = p.read_text(encoding="utf-8")
+        h = script_help(text)
+        syn = (h.get("synopsis") or [""])[0]
+        rel = p.relative_to(ROOT).as_posix()
+        slug = re.sub(r"[^a-z0-9]+", "-", p.stem.lower()).strip("-")
+        desc = (h.get("description") or [""])[0]
+        para = "".join(f"<p>{esc(x)}</p>" for x in re.split(r"\n\s*\n", desc) if x.strip())
+        para = re.sub(r"<p>(.*?)</p>", lambda m: "<p>" + m.group(1).replace("\n", "<br>") + "</p>", para, flags=re.S)
+        ex = "".join(f'<div class="code"><div class="bar"><span class="tag run">Run</span>{LANG[p.suffix]}<button class="copy" type="button">copy</button></div><pre><code>{esc(e.splitlines()[0])}</code></pre></div>'
+                     + (f"<p class=meta>{esc(' '.join(e.splitlines()[1:]))}</p>" if len(e.splitlines()) > 1 else "")
+                     for e in h.get("example", []) if e)
+        notes = "".join(f"<p class=meta>{esc(n)}</p>" for n in h.get("notes", []) if n)
+        src = [(t, u) for k, t, u in SCRIPT_SOURCES if k in text]
+        body = (f'<div class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Scripts</a></div>'
+                f'<article><h1>{esc(p.name)}</h1><div class="tldr"><b>TL;DR</b> {esc(syn)}</div>'
+                f'<p><a class="btn" href="{REPO}{rel}" rel="noopener">View / download on GitHub</a></p>'
+                f'<h2>What it does</h2>{para}<h2>Examples</h2>{ex}<h2>Notes</h2>{notes}'
+                f'<h2>Script</h2><div class="code"><div class="bar"><span class="tag script">Full script</span>{LANG[p.suffix]}'
+                f'<button class="copy" type="button">copy</button></div><pre><code>{esc(text)}</code></pre></div>'
+                f'<div class="sources"><h2>Sources</h2><ul>{"".join(f"<li><a href={chr(34)}{esc(u)}{chr(34)} rel=noopener>{esc(t)}</a></li>" for t, u in src)}</ul></div></article>')
+        (OUT / "scripts" / f"{slug}.html").write_text(page(f"{p.name} · {CFG['name']}", body, syn, "../", "scripts"), encoding="utf-8")
+        items.append({"slug": slug, "title": p.name, "summary": syn})
+        index.append({"t": p.name, "s": "Scripts", "d": syn, "u": f"scripts/{slug}.html"})
+    return items
 
 
 def code_block(m: re.Match) -> str:
@@ -76,6 +144,33 @@ def page(title: str, body: str, desc: str = "", root: str = "", on: str = "") ->
 <script src="{root}site.js"></script></body></html>"""
 
 
+def toolbox(index: list) -> int:
+    """data/toolbox.yaml -> tools/toolbox.html with team/category filters."""
+    f = ROOT / "data" / "toolbox.yaml"
+    if not f.exists():
+        return 0
+    d = yaml.safe_load(f.read_text(encoding="utf-8"))
+    cats, tools = d["categories"], d["tools"]
+    teams = {"blue": "Blue team", "red": "Red team", "purple": "Purple team"}
+    btn = lambda grp, val, label: f'<button class="btn f" data-g="{grp}" data-v="{val}">{esc(label)}</button>'
+    filt = ('<div class="filters">' + btn("team", "", "All teams") + "".join(btn("team", k, v) for k, v in teams.items()) + "</div>"
+            '<div class="filters">' + btn("cat", "", "All categories") + "".join(btn("cat", k, v) for k, v in cats.items()) + "</div>")
+    rows = []
+    for x in sorted(tools, key=lambda x: x["name"].lower()):
+        rows.append(f'<a class="item tool" href="{esc(x["url"])}" rel="noopener" target="_blank" data-team="{x.get("team","blue")}" data-cat="{x["cat"]}">'
+                    f'<b>{esc(x["name"])}</b> <span class="team {x.get("team","blue")}">{teams.get(x.get("team","blue"),"")}</span>'
+                    f' <span class="kind">{esc(cats.get(x["cat"], x["cat"]))} · {esc(x.get("kind","tool"))}</span><p>{esc(x["desc"])}</p></a>')
+        index.append({"t": x["name"], "s": "Tools", "d": x["desc"], "u": x["url"]})
+    body = ('<div class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Tools</a></div>'
+            f'<h1>Toolbox</h1><p class="meta">{len(tools)} tools, services and references for blue, red and purple teams. '
+            'Every link goes to the official site or repository.</p>'
+            '<div class="callout warn"><b>Red team tools:</b> only on systems you own or are explicitly authorised to test.</div>'
+            f'<input id="tq" class="tq" type="search" placeholder="Filter tools…">{filt}<div class="list" id="tl">{"".join(rows)}</div>')
+    (OUT / "tools" / "toolbox.html").write_text(page(f"Toolbox · {CFG['name']}", body, "Blue, red and purple team toolbox", "../", "tools"), encoding="utf-8")
+    index.append({"t": "Toolbox", "s": "Tools", "d": "All tools, filterable by team and category", "u": "tools/toolbox.html"})
+    return len(tools)
+
+
 def build() -> None:
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -87,6 +182,8 @@ def build() -> None:
         sid, items = sec["id"], []
         (OUT / sid).mkdir(parents=True, exist_ok=True)
         files = sorted((ROOT / "content" / sid).glob("*.md")) if (ROOT / "content" / sid).exists() else []
+        if sid == "scripts":
+            items.extend(script_pages(index))
         for p in files:
             meta, body = read(p)
             if meta.get("draft"):
@@ -108,12 +205,15 @@ def build() -> None:
         done = {i["slug"] for i in items}
         soon = [x for x in plan.get(sid, []) if x["slug"] not in done]
         planned[sid] = len(items)
+        if sid == "tools" and (ROOT / "data" / "toolbox.yaml").exists():
+            items.insert(0, {"slug": "toolbox", "title": "Toolbox", "summary": "All tools, filterable by blue, red and purple team"})
         lst = "".join(f'<a class="item" href="{i["slug"]}.html"><b>{esc(i["title"])}</b><p>{esc(i["summary"])}</p></a>' for i in items)
         lst += "".join(f'<div class="item soon"><b>{esc(x["title"])}</b><p>Coming soon</p></div>' for x in soon)
         body = (f'<div class="crumbs"><a href="../index.html">Home</a></div><h1>{esc(sec["title"])}</h1>'
                 f'<p class="meta">{esc(sec["desc"])}</p><div class="list">{lst}</div>')
         (OUT / sid / "index.html").write_text(page(f'{sec["title"]} · {CFG["name"]}', body, sec["desc"], "../", sid), encoding="utf-8")
 
+    ntools = toolbox(index)
     tiles = "".join(f'<a class="tile" href="{s["id"]}/index.html"><h3>{esc(s["title"])}</h3><p>{esc(s["desc"])}</p>'
                     f'<div class="n">{planned[s["id"]]} page(s)</div></a>' for s in CFG["sections"])
     home = (f'<section class="hero"><h1>Cyber<span>LabX</span></h1><p>{esc(CFG["tagline"])}</p>'
