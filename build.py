@@ -119,7 +119,8 @@ def script_pages(index: list) -> list:
                 f'<button class="copy" type="button">copy</button></div><pre><code>{esc(text)}</code></pre></div>'
                 f'<div class="sources"><h2>Sources</h2><ul>{"".join(f"<li><a href={chr(34)}{esc(u)}{chr(34)} rel=noopener>{esc(t)}</a></li>" for t, u in src)}</ul></div></article>')
         (OUT / "scripts" / f"{slug}.html").write_text(page(f"{p.name} · {CFG['name']}", body, syn, "../", "scripts"), encoding="utf-8")
-        items.append({"slug": slug, "title": p.name, "summary": syn})
+        lang = {"powercli": "PowerCLI", "network": "PowerShell · SSH"}.get(p.parent.name, {".ps1": "PowerShell", ".sql": "T-SQL", ".sh": "Bash"}[p.suffix])
+        items.append({"slug": slug, "title": p.name, "summary": syn, "lang": lang})
         index.append({"t": p.name, "s": "Scripts", "d": syn, "u": f"scripts/{slug}.html"})
     return items
 
@@ -277,20 +278,29 @@ def build() -> None:
         planned[sid] = len(items)
         if sid == "tools" and (ROOT / "data" / "toolbox.yaml").exists():
             items.insert(0, {"slug": "toolbox", "title": "Toolbox", "summary": "All tools, filterable by blue, red and purple team"})
-        tile = lambda i: (f'<a class="tile" href="{i["slug"]}.html"><h3>{esc(i["title"])}</h3><p>{esc(i["summary"])}</p></a>')
+        def tile(i):
+            if i.get("lang"):   # script: file name breaks at hyphens and between words, language tag
+                name = re.sub(r"(?<=[a-z])(?=[A-Z])|(?<=-)", "<wbr>", esc(re.sub(r"\.(ps1|sh|sql)$", "", i["title"])))
+                return (f'<a class="tile script" href="{i["slug"]}.html"><h3>{name}</h3><p>{esc(i["summary"])}</p>'
+                        f'<span class="lang">{esc(i["lang"])}</span></a>')
+            return f'<a class="tile" href="{i["slug"]}.html"><h3>{esc(i["title"])}</h3><p>{esc(i["summary"])}</p></a>'
+
         soon_tile = lambda x: f'<div class="tile soon"><h3>{esc(x["title"])}</h3><p>Coming soon</p></div>'
         grp = GROUPS.get(sid)
         if grp:
-            by_slug, used, parts = {i["slug"]: i for i in items}, set(), []
+            by_slug, used, parts, chips = {i["slug"]: i for i in items}, set(), [], []
             for gname, slugs in grp.items():
                 tiles = "".join(tile(by_slug[s]) for s in slugs if s in by_slug)
                 used.update(slugs)
                 if tiles:
-                    parts.append(f'<h2 class="group">{esc(gname)}</h2><div class="tiles">{tiles}</div>')
+                    gid = "g-" + re.sub(r"[^a-z0-9]+", "-", gname.lower()).strip("-")
+                    parts.append(f'<section class="sgroup" id="{gid}"><h2 class="group">{esc(gname)}</h2><div class="tiles">{tiles}</div></section>')
+                    chips.append(f'<a class="chip" href="#{gid}">{esc(gname)} <span>{tiles.count("class=\"tile")}</span></a>')
             rest = [i for i in items if i["slug"] not in used]
             if rest:
                 parts.append('<h2 class="group">More</h2><div class="tiles">' + "".join(tile(i) for i in rest) + "</div>")
-            lst = "".join(parts)
+            lst = ('<div class="tbar"><input id="sq" class="tq" type="search" placeholder="Filter this section…"><span id="scount" class="tcount"></span></div>'
+                   f'<nav class="chips">{"".join(chips)}</nav>' + "".join(parts))
         else:
             lst = '<div class="tiles">' + "".join(tile(i) for i in items) + "</div>"
         if soon:

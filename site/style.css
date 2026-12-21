@@ -149,3 +149,14 @@ main .tiles{margin-top:12px}
 @media(max-width:640px){.kev-more{display:none}.kev-tag{font-size:11px}}
 .tmore{margin-top:10px;font-size:13px;padding:5px 12px;border-color:var(--line);color:var(--accent2)}
 .tmore:hover{border-color:var(--accent)}
+
+/* Section pages: filter, jump chips, script tiles */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 8px}
+.chip{font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+.chip span{font-family:var(--mono);font-size:11px;color:var(--accent2);margin-left:2px}
+.chip:hover{border-color:var(--accent);color:var(--text);text-decoration:none}
+.sgroup{scroll-margin-top:80px}
+.tile.script{min-height:0;padding:14px 16px}
+.tile.script h3{font:600 14.5px/1.35 var(--mono);overflow-wrap:anywhere}
+.tile.script p{font-size:13.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tile .lang{margin-top:10px;align-self:flex-start;font:11px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:1px 6px}

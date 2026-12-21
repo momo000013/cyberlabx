@@ -68,6 +68,22 @@ if (tl) {
   apply();
 }
 
+// Section pages: filter tiles, hide empty groups
+const sq = document.getElementById("sq");
+if (sq) {
+  const total = document.querySelectorAll(".sgroup .tile").length, sc = document.getElementById("scount");
+  const run = () => {
+    const w = sq.value.toLowerCase().trim(); let n = 0;
+    document.querySelectorAll(".sgroup").forEach(g => {
+      let k = 0;
+      g.querySelectorAll(".tile").forEach(t => { const ok = !w || t.innerText.toLowerCase().includes(w); t.style.display = ok ? "" : "none"; if (ok) k++; });
+      g.style.display = k ? "" : "none"; n += k;
+    });
+    sc.textContent = n === total ? total + " items" : n + " of " + total;
+  };
+  sq.addEventListener("input", run); run();
+}
+
 // ---------- Subnet calculator ----------
 (() => {
   const inp = document.getElementById("sn-in"), out = document.getElementById("sn-out");
