@@ -1,7 +1,7 @@
 ---
-title: TCP vs UDP
-summary: The two transport protocols of IP networks, how they differ, and how to test each one.
-tldr: TCP sets up a connection and guarantees ordered, complete delivery. UDP just sends datagrams, with no connection, no retransmission and no ordering. A closed TCP port answers; a filtered UDP port usually stays silent.
+title: "TCP vs UDP"
+summary: "The two transport protocols of IP networks, how they differ, and how to test each one."
+tldr: "TCP sets up a connection and guarantees ordered, complete delivery. UDP just sends datagrams, with no connection, no retransmission and no ordering. A closed TCP port answers; a filtered UDP port usually stays silent."
 verified: 2026-12-21
 sources:
   - {title: "RFC 9293 · Transmission Control Protocol (TCP)", url: "https://www.rfc-editor.org/rfc/rfc9293"}

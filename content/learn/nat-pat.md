@@ -1,7 +1,7 @@
 ---
-title: NAT and PAT
-summary: How network address translation works, static NAT vs dynamic NAT vs PAT (overload), port forwarding, and the Cisco commands.
-tldr: NAT rewrites addresses at the network edge so private hosts (RFC 1918) can reach the internet. PAT ("overload") lets many hosts share one public IP by tracking source ports. Port forwarding (static NAT with ports) publishes an inside server.
+title: "NAT and PAT"
+summary: "How network address translation works, static NAT vs dynamic NAT vs PAT (overload), port forwarding, and the Cisco commands."
+tldr: "NAT rewrites addresses at the network edge so private hosts (RFC 1918) can reach the internet. PAT (\"overload\") lets many hosts share one public IP by tracking source ports. Port forwarding (static NAT with ports) publishes an inside server."
 verified: 2026-12-21
 sources:
   - {title: "RFC 3022 · Traditional IP Network Address Translator", url: "https://www.rfc-editor.org/rfc/rfc3022"}

@@ -1,7 +1,7 @@
 ---
-title: IPv4 and subnetting
-summary: IPv4 addresses, masks, CIDR, private ranges and how to subnet quickly by hand.
-tldr: An IPv4 address is 32 bits. The mask (or /prefix) says how many bits are the network. Hosts per subnet = 2^(32 - prefix) - 2. Private ranges are 10/8, 172.16/12 and 192.168/16.
+title: "IPv4 and subnetting"
+summary: "IPv4 addresses, masks, CIDR, private ranges and how to subnet quickly by hand."
+tldr: "An IPv4 address is 32 bits. The mask (or /prefix) says how many bits are the network. Hosts per subnet = 2^(32 - prefix) - 2. Private ranges are 10/8, 172.16/12 and 192.168/16."
 verified: 2026-12-21
 sources:
   - {title: "RFC 791 · Internet Protocol", url: "https://www.rfc-editor.org/rfc/rfc791"}

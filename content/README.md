@@ -6,9 +6,9 @@ Create `content/<section>/<slug>.md`. The slug must match the one in `plan.yaml`
 
 ```yaml
 ---
-title: TCP vs UDP
-summary: One line shown in lists and search.
-tldr: Two lines max, shown at the top of the page.
+title: "TCP vs UDP"
+summary: "One line shown in lists and search."
+tldr: "Two lines max, shown at the top of the page."
 verified: 2026-12-21          # date the official sources were checked
 draft: true                   # optional: page not built
 sources:

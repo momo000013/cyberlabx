@@ -1,7 +1,7 @@
 ---
-title: OSI and TCP/IP models
-summary: The 7 OSI layers and the 4 TCP/IP layers, what lives on each one, and how to troubleshoot layer by layer.
-tldr: The OSI model splits networking into 7 layers, TCP/IP into 4. Real networks run TCP/IP; OSI is the shared vocabulary ("it's a layer 2 problem"). Troubleshoot bottom-up - cable, link, IP, port, application.
+title: "OSI and TCP/IP models"
+summary: "The 7 OSI layers and the 4 TCP/IP layers, what lives on each one, and how to troubleshoot layer by layer."
+tldr: "The OSI model splits networking into 7 layers, TCP/IP into 4. Real networks run TCP/IP; OSI is the shared vocabulary (\"it's a layer 2 problem\"). Troubleshoot bottom-up - cable, link, IP, port, application."
 verified: 2026-12-21
 sources:
   - {title: "ISO/IEC 7498-1 · OSI Basic Reference Model", url: "https://www.iso.org/standard/20269.html"}

@@ -1,7 +1,7 @@
 ---
-title: VLANs and trunking
-summary: What a VLAN is, access vs trunk ports, 802.1Q tagging, the native VLAN and the Cisco commands to configure and check it.
-tldr: A VLAN splits one switch into separate layer 2 networks. Access ports carry one untagged VLAN; trunk ports carry many VLANs with 802.1Q tags. Traffic between VLANs needs a router or L3 switch - and a firewall if you want control.
+title: "VLANs and trunking"
+summary: "What a VLAN is, access vs trunk ports, 802.1Q tagging, the native VLAN and the Cisco commands to configure and check it."
+tldr: "A VLAN splits one switch into separate layer 2 networks. Access ports carry one untagged VLAN; trunk ports carry many VLANs with 802.1Q tags. Traffic between VLANs needs a router or L3 switch - and a firewall if you want control."
 verified: 2026-12-21
 sources:
   - {title: "IEEE 802.1Q · Bridges and Bridged Networks", url: "https://standards.ieee.org/ieee/802.1Q/10323/"}

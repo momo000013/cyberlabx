@@ -1,7 +1,7 @@
 ---
-title: How DHCP works
-summary: The DORA exchange, leases, options, relays, and how to configure and debug DHCP on Windows and Cisco.
-tldr: A client broadcasts Discover, the server Offers an address, the client Requests it and the server Acknowledges (DORA). Across VLANs you need a relay (ip helper-address). No answer = 169.254.x.x.
+title: "How DHCP works"
+summary: "The DORA exchange, leases, options, relays, and how to configure and debug DHCP on Windows and Cisco."
+tldr: "A client broadcasts Discover, the server Offers an address, the client Requests it and the server Acknowledges (DORA). Across VLANs you need a relay (ip helper-address). No answer = 169.254.x.x."
 verified: 2026-12-21
 sources:
   - {title: "RFC 2131 · Dynamic Host Configuration Protocol", url: "https://www.rfc-editor.org/rfc/rfc2131"}

@@ -21,8 +21,8 @@ sections:
     title: Troubleshoot
     desc: Symptom, cause, fix.
   - id: harden
-    title: Harden
-    desc: Hardening and purple team. Attack, then detect.
+    title: Security
+    desc: Hardening, blue, red and purple team. Attack, detect, respond.
   - id: tools
     title: Tools
     desc: Online tools, plus the network, security and admin tools worth knowing.

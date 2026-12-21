@@ -21,6 +21,13 @@ learn:
   - {slug: sql-server-basics, title: SQL Server basics}
   - {slug: siem, title: How a SIEM works}
   - {slug: sso, title: How single sign-on works}
+  - {slug: switch-vs-router, title: Switch vs router vs firewall}
+  - {slug: vpn, title: How a VPN works}
+  - {slug: tls-certificates, title: TLS and certificates}
+  - {slug: zero-trust, title: Zero Trust}
+  - {slug: iam, title: Identity and access management}
+  - {slug: soc, title: What a SOC does}
+  - {slug: defense-in-depth, title: Defense in depth}
 commands:
   - {slug: cisco-ios, title: Cisco IOS cheat sheet}
   - {slug: powershell-essentials, title: PowerShell essentials}
@@ -51,7 +58,7 @@ tools:
   - {slug: ports, title: Ports and protocols table}
   - {slug: network-tools, title: Network tools}
   - {slug: security-tools, title: Security tools}
-  - {slug: github-repos, title: GitHub repositories worth knowing}
+  - {slug: search-engines, title: Security search engines}
 training:
   - {slug: free-training, title: Free training sites}
   - {slug: certifications, title: Certification paths}

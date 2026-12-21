@@ -1,7 +1,7 @@
 ---
-title: Routing basics
-summary: How a router chooses a path - longest prefix match, administrative distance, static routes, default route - and how to read a routing table.
-tldr: A router sends each packet to the most specific matching route (longest prefix). If two sources know the same prefix, the lowest administrative distance wins. No match and no default route = packet dropped.
+title: "Routing basics"
+summary: "How a router chooses a path - longest prefix match, administrative distance, static routes, default route - and how to read a routing table."
+tldr: "A router sends each packet to the most specific matching route (longest prefix). If two sources know the same prefix, the lowest administrative distance wins. No match and no default route = packet dropped."
 verified: 2026-12-21
 sources:
   - {title: "RFC 1812 · Requirements for IP Version 4 Routers", url: "https://www.rfc-editor.org/rfc/rfc1812"}
@@ -61,10 +61,10 @@ ip route get 10.10.20.5 — route used for one destination
 :::
 
 ```powershell run
-route -p add 10.20.0.0 mask 255.255.0.0 10.10.0.254
+route /p add 10.20.0.0 mask 255.255.0.0 10.10.0.254
 ```
 
-`-p` makes the route persistent across reboots. Without it, the route is lost at restart.
+`/p` makes the route persistent across reboots. Without it, the route is lost at restart.
 
 ## Pitfalls
 

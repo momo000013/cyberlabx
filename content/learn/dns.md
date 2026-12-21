@@ -1,7 +1,7 @@
 ---
-title: How DNS works
-summary: Resolution step by step, the record types you will meet, caching and TTL, and the commands to query and debug DNS.
-tldr: A client asks its resolver; the resolver walks root → TLD → authoritative server and caches the answer for the TTL. Most "network problems" are DNS problems - always check resolution first.
+title: "How DNS works"
+summary: "Resolution step by step, the record types you will meet, caching and TTL, and the commands to query and debug DNS."
+tldr: "A client asks its resolver; the resolver walks root → TLD → authoritative server and caches the answer for the TTL. Most \"network problems\" are DNS problems - always check resolution first."
 verified: 2026-12-21
 sources:
   - {title: "RFC 1034 · Domain Names, Concepts and Facilities", url: "https://www.rfc-editor.org/rfc/rfc1034"}
