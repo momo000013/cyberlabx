@@ -1,7 +1,7 @@
 ---
 title: "Useful T-SQL admin queries"
 summary: "Read-only queries for SQL Server admins: version, sessions, blocking, waits, job failures, sysadmin members, index fragmentation and log reuse."
-tldr: "A handful of DMV queries answer most daily questions: who is connected, who blocks whom, what the server waits on, which jobs failed, who is sysadmin, and why the log does not shrink. All of them are read-only."
+tldr: "A handful of DMV queries answer most daily questions: who is connected, who blocks whom, what the server waits on, which jobs failed, who is sysadmin, and why the log does not shrink. The detailed queries are read-only; the few quick commands that change something are marked."
 verified: 2026-12-21
 sources:
   - {title: "Microsoft Learn · System dynamic management views", url: "https://learn.microsoft.com/en-us/sql/relational-databases/system-dynamic-management-views/system-dynamic-management-views"}
@@ -10,14 +10,38 @@ sources:
   - {title: "Microsoft Learn · sysjobhistory", url: "https://learn.microsoft.com/en-us/sql/relational-databases/system-tables/dbo-sysjobhistory-transact-sql"}
 ---
 
-## Version and uptime
+## Quick commands
+
+:::cards
+## Server
+SELECT @@VERSION; — version, edition, build
+SELECT name, state_desc, recovery_model_desc FROM sys.databases; — databases, state, recovery model
+EXEC sp_configure; — server settings
+EXEC sp_readerrorlog 0, 1, N'error'; — errors in the current SQL Server log
+## Space
+EXEC sp_helpdb; — every database with its size
+DBCC SQLPERF(LOGSPACE); — log size and % used, per database
+EXEC sp_spaceused; — size of the current database
+## Sessions
+EXEC sp_who2; — sessions, the BlkBy column shows blocking
+DBCC INPUTBUFFER(53); — last statement sent by session 53
+KILL 53; — ends session 53, rolls back its work
+## Integrity and backup
+DBCC CHECKDB (N'ClxReports') WITH NO_INFOMSGS; — consistency check of one database
+BACKUP DATABASE ClxReports TO DISK = N'D:\Backup\ClxReports.bak' WITH COMPRESSION, CHECKSUM; — full backup (writes a file)
+RESTORE VERIFYONLY FROM DISK = N'D:\Backup\ClxReports.bak' WITH CHECKSUM; — checks that a backup file is readable
+:::
+
+## Detailed queries
+
+### Version and uptime
 
 ```sql run
 SELECT @@SERVERNAME AS server_name, @@VERSION AS version, sqlserver_start_time
 FROM sys.dm_os_sys_info;
 ```
 
-## Who is connected
+### Who is connected
 
 ```sql run
 SELECT session_id, login_name, host_name, program_name, status, last_request_end_time
@@ -26,7 +50,7 @@ WHERE is_user_process = 1
 ORDER BY login_name;
 ```
 
-## Who blocks whom
+### Who blocks whom
 
 ```sql run
 SELECT r.session_id, r.blocking_session_id, r.wait_type, r.wait_time, r.command,
@@ -36,7 +60,7 @@ CROSS APPLY sys.dm_exec_sql_text(r.sql_handle) AS t
 WHERE r.blocking_session_id <> 0;
 ```
 
-## What the server waits on (top 10)
+### What the server waits on (top 10)
 
 ```sql run
 SELECT TOP (10) wait_type, wait_time_ms / 1000 AS wait_s, waiting_tasks_count
@@ -47,7 +71,7 @@ ORDER BY wait_time_ms DESC;
 
 Waits accumulate since the last restart. The exclusion list here is short; idle waits can still appear.
 
-## Failed SQL Agent jobs (last 7 days)
+### Failed SQL Agent jobs (last 7 days)
 
 ```sql run
 SELECT j.name AS job_name, h.step_name, h.run_date, h.run_time, h.message
@@ -58,7 +82,7 @@ WHERE h.run_status = 0                                       -- 0 = failed
 ORDER BY h.run_date DESC, h.run_time DESC;
 ```
 
-## Who is sysadmin
+### Who is sysadmin
 
 ```sql run
 SELECT m.name AS member, m.type_desc
@@ -68,7 +92,7 @@ JOIN sys.server_principals AS m ON m.principal_id = rm.member_principal_id
 WHERE r.name = 'sysadmin';
 ```
 
-## Why the log does not shrink
+### Why the log does not shrink
 
 ```sql run
 SELECT name, recovery_model_desc, log_reuse_wait_desc FROM sys.databases;
@@ -76,7 +100,7 @@ SELECT name, recovery_model_desc, log_reuse_wait_desc FROM sys.databases;
 
 `LOG_BACKUP` = no log backups in FULL recovery. `ACTIVE_TRANSACTION` = a long open transaction.
 
-## Index fragmentation (current database)
+### Index fragmentation (current database)
 
 ```sql run
 SELECT OBJECT_NAME(s.object_id) AS table_name, i.name AS index_name,

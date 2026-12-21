@@ -1176,3 +1176,75 @@ tools:
   cat: training
   team: purple
   kind: service
+- name: Zenmap
+  url: https://nmap.org/zenmap/
+  desc: Graphical front end for Nmap, with saved scan profiles and a network topology view.
+  cat: network
+  team: blue
+  kind: tool
+- name: Ncat
+  url: https://nmap.org/ncat/
+  desc: Modern netcat from the Nmap project to test a port, open a listener or move data over TCP, UDP or TLS.
+  cat: network
+  team: blue
+  kind: tool
+- name: tcpdump
+  url: https://www.tcpdump.org/
+  desc: Command-line packet capture for Linux and Unix; write a pcap on a server and open it in Wireshark.
+  cat: network
+  team: blue
+  kind: tool
+- name: mtr
+  url: https://github.com/traviscross/mtr
+  desc: Traceroute and ping combined, hop by hop, to see where packet loss or latency starts.
+  cat: network
+  team: blue
+  kind: tool
+- name: Advanced IP Scanner
+  url: https://www.advanced-ip-scanner.com/
+  desc: Free Windows scanner that lists devices on a subnet with names, MAC vendors and open shares.
+  cat: network
+  team: blue
+  kind: tool
+- name: PingPlotter
+  url: https://www.pingplotter.com/
+  desc: Graphical latency and packet-loss tracking over time, to prove where a connection degrades.
+  cat: network
+  team: blue
+  kind: tool
+- name: PsPing
+  url: https://learn.microsoft.com/en-us/sysinternals/downloads/psping
+  desc: Sysinternals tool for ICMP and TCP ping, latency and bandwidth tests from Windows.
+  cat: network
+  team: blue
+  kind: tool
+- name: SmokePing
+  url: https://oss.oetiker.ch/smokeping/
+  desc: Long-term latency monitoring with graphs that show jitter and loss at a glance (made in Switzerland).
+  cat: network
+  team: blue
+  kind: tool
+- name: ntopng
+  url: https://www.ntop.org/products/traffic-analysis/ntop/
+  desc: Web-based traffic analysis from NetFlow, sFlow or a mirror port, by host, application and country.
+  cat: network
+  team: blue
+  kind: tool
+- name: Cisco Packet Tracer
+  url: https://www.netacad.com/cisco-packet-tracer
+  desc: Free Cisco network simulator to practise switching, routing and CCNA labs.
+  cat: network
+  team: blue
+  kind: tool
+- name: GNS3
+  url: https://www.gns3.com/
+  desc: Network emulator that runs real router, switch and firewall images for labs.
+  cat: network
+  team: blue
+  kind: tool
+- name: EVE-NG
+  url: https://www.eve-ng.net/
+  desc: Browser-based network emulation platform for multi-vendor labs.
+  cat: network
+  team: blue
+  kind: tool

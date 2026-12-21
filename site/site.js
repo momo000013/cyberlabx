@@ -33,13 +33,20 @@ if (q && res) {
 // Toolbox filters
 const tl = document.getElementById("tl");
 if (tl) {
-  const st = { team: "", cat: "" }, tq = document.getElementById("tq");
+  const st = { team: "", cat: "" }, tq = document.getElementById("tq"), cnt = document.getElementById("tcount");
+  const all = tl.querySelectorAll(".tool").length;
   const apply = () => {
     const w = (tq.value || "").toLowerCase();
-    tl.querySelectorAll(".tool").forEach(el => {
-      const ok = (!st.team || el.dataset.team === st.team) && (!st.cat || el.dataset.cat === st.cat) && (!w || el.innerText.toLowerCase().includes(w));
-      el.style.display = ok ? "" : "none";
+    let shown = 0;
+    tl.querySelectorAll(".tgroup").forEach(g => {
+      let n = 0;
+      g.querySelectorAll(".tool").forEach(el => {
+        const ok = (!st.team || el.dataset.team === st.team) && (!st.cat || el.dataset.cat === st.cat) && (!w || el.innerText.toLowerCase().includes(w));
+        el.style.display = ok ? "" : "none"; if (ok) n++;
+      });
+      g.style.display = n ? "" : "none"; shown += n;
     });
+    cnt.textContent = shown === all ? all + " tools" : shown + " of " + all;
     document.querySelectorAll(".btn.f").forEach(b => b.classList.toggle("on", st[b.dataset.g] === b.dataset.v));
   };
   document.querySelectorAll(".btn.f").forEach(b => b.addEventListener("click", () => { st[b.dataset.g] = b.dataset.v; apply(); }));

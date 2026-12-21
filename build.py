@@ -217,17 +217,22 @@ def toolbox(index: list) -> int:
     btn = lambda grp, val, label: f'<button class="btn f" data-g="{grp}" data-v="{val}">{esc(label)}</button>'
     filt = ('<div class="filters">' + btn("team", "", "All teams") + "".join(btn("team", k, v) for k, v in teams.items()) + "</div>"
             '<div class="filters">' + btn("cat", "", "All categories") + "".join(btn("cat", k, v) for k, v in cats.items()) + "</div>")
-    rows = []
+    by_cat = {}
     for x in sorted(tools, key=lambda x: x["name"].lower()):
-        rows.append(f'<a class="item tool" href="{esc(x["url"])}" rel="noopener" target="_blank" data-team="{x.get("team","blue")}" data-cat="{x["cat"]}">'
-                    f'<b>{esc(x["name"])}</b> <span class="team {x.get("team","blue")}">{teams.get(x.get("team","blue"),"")}</span>'
-                    f' <span class="kind">{esc(cats.get(x["cat"], x["cat"]))} · {esc(x.get("kind","tool"))}</span><p>{esc(x["desc"])}</p></a>')
+        team = x.get("team", "blue")
+        dom = re.sub(r"^https?://(www\.)?([^/]+).*$", r"\2", x["url"])
+        by_cat.setdefault(x["cat"], []).append(
+            f'<a class="tool" href="{esc(x["url"])}" rel="noopener" target="_blank" data-team="{team}" data-cat="{x["cat"]}">'
+            f'<span class="t-top"><b>{esc(x["name"])}</b><span class="team {team}">{teams.get(team, "").split()[0]}</span></span>'
+            f'<p>{esc(x["desc"])}</p><span class="t-dom">{esc(dom)} · {esc(x.get("kind", "tool"))}</span></a>')
         index.append({"t": x["name"], "s": "Tools", "d": x["desc"], "u": x["url"]})
+    groups = "".join(f'<section class="tgroup" data-cat="{k}"><h2 class="group">{esc(v)} <span class="n">{len(by_cat[k])}</span></h2>'
+                     f'<div class="tgrid">{"".join(by_cat[k])}</div></section>' for k, v in cats.items() if k in by_cat)
     body = ('<div class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Tools</a></div>'
             f'<h1>Toolbox</h1><p class="meta">{len(tools)} tools, services and references for blue, red and purple teams. '
-            'Every link goes to the official site or repository.</p>'
-            '<div class="callout warn"><b>Red team tools:</b> only on systems you own or are explicitly authorised to test.</div>'
-            f'<input id="tq" class="tq" type="search" placeholder="Filter tools…">{filt}<div class="list" id="tl">{"".join(rows)}</div>')
+            'Every link goes to the official site or repository. Red team tools: only on systems you own or are explicitly authorised to test.</p>'
+            f'<div class="tbar"><input id="tq" class="tq" type="search" placeholder="Filter tools… (name, use, site)"><span id="tcount" class="tcount"></span></div>'
+            f'{filt}<div id="tl">{groups}</div>')
     (OUT / "tools" / "toolbox.html").write_text(page(f"Toolbox · {CFG['name']}", body, "Blue, red and purple team toolbox", "../", "tools"), encoding="utf-8")
     index.append({"t": "Toolbox", "s": "Tools", "d": "All tools, filterable by team and category", "u": "tools/toolbox.html"})
     return len(tools)
