@@ -25,7 +25,15 @@ if [ "$(id -u)" -ne 0 ]; then
 fi
 
 # Effective configuration, lower-case keys
-cfg="$(sshd -T 2>/dev/null)" || { echo "sshd -T failed: is the OpenSSH server installed?" >&2; exit 1; }
+if ! command -v sshd >/dev/null 2>&1; then
+    echo "sshd not found: is the OpenSSH server installed?" >&2
+    exit 1
+fi
+if ! cfg="$(sshd -T 2>&1)"; then
+    echo "sshd -T failed:" >&2
+    printf '%s\n' "$cfg" >&2        # show sshd's own error (bad option, missing /run/sshd, ...)
+    exit 1
+fi
 
 check() {   # check <key> <expected value> <why>
     local key="$1" want="$2" why="$3" have

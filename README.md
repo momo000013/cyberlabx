@@ -24,6 +24,14 @@ python build.py
 
 While `construction: true` is set in `config.yaml`, the public site shows only the "Under construction" page and the full site is built into `_preview/`.
 
+## Tests
+
+`tests/Invoke-ClxScriptTests.ps1` checks the logic of every PowerShell script against simulated AD, Exchange, DHCP, CIM and vCenter answers. It runs on every push. Bash scripts are syntax-checked and were run on a real Ubuntu host. These tests do not replace a run in a lab against real systems.
+
+```bash
+pwsh -NoProfile -File tests/Invoke-ClxScriptTests.ps1
+```
+
 ## Writing a page
 
 See [content/README.md](content/README.md).
