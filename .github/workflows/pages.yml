@@ -2,6 +2,9 @@ name: CyberLabX
 on:
   push:
     branches: [main]
+  # Pull requests are built and tested, never deployed.
+  pull_request:
+    branches: [main]
   workflow_dispatch:
   # Daily rebuild so the "Exploited now" ticker stays current: 05:07 UTC = 06:07 in Zurich in winter, 07:07 in summer
   schedule:
@@ -11,7 +14,7 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   build:
@@ -32,11 +35,13 @@ jobs:
           pwsh -NoProfile -File tests/Invoke-ClxScriptTests.ps1
           for f in scripts/bash/*.sh; do bash -n "$f"; done
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
         with:
           path: _site
   # While construction: true in config.yaml, only the "Under construction" page is published.
   deploy:
     needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
