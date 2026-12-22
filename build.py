@@ -12,6 +12,7 @@ Special blocks in the Markdown body:
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
@@ -225,7 +226,7 @@ def page(title: str, body: str, desc: str = "", root: str = "", on: str = "") ->
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc or CFG['tagline'])}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1220'/%3E%3Cpath d='M20 10h-6a5 5 0 000 12h6' stroke='%2310b981' stroke-width='2.6' fill='none'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="{root}style.css"></head><body>
+<link rel="stylesheet" href="{root}style.css?v={hashlib.md5((ROOT / 'site' / 'style.css').read_bytes()).hexdigest()[:8]}"></head><body>
 <header class="top"><a class="brand" href="{root}index.html"><span class="logo">C<b>X</b></span>{esc(CFG['name'])}</a><nav>{nav}</nav></header>
 <main>{body}</main>
 <footer>{esc(CFG['name'])} · Commands and scripts are provided as is: test them before using them in production. · <a href="mailto:{esc(CFG['contact'])}">{esc(CFG['contact'])}</a><div class="sister">Threat intelligence: <a href="https://thethreatwatch.com" rel="noopener">The Threat Watch</a> · <a href="https://exploitwatch.net" rel="noopener">ExploitWatch</a> · <a href="https://aithreatwatch.net" rel="noopener">AI Threat Watch</a> · <a href="https://swissthreatwatch.ch" rel="noopener">Swiss Threat Watch</a> · <a href="https://x.com/TheThreatWatch" rel="noopener me">X @TheThreatWatch</a> · <a href="https://www.linkedin.com/company/thethreatwatch/" rel="noopener me">LinkedIn</a></div></footer>
