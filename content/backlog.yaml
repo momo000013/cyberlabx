@@ -4,7 +4,7 @@
 items:
   - {section: learn, slug: ipv6-basics, title: "IPv6 basics: addresses, SLAAC, DHCPv6", status: done}
   - {section: commands, slug: proxmox-cli, title: "Proxmox VE CLI (qm, pct, pvecm, pvesm)", status: done}
-  - {section: harden, slug: adcs-hardening, title: "AD CS hardening (ESC1 to ESC8)", status: todo}
+  - {section: harden, slug: adcs-hardening, title: "AD CS hardening (ESC1 to ESC8)", status: done}
   - {section: troubleshoot, slug: ad-replication, title: "AD replication problems", status: todo}
   - {section: learn, slug: pki-adcs, title: "PKI and Active Directory Certificate Services", status: todo}
   - {section: scripts, slug: Get-ClxAdcsTemplateAudit, title: "Audit AD CS certificate templates", status: todo}
@@ -28,7 +28,7 @@ items:
   - {section: scripts, slug: Get-ClxHyperVReport, title: "Hyper-V hosts and VMs report", status: todo}
   - {section: learn, slug: failover-clustering, title: "Windows Failover Clustering", status: todo}
   - {section: commands, slug: openssl, title: "OpenSSL cheat sheet", status: todo}
-  - {section: harden, slug: sigma-rules, title: "Sigma rules: write and convert", status: todo}
+  - {section: harden, slug: sigma-rules, title: "Sigma rules: write and convert", status: done}
   - {section: troubleshoot, slug: mail-queue, title: "Exchange mail stuck in queues", status: todo}
   - {section: learn, slug: dfs-namespaces, title: "DFS Namespaces and Replication", status: todo}
   - {section: scripts, slug: clx-proxmox-report, title: "Proxmox VE report through the API (bash)", status: todo}
