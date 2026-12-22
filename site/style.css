@@ -160,3 +160,7 @@ main .tiles{margin-top:12px}
 .tile.script h3{font:600 14.5px/1.35 var(--mono);overflow-wrap:anywhere}
 .tile.script p{font-size:13.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .tile .lang{margin-top:10px;align-self:flex-start;font:11px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+
+/* 22.12 : blocs de résultat et tableaux sans débordement sur téléphone */
+pre{max-width:100%;overflow-x:auto}
+@media (max-width:700px){table{display:block;overflow-x:auto}}

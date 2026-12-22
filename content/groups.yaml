@@ -62,6 +62,7 @@ harden:
   Blue & purple team:
   - event-ids
   - attack-detect
+  - sigma-rules
   - incident-first-steps
   Hardening:
   - veeam-hardening
