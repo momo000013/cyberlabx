@@ -36,7 +36,7 @@ An enterprise CA issues certificates that Windows accepts for logon. If an attac
 | ESC7 | Unprivileged groups hold Manage CA or Manage Certificates on the CA | Remove those rights from everyone but the PKI administrators |
 | ESC8 | Web enrollment endpoints accept NTLM without HTTPS or Extended Protection, so a relayed authentication can request a certificate | Disable HTTP, require HTTPS, enable Extended Protection (EPA), reduce NTLM |
 
-Microsoft Defender for Identity also reports two newer items: ESC11 (RPC enrollment without encryption) and ESC15 (a template flaw fixed by a security update, CVE-2024-49019). Both are covered below.
+Microsoft Defender for Identity also reports two newer items: ESC11 (RPC enrollment without encryption) and ESC15 (a template flaw fixed by a security update, CVE-2024-49019). For ESC11 see below. For ESC15, Microsoft's remediation is to remove enrollment rights for unprivileged users on the affected templates, turn off Supply in the request, and install the relevant security update on the AD CS servers.
 
 ## Audit the current state
 
