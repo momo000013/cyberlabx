@@ -228,7 +228,7 @@ def page(title: str, body: str, desc: str = "", root: str = "", on: str = "") ->
 <link rel="stylesheet" href="{root}style.css"></head><body>
 <header class="top"><a class="brand" href="{root}index.html"><span class="logo">C<b>X</b></span>{esc(CFG['name'])}</a><nav>{nav}</nav></header>
 <main>{body}</main>
-<footer>{esc(CFG['name'])} · Commands and scripts are provided as is: test them before using them in production. · <a href="mailto:{esc(CFG['contact'])}">{esc(CFG['contact'])}</a><div class="sister">Threat intelligence: <a href="https://thethreatwatch.com" rel="noopener">The Threat Watch</a> · <a href="https://exploitwatch.net" rel="noopener">ExploitWatch</a> · <a href="https://aithreatwatch.net" rel="noopener">AI Threat Watch</a> · <a href="https://swissthreatwatch.ch" rel="noopener">Swiss Threat Watch</a></div></footer>
+<footer>{esc(CFG['name'])} · Commands and scripts are provided as is: test them before using them in production. · <a href="mailto:{esc(CFG['contact'])}">{esc(CFG['contact'])}</a><div class="sister">Threat intelligence: <a href="https://thethreatwatch.com" rel="noopener">The Threat Watch</a> · <a href="https://exploitwatch.net" rel="noopener">ExploitWatch</a> · <a href="https://aithreatwatch.net" rel="noopener">AI Threat Watch</a> · <a href="https://swissthreatwatch.ch" rel="noopener">Swiss Threat Watch</a> · <a href="https://x.com/TheThreatWatch" rel="noopener me">X @TheThreatWatch</a></div></footer>
 <script src="{root}site.js"></script></body></html>"""
 
 
