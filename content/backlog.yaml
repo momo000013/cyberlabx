@@ -52,3 +52,8 @@ items:
   - {section: commands, slug: docker-cli, title: "Docker CLI", status: todo}
   - {section: harden, slug: linux-hardening, title: "Linux server hardening", status: todo}
   - {section: troubleshoot, slug: rds-issues, title: "RDS session problems", status: todo}
+  - {section: learn, slug: sentinel-kql, title: "Microsoft Sentinel and KQL basics", status: todo}
+  - {section: commands, slug: kql, title: "KQL cheat sheet for security logs", status: todo}
+  - {section: harden, slug: veeam-hardening, title: "Veeam Backup & Replication hardening", status: todo}
+  - {section: learn, slug: nutanix-basics, title: "Nutanix AHV basics", status: todo}
+  - {section: harden, slug: dfir-first-evidence, title: "DFIR: collect evidence on a Windows server", status: todo}
