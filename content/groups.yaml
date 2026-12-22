@@ -66,6 +66,7 @@ harden:
   Hardening:
   - veeam-hardening
   - exchange-patching
+  - cve-to-verified-fix
   - ad-hardening
   - rdp-hardening
   - ssh-hardening
