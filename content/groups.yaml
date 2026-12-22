@@ -24,6 +24,7 @@ learn:
   - exchange-architecture
   - exchange-online
   Virtualization & databases:
+  - nutanix-basics
   - virtualization-platforms
   - vmware-esxi-vcenter
   - vsphere-networking
@@ -36,12 +37,17 @@ learn:
   - siem
   - soc
   - sso
+  Microsoft 365 & security:
+  - intune-basics
+  - defender-for-endpoint
+  - sentinel-kql
 commands:
   Windows:
   - powershell-essentials
   - windows-cmd
   - exchange-shell
   Network & firewall:
+  - fortinet-cli
   - cisco-ios
   - sophos-xgs-cli
   Linux:
@@ -50,12 +56,15 @@ commands:
   Virtualization & databases:
   - powercli
   - tsql-admin
+  Microsoft 365 & security:
+  - kql
 harden:
   Blue & purple team:
   - event-ids
   - attack-detect
   - incident-first-steps
   Hardening:
+  - veeam-hardening
   - exchange-patching
   - ad-hardening
   - rdp-hardening

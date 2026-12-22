@@ -1,5 +1,9 @@
 # Planned pages (50). A planned page shows as "Coming soon" until content/<section>/<slug>.md exists.
 learn:
+  - {slug: nutanix-basics, title: "Nutanix AHV basics"}
+  - {slug: sentinel-kql, title: "Microsoft Sentinel and KQL basics"}
+  - {slug: defender-for-endpoint, title: "Microsoft Defender for Endpoint basics"}
+  - {slug: intune-basics, title: "Intune basics"}
   - {slug: tcp-vs-udp, title: TCP vs UDP}
   - {slug: osi-tcpip, title: OSI and TCP/IP models}
   - {slug: ipv4-subnetting, title: IPv4 and subnetting}
@@ -29,6 +33,8 @@ learn:
   - {slug: soc, title: What a SOC does}
   - {slug: defense-in-depth, title: Defense in depth}
 commands:
+  - {slug: fortinet-cli, title: "FortiGate CLI"}
+  - {slug: kql, title: "KQL cheat sheet for security logs"}
   - {slug: cisco-ios, title: Cisco IOS cheat sheet}
   - {slug: powershell-essentials, title: PowerShell essentials}
   - {slug: windows-cmd, title: Windows CMD network commands}
@@ -46,6 +52,7 @@ troubleshoot:
   - {slug: vm-snapshots-backups, title: VM snapshots and backups}
   - {slug: sql-backup-restore, title: SQL Server backup and restore}
 harden:
+  - {slug: veeam-hardening, title: "Veeam Backup and Replication hardening"}
   - {slug: ad-hardening, title: Active Directory hardening}
   - {slug: event-ids, title: Windows Event IDs that matter}
   - {slug: ssh-hardening, title: SSH hardening}
