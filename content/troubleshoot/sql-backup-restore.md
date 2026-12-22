@@ -9,6 +9,11 @@ sources:
   - {title: "Microsoft Learn · Tail-log backups", url: "https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/tail-log-backups-sql-server"}
 ---
 
+## Before you start
+
+- You need: The backup files, permission to restore databases and enough free disk space.
+- Good to know: Reading the backup header only reads; a restore can overwrite a database. Test the restore on another server first.
+
 ## 1. Check what is in the backup files
 
 ```sql run

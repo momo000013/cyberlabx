@@ -14,6 +14,11 @@ sources:
   - {title: "Microsoft Learn · Appendix L, Events to Monitor", url: "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/appendix-l--events-to-monitor"}
 ---
 
+## Before you start
+
+- You need: A lab you own, or written authorisation for the exact systems tested.
+- Good to know: Running a technique changes the target and triggers alerts. Never run it on production without approval.
+
 <div class="callout warn"><b>Lab only.</b> Run attack techniques only on systems you own or are explicitly authorised to test.</div>
 
 ## The purple team loop

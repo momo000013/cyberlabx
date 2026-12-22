@@ -10,6 +10,11 @@ sources:
   - {title: "CIS Benchmarks (Microsoft SQL Server)", url: "https://www.cisecurity.org/cis-benchmarks"}
 ---
 
+## Before you start
+
+- You need: sysadmin, or the specific permissions for each setting, and a tested backup.
+- Good to know: The check queries only read; checklist items change the server and can affect applications.
+
 ## Checklist
 
 | # | Measure |

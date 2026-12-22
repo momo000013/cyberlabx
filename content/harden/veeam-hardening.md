@@ -10,6 +10,11 @@ sources:
   - {title: "Veeam Best Practice · Encryption", url: "https://bp.veeam.com/vbr/Support/S_Encryption/overview.html"}
 ---
 
+## Before you start
+
+- You need: Veeam Backup & Replication administrator rights and administrator access to its servers.
+- Good to know: Applies changes to the backup infrastructure: check the vendor documentation for your version and keep a configuration backup.
+
 ## Checklist
 
 | Area | Do |

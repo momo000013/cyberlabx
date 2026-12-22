@@ -8,6 +8,11 @@ sources:
   - {title: "PowerShell Gallery · VMware.PowerCLI", url: "https://www.powershellgallery.com/packages/VMware.PowerCLI"}
 ---
 
+## Before you start
+
+- You need: PowerShell with the VCF PowerCLI or VMware PowerCLI module and a vCenter or ESXi account with the needed role.
+- Good to know: `Get-` commands only read; power, snapshot and `Set-` commands change virtual machines.
+
 ## Install and connect
 
 ```powershell run

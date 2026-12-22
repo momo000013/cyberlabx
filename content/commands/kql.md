@@ -8,6 +8,11 @@ sources:
   - {title: "Microsoft Learn · Sample KQL queries", url: "https://learn.microsoft.com/en-us/azure/sentinel/datalake/kql-sample-queries"}
 ---
 
+## Before you start
+
+- You need: Read access to a Log Analytics workspace or Microsoft Sentinel that holds the tables used.
+- Good to know: Queries only read. Table and column names depend on your data connectors.
+
 :::cards
 ## Filter
 where TimeGenerated > ago(1d) — last 24 hours

@@ -11,6 +11,11 @@ sources:
   - {title: "Microsoft Learn · Get-WinEvent", url: "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent"}
 ---
 
+## Before you start
+
+- You need: Rights to read the Security log (administrator or Event Log Readers).
+- Good to know: Queries only read. An event appears only if its audit policy is enabled; changing the policy changes what the system records.
+
 ## Logons and authentication (Security log)
 
 | ID | Event | Watch for |

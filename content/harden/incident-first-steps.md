@@ -10,6 +10,11 @@ sources:
   - {title: "No More Ransom", url: "https://www.nomoreransom.org/"}
 ---
 
+## Before you start
+
+- You need: Administrator access to the affected system and the contact list of your incident team.
+- Good to know: Collect evidence before changing anything. Legal duties to report depend on your country and sector.
+
 ## The first hour
 
 ![incident first hour diagram](../img/incident-first-hour.svg)

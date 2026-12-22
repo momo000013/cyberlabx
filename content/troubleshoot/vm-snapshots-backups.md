@@ -9,6 +9,11 @@ sources:
   - {title: "CISA · #StopRansomware guide (offline backups)", url: "https://www.cisa.gov/stopransomware/ransomware-guide"}
 ---
 
+## Before you start
+
+- You need: Rights on the hypervisor and on the backup software.
+- Good to know: Listing snapshots only reads; deleting or reverting changes the virtual machine. Reverting loses data written since the snapshot.
+
 ## Snapshot vs backup
 
 | | Snapshot / checkpoint | Backup |

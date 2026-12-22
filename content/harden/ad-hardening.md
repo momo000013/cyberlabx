@@ -12,6 +12,11 @@ sources:
   - {title: "PingCastle", url: "https://www.pingcastle.com/"}
 ---
 
+## Before you start
+
+- You need: A domain account to read; Domain Admin or delegated rights to change settings.
+- Good to know: The checks only read. Apply changes one at a time, test them and keep a way back: some block old systems or applications.
+
 ## Priority list
 
 | # | Measure | Why |

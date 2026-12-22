@@ -10,6 +10,11 @@ sources:
   - {title: "Microsoft Learn · chkdsk", url: "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/chkdsk"}
 ---
 
+## Before you start
+
+- You need: Local administrator rights and an elevated prompt.
+- Good to know: Information commands only read; repair commands change system files and may need a restart. Back up first.
+
 ## Where to look first
 
 | Tool | Open with | Shows |

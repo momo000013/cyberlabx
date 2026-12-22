@@ -10,6 +10,11 @@ sources:
   - {title: "Microsoft Learn · Get-WinEvent", url: "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent"}
 ---
 
+## Before you start
+
+- You need: Windows PowerShell 5.1 or PowerShell 7; an elevated console for system and security data.
+- Good to know: `Get-` commands only read; check other verbs with `-WhatIf` when the command supports it.
+
 :::cards
 ## Find and learn
 Get-Command *dns* — find commands by name

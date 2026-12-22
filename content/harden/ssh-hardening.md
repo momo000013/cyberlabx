@@ -10,6 +10,11 @@ sources:
   - {title: "ssh-audit", url: "https://github.com/jtesta/ssh-audit"}
 ---
 
+## Before you start
+
+- You need: Root or `sudo` rights and a second session or console access.
+- Good to know: Audit commands only read; editing the configuration and reloading changes who can log in.
+
 <div class="callout warn"><b>Do not lock yourself out.</b> Keep one SSH session open while you change and reload the configuration, and test a new login from a second session before closing the first.</div>
 
 ## Step 1: keys first

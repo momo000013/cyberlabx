@@ -10,6 +10,11 @@ sources:
   - {title: "man7.org · journalctl(1)", url: "https://man7.org/linux/man-pages/man1/journalctl.1.html"}
 ---
 
+## Before you start
+
+- You need: A shell account; `sudo` for system files, users, packages and services.
+- Good to know: Listing and reading commands are safe; `rm`, `chmod`, `chown`, user and package commands change the system. Package commands differ between distributions.
+
 ## Filesystem layout
 
 | Path | Content |

@@ -10,6 +10,11 @@ sources:
   - {title: "Microsoft Learn · sysjobhistory", url: "https://learn.microsoft.com/en-us/sql/relational-databases/system-tables/dbo-sysjobhistory-transact-sql"}
 ---
 
+## Before you start
+
+- You need: A SQL Server login; most server views need VIEW SERVER STATE or a similar permission.
+- Good to know: `SELECT` queries only read; backup, integrity checks and `KILL` act on the server. Some views depend on the SQL Server version.
+
 ## Quick commands
 
 :::cards

@@ -11,6 +11,11 @@ sources:
   - {title: "RFC 1034 · Domain Names, Concepts and Facilities", url: "https://www.rfc-editor.org/rfc/rfc1034"}
 ---
 
+## Before you start
+
+- You need: A client that shows the problem; DNS server rights for the server checks.
+- Good to know: Lookups only read; flushing a cache or editing a record changes behaviour.
+
 ## Ask each layer
 
 | Step | Command | What it tells you |

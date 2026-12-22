@@ -10,6 +10,11 @@ sources:
   - {title: "Microsoft · Exchange HealthChecker", url: "https://microsoft.github.io/CSS-Exchange/Diagnostics/HealthChecker/"}
 ---
 
+## Before you start
+
+- You need: Exchange Management Shell (on-premises) or the ExchangeOnlineManagement module (online), with an Exchange role that covers the task.
+- Good to know: `Get-` and `Test-` commands only read; `Set-`, `New-`, `Add-` and `Remove-` change mailboxes or mail flow.
+
 ## Connect
 
 ```powershell run

@@ -9,6 +9,11 @@ sources:
   - {title: "Microsoft Learn · robocopy", url: "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy"}
 ---
 
+## Before you start
+
+- You need: Command Prompt; run as administrator for services, firewall, accounts and repair commands.
+- Good to know: Display commands only read; `add`, `delete`, `set`, `start` and `stop` forms change the system.
+
 :::cards
 ## IP and DNS
 ipconfig /all — full IP configuration

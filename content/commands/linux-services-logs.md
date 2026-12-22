@@ -10,6 +10,11 @@ sources:
   - {title: "man7.org · crontab(5)", url: "https://man7.org/linux/man-pages/man5/crontab.5.html"}
 ---
 
+## Before you start
+
+- You need: A distribution that uses systemd; `sudo` to manage services and read all logs.
+- Good to know: `status` and `journalctl` only read; `start`, `stop`, `enable` and scheduling change the system.
+
 :::cards
 ## Services
 systemctl status nginx — state, last log lines

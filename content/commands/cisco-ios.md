@@ -8,6 +8,11 @@ sources:
   - {title: "Cisco · Configure 802.1Q trunking between Catalyst switches", url: "https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6000-series-switches/10599-88.html"}
 ---
 
+## Before you start
+
+- You need: Console or SSH access; privileged EXEC (`enable`) for most commands.
+- Good to know: `show` commands only read; anything typed in configuration mode changes the device at once. Syntax varies between IOS versions and models.
+
 ## Modes
 
 | Prompt | Mode | Get there |

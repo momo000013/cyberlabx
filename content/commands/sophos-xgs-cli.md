@@ -9,6 +9,11 @@ sources:
   - {title: "Avanet (Sophos partner) · Sophos Firewall CLI troubleshooting commands", url: "https://www.avanet.com/en/kb/sophos-firewall-troubleshooting-basic-commands/"}
 ---
 
+## Before you start
+
+- You need: Console or SSH access with the `admin` account.
+- Good to know: Captures and log reading observe; settings changed in the Device Console or Advanced Shell apply to the firewall. Menus vary between SFOS versions.
+
 ## Getting in
 
 1. Allow SSH on the **LAN or management zone only**: Administration > Device access.

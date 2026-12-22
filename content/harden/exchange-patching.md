@@ -11,6 +11,11 @@ sources:
   - {title: "Microsoft Security Response Center · Update Guide", url: "https://msrc.microsoft.com/update-guide"}
 ---
 
+## Before you start
+
+- You need: Exchange administrator and local administrator rights, a tested backup and a maintenance window.
+- Good to know: Steps 1, 2 and 6 only check; steps 4 and 5 and the DAG commands change the server.
+
 ## 1. Find the installed build
 
 The recommended method is Microsoft's HealthChecker script: it shows the build and the security update installed.

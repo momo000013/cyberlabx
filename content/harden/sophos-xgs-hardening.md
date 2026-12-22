@@ -10,6 +10,11 @@ sources:
   - {title: "Sophos Docs · One-time password (MFA)", url: "https://docs.sophos.com/nsg/sophos-firewall/21.0/Help/en-us/webhelp/onlinehelp/AdministratorHelp/Authentication/OneTimePassword/index.html"}
 ---
 
+## Before you start
+
+- You need: A firewall administrator account and a recent backup of the configuration.
+- Good to know: Checks only read; checklist items change access and filtering. Scan only public addresses you own or may test.
+
 ## Checklist
 
 | # | Measure | Where (web admin) |

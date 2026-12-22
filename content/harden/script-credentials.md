@@ -13,6 +13,11 @@ sources:
   - {title: "Microsoft Learn · SqlConnection.ConnectionString", url: "https://learn.microsoft.com/en-us/dotnet/api/system.data.sqlclient.sqlconnection.connectionstring"}
 ---
 
+## Before you start
+
+- You need: PowerShell 5.1 or later; domain rights to create a gMSA.
+- Good to know: Searching for stored passwords only reads; replacing them changes scripts and scheduled tasks. Export-Clixml files open only for the same user on the same computer.
+
 <div class="callout warn"><b>"It is only a read-only account" is not a reason.</b> A database account that can read logs can often write too, and it lets an attacker map your servers. Scripts get copied to shares, mailed to colleagues, pushed to Git and kept in backups for years. Assume any password written in a script is already known.</div>
 
 ## The order to follow

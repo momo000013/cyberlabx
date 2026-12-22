@@ -10,6 +10,11 @@ sources:
   - {title: "MXToolbox", url: "https://mxtoolbox.com/"}
 ---
 
+## Before you start
+
+- You need: The full bounce message or headers; Exchange administrator rights for trace commands.
+- Good to know: Traces and DNS lookups only read; changing connectors or records affects all mail.
+
 ## Method
 
 1. **Trace it**: did the message leave? Did it arrive? Where did it stop?

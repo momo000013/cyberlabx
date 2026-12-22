@@ -11,6 +11,11 @@ sources:
   - {title: "Microsoft Learn · pktmon command syntax", url: "https://learn.microsoft.com/en-us/windows-server/networking/technologies/pktmon/pktmon-syntax"}
 ---
 
+## Before you start
+
+- You need: Access to the affected machine; administrator rights for captures.
+- Good to know: Tests only read, except commands that release, renew or reset the network. Captures can contain sensitive data.
+
 ## The method
 
 | # | Question | Windows | Linux | If it fails |

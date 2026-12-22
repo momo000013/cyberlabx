@@ -9,6 +9,11 @@ sources:
   - {title: "CISA · Stop Ransomware guide", url: "https://www.cisa.gov/stopransomware/ransomware-guide"}
 ---
 
+## Before you start
+
+- You need: Local administrator rights on the server, and another way in if RDP is cut.
+- Good to know: The checks only read; the checklist changes access. Test with a second session before closing the first.
+
 ## Checklist
 
 | Measure | How |

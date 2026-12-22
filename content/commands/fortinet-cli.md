@@ -8,6 +8,11 @@ sources:
   - {title: "Fortinet · Sniffer trace", url: "https://docs.fortinet.com/document/fortigate/7.0.0/administration-guide/680228/performing-a-sniffer-trace-cli-and-packet-capture"}
 ---
 
+## Before you start
+
+- You need: SSH or console access with an administrator profile.
+- Good to know: `get`, `show`, `diagnose sniffer` and `diagnose debug flow` observe; debug and sniffer load the device, so filter them and stop them after use. Commands vary between FortiOS versions.
+
 :::cards
 ## System
 get system status — model, version, serial
