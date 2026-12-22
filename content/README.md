@@ -64,3 +64,14 @@ Scheduled runs may not be allowed to fetch web pages. Do not skip the topic for 
 - For Microsoft topics, the documentation sources on GitHub (organisation `MicrosoftDocs`, through raw.githubusercontent.com) when reachable.
 
 A fact that cannot be confirmed this way is still left out.
+
+## Diagrams
+
+Diagrams are our own SVG files in `site/img/`, generated at build time. Mermaid is **not** rendered.
+
+- `tools/diagrams.py`: sequence diagrams (actors and numbered messages) and simple flows.
+- `tools/diagrams_boxes.py`: box-and-arrow diagrams. Add an entry to the `D` dictionary:
+  `D["name"] = ("Title", width, height, {id: (x, y, w, h, "Label", "sub label", colour)}, [(from, to, "label", "solid" or "dash", colour)], "optional note")`.
+  Colours: `g` green, `b` blue, `o` orange, `r` red, `p` purple, `s` grey. Keep 70 px or more between boxes that carry an arrow label, and labels of 2 or 3 words.
+- In the page: `![short description](../img/name.svg)` right after the front matter or under the first heading.
+- Run `python3 build.py` (it calls both generators) and look at the result in a browser: no label cut, no arrow hidden.
