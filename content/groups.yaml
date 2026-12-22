@@ -13,11 +13,18 @@ learn:
   - switch-vs-router
   - vpn
   - tls-certificates
+  - routing-ospf-bgp
+  - wifi-8021x
   Windows & Active Directory:
   - active-directory
   - group-policy
   - kerberos-ntlm
   - ad-tiering
+  - windows-laps
+  - pki-adcs
+  - dfs-namespaces
+  - failover-clustering
+  - rds-architecture
   Messaging:
   - mail-flow
   - spf-dkim-dmarc
@@ -30,6 +37,7 @@ learn:
   - vsphere-networking
   - hyper-v
   - sql-server-basics
+  - proxmox-ve
   Security concepts:
   - zero-trust
   - iam
@@ -41,30 +49,43 @@ learn:
   - intune-basics
   - defender-for-endpoint
   - sentinel-kql
+  - entra-connect
+  Backup & recovery:
+  - backup-321
 commands:
   Windows:
   - powershell-essentials
   - windows-cmd
   - exchange-shell
+  - hyper-v-powershell
   Network & firewall:
   - fortinet-cli
   - cisco-ios
   - sophos-xgs-cli
+  - nmap
+  - tshark-tcpdump
+  - openssl
   Linux:
   - linux-essentials
   - linux-services-logs
+  - docker-cli
+  - git-basics
   Virtualization & databases:
   - powercli
   - proxmox-cli
   - tsql-admin
   Microsoft 365 & security:
   - kql
+  - microsoft-graph-powershell
 harden:
   Blue & purple team:
   - event-ids
   - attack-detect
   - sigma-rules
   - incident-first-steps
+  - sysmon
+  - phishing-analysis
+  - ransomware-response
   Hardening:
   - veeam-hardening
   - exchange-patching
@@ -76,16 +97,29 @@ harden:
   - sophos-xgs-hardening
   - sql-hardening
   - script-credentials
+  - windows-server-baseline
+  - exchange-hardening
+  - linux-hardening
 troubleshoot:
   Network:
   - network-troubleshooting
   - dns-troubleshooting
   Systems:
   - windows-troubleshooting
-  - mail-troubleshooting
+  - ad-replication
+  - gpo-not-applying
+  - kerberos-troubleshooting
+  - windows-update-errors
+  - rds-issues
   Virtualization & databases:
   - vm-snapshots-backups
   - sql-backup-restore
+  - esxi-psod
+  - proxmox-cluster
+  Messaging:
+  - mail-troubleshooting
+  - exchange-certificates
+  - mail-queue
 tools:
   Online tools:
   - subnet-calculator

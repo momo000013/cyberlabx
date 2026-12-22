@@ -268,6 +268,7 @@ def toolbox(index: list) -> int:
 def build() -> None:
     import subprocess, sys
     subprocess.run([sys.executable, str(ROOT / "tools" / "diagrams.py")], check=True)
+    subprocess.run([sys.executable, str(ROOT / "tools" / "diagrams_boxes.py")], check=True)
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(ROOT / "site", OUT)
