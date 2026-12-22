@@ -7,6 +7,8 @@ sources:
   - {title: "SigmaHQ · Rule repository", url: "https://github.com/SigmaHQ/sigma"}
   - {title: "SigmaHQ · sigma-cli", url: "https://github.com/SigmaHQ/sigma-cli"}
   - {title: "SigmaHQ · pySigma", url: "https://github.com/SigmaHQ/pySigma"}
+  - {title: "Microsoft · Sysmon", url: "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon"}
+  - {title: "MITRE ATT&CK · T1059.001 PowerShell", url: "https://attack.mitre.org/techniques/T1059/001/"}
   - {title: "AttackIQ · pySigma Kusto backend", url: "https://github.com/AttackIQ/pySigma-backend-kusto"}
   - {title: "MITRE ATT&CK · T1070.001 Clear Windows Event Logs", url: "https://attack.mitre.org/techniques/T1070/001/"}
   - {title: "MITRE ATT&CK · T1558.003 Kerberoasting", url: "https://attack.mitre.org/techniques/T1558/003/"}
@@ -64,6 +66,44 @@ falsepositives:
 level: medium
 ```
 
+## Rule 3: PowerShell with an encoded command (Sysmon)
+
+This rule reads process creation: Sysmon event 1. Save as `ps_encoded.yml`.
+
+```yaml extract
+title: PowerShell Started With An Encoded Command
+id: 5b9e1f30-2a7c-4c88-b1d4-93a6e0c7f241
+status: experimental
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_image:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+    selection_args:
+        CommandLine|contains:
+            - ' -enc '
+            - ' -EncodedCommand '
+    condition: selection_image and selection_args
+falsepositives:
+    - Management tools that pass scripts this way
+level: medium
+```
+
+It only catches these two spellings: PowerShell also accepts other short forms of the parameter.
+
+## Logs each rule needs
+
+| Rule | Log source | What must be enabled | MITRE ATT&CK |
+|---|---|---|---|
+| Log cleared | Security, event 1102 | Written by default | T1070.001 |
+| Kerberoasting | Security on domain controllers, event 4769 | Audit Kerberos Service Ticket Operations | T1558.003 |
+| Encoded PowerShell | Sysmon, event 1 | Sysmon installed with process creation | T1059.001 |
+
+To see the content of PowerShell scripts as well, enable Script Block Logging (event 4104).
+
 ## Convert to Splunk or Elastic
 
 Install the converter and the two backends (Python required):
@@ -79,7 +119,14 @@ sigma convert -t splunk -p splunk_windows kerberoast.yml
 sigma convert -t lucene -p ecs_windows kerberoast.yml
 ```
 
-Result for Splunk:
+For the Sysmon rule, add the Sysmon pipeline:
+
+```bash run
+python -m pip install pysigma-pipeline-sysmon
+sigma convert -t splunk -p sysmon -p splunk_windows ps_encoded.yml
+```
+
+Result for the Kerberoasting rule in Splunk:
 
 ```text
 source="WinEventLog:Security" EventCode=4769 TicketEncryptionType="0x17" NOT ServiceName="*$"
@@ -119,6 +166,20 @@ Result:
 ```text
 SecurityEvent
 | where (EventID == 4769 and TicketEncryptionType =~ "0x17") and (not(ServiceName endswith "$"))
+```
+
+For Microsoft Defender XDR, the process rule converts without the table file:
+
+```bash run
+sigma-kusto/bin/sigma convert -t kusto -p microsoft_xdr ps_encoded.yml
+```
+
+## Test it in a lab
+
+Run this harmless command on a test machine with Sysmon (it only prints the word `test`), then check that your query finds it.
+
+```powershell run
+powershell.exe -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAnAHQAZQBzAHQAJwA=
 ```
 
 ## Before you turn it into an alert
