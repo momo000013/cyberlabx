@@ -4,6 +4,7 @@ learn:
   - tcp-vs-udp
   - osi-tcpip
   - ipv4-subnetting
+  - ipv6-basics
   - dns
   - dhcp
   - vlan-trunking
@@ -55,6 +56,7 @@ harden:
   - attack-detect
   - incident-first-steps
   Hardening:
+  - exchange-patching
   - ad-hardening
   - rdp-hardening
   - ssh-hardening
@@ -101,6 +103,9 @@ scripts:
   - get-clxgpolinks
   Security:
   - get-clxkevreport
+  - test-clxmaildnsrecords
+  - test-clxtlscertificate
+  - get-clxentraaudit
   - get-clxadspninventory
   - get-clxkrbtgtstatus
   - get-clxntlmusage

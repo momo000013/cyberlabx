@@ -2,7 +2,7 @@
 # writes them, and sets status: done. Add new topics at the end. Never internal or company topics.
 # section: learn | commands | troubleshoot | harden | tools | links | scripts
 items:
-  - {section: learn, slug: ipv6-basics, title: "IPv6 basics: addresses, SLAAC, DHCPv6", status: todo}
+  - {section: learn, slug: ipv6-basics, title: "IPv6 basics: addresses, SLAAC, DHCPv6", status: done}
   - {section: commands, slug: proxmox-cli, title: "Proxmox VE CLI (qm, pct, pvecm, pvesm)", status: todo}
   - {section: harden, slug: adcs-hardening, title: "AD CS hardening (ESC1 to ESC8)", status: todo}
   - {section: troubleshoot, slug: ad-replication, title: "AD replication problems", status: todo}

@@ -55,3 +55,12 @@ Cards are numbered automatically. The separator between command and note is ` â€
 | Users, groups | `clx.admin`, `GRP-CLX-Admins` |
 | E-mail | `user@cyberlabx.lab` |
 | IP ranges | `10.10.0.0/16`, `192.0.2.0/24`, `198.51.100.0/24` |
+
+## Checking sources when page fetching is refused
+
+Scheduled runs may not be allowed to fetch web pages. Do not skip the topic for that reason. Use instead:
+
+- WebSearch limited to official domains (for example `rfc-editor.org`, `learn.microsoft.com`, `man7.org`): the result text of the official page counts as reading it.
+- For Microsoft topics, the documentation sources on GitHub (organisation `MicrosoftDocs`, through raw.githubusercontent.com) when reachable.
+
+A fact that cannot be confirmed this way is still left out.

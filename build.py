@@ -31,6 +31,13 @@ REPO = "https://github.com/momo000013/cyberlabx/blob/main/"
 LANG = {".ps1": "powershell", ".sql": "sql", ".sh": "bash"}
 # Official documentation linked from script pages, chosen by keywords found in the script
 SCRIPT_SOURCES = [
+    ("Get-MgDirectoryRole", "Microsoft Learn · Get-MgDirectoryRoleMember", "https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdirectoryrolemember"),
+    ("Get-MgReportAuthenticationMethodUserRegistrationDetail", "Microsoft Learn · user registration details", "https://learn.microsoft.com/en-us/graph/api/authenticationmethodsroot-list-userregistrationdetails"),
+    ("Get-MgIdentityConditionalAccessPolicy", "Microsoft Learn · Get-MgIdentityConditionalAccessPolicy", "https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/get-mgidentityconditionalaccesspolicy"),
+    ("_dmarc", "RFC 9989 · DMARC", "https://www.rfc-editor.org/rfc/rfc9989"),
+    ("v=spf1", "RFC 7208 · SPF", "https://www.rfc-editor.org/rfc/rfc7208"),
+    ("Resolve-DnsName", "Microsoft Learn · Resolve-DnsName", "https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname"),
+    ("SslStream", "Microsoft Learn · SslStream", "https://learn.microsoft.com/en-us/dotnet/api/system.net.security.sslstream"),
     ("ActiveDirectory", "Microsoft Learn · ActiveDirectory module", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/"),
     ("DhcpServer", "Microsoft Learn · DhcpServer module", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"),
     ("Get-Mailbox", "Microsoft Learn · Exchange PowerShell", "https://learn.microsoft.com/en-us/powershell/exchange/exchange-management-shell"),
@@ -93,6 +100,24 @@ def script_help(text: str) -> dict:
     return {k: ["\n".join(x).strip() for x in v] for k, v in sec.items()}
 
 
+def script_meta(p: Path, rel: str, text: str) -> str:
+    """Facts about a script: compatibility, last change, kind of automated test, checksum."""
+    import hashlib, subprocess
+    changed = subprocess.run(["git", "log", "-1", "--format=%cs", "--", rel], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    req = re.search(r"Requirements:\s*\n(.*?)(?:\n\s*\n|#>|\*/)", text, re.S)
+    req = " ".join(req.group(1).split()) if req else {".ps1": "PowerShell", ".sql": "Microsoft SQL Server", ".sh": "Linux, Bash"}[p.suffix]
+    tests = (ROOT / "tests" / "Invoke-ClxScriptTests.ps1").read_text(encoding="utf-8")
+    if p.suffix == ".sh":
+        test = "Syntax check only (bash -n), at every publication"
+    elif p.name in tests:
+        test = "Simulated test: the logic runs against mock data at every publication. Not a test on real systems."
+    else:
+        test = "No automated logic test yet. Try it in a lab first."
+    rows = [("Compatibility", req), ("Last change", changed or "unknown"), ("Testing", test),
+            ("SHA-256", hashlib.sha256(p.read_bytes()).hexdigest())]
+    return ('<h2>Validation</h2><table>' + "".join(f"<tr><th>{k}</th><td>{esc(v)}</td></tr>" for k, v in rows) + "</table>")
+
+
 def script_pages(index: list) -> list:
     items = []
     for p in sorted((ROOT / "scripts").rglob("*")):
@@ -114,7 +139,7 @@ def script_pages(index: list) -> list:
         body = (f'<div class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Scripts</a></div>'
                 f'<article><h1>{esc(p.name)}</h1><div class="tldr"><b>TL;DR</b> {esc(syn)}</div>'
                 f'<p><a class="btn" href="{REPO}{rel}" rel="noopener">View / download on GitHub</a></p>'
-                f'<h2>What it does</h2>{para}<h2>Examples</h2>{ex}<h2>Notes</h2>{notes}'
+                f'<h2>What it does</h2>{para}<h2>Examples</h2>{ex}<h2>Notes</h2>{notes}{script_meta(p, rel, text)}'
                 f'<h2>Script</h2><div class="code"><div class="bar"><span class="tag script">Full script</span>{LANG[p.suffix]}'
                 f'<button class="copy" type="button">copy</button></div><pre><code>{esc(text)}</code></pre></div>'
                 f'<div class="sources"><h2>Sources</h2><ul>{"".join(f"<li><a href={chr(34)}{esc(u)}{chr(34)} rel=noopener>{esc(t)}</a></li>" for t, u in src)}</ul></div></article>')

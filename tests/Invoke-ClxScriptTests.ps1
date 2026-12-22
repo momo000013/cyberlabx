@@ -323,6 +323,55 @@ Write-Host "Get-ClxLogonEvents.ps1"
 }
 
 # ---------------------------------------------------------------------------
+Write-Host "Test-ClxMailDnsRecords.ps1"
+& {
+    function Resolve-DnsName { param($Name, $Type, $Server, $ErrorAction)
+        if ($Type -eq 'MX') { return [pscustomobject]@{ NameExchange = 'mail.cyberlabx.lab'; Preference = 10 } }
+        switch ($Name) {
+            'cyberlabx.lab' { [pscustomobject]@{ Strings = @('v=spf1 mx ', '-all') } }
+            '_dmarc.cyberlabx.lab' { [pscustomobject]@{ Strings = @('v=DMARC1; p=none') } }
+            's1._domainkey.cyberlabx.lab' { [pscustomobject]@{ Strings = @('v=DKIM1; k=rsa; p=MIIB') } }
+        } }
+    $csv = New-TempCsv
+    & "$ps/Test-ClxMailDnsRecords.ps1" -Domain cyberlabx.lab -Selector s1, s2 -OutFile $csv *> $null
+    $r = @(Import-Csv $csv)
+    Assert (($r | Where-Object Check -eq 'SPF').Level -eq 'OK') "a split SPF record ending in -all is OK"
+    Assert (@($r | Where-Object { $_.Check -eq 'DMARC' -and $_.Level -eq 'WARN' }).Count -eq 2) "p=none without rua gives two warnings"
+    Assert (($r | Where-Object Check -eq 'DKIM s1').Level -eq 'OK' -and ($r | Where-Object Check -eq 'DKIM s2').Level -eq 'FAIL') "DKIM selectors are checked one by one"
+}
+
+# ---------------------------------------------------------------------------
+Write-Host "Get-ClxEntraAudit.ps1"
+& {
+    function Get-MgContext { [pscustomobject]@{ Account = 'clx.admin@cyberlabx.lab' } }
+    function Get-MgDirectoryRole { param([switch]$All)
+        [pscustomobject]@{ Id = '1'; DisplayName = 'Global Administrator' }
+        [pscustomobject]@{ Id = '2'; DisplayName = 'Directory Readers' } }
+    function Get-MgDirectoryRoleMember { param($DirectoryRoleId, [switch]$All)
+        [pscustomobject]@{ AdditionalProperties = @{ displayName = 'CLX Admin'; userPrincipalName = 'clx.admin@cyberlabx.lab'; '@odata.type' = '#microsoft.graph.user' } } }
+    function Get-MgReportAuthenticationMethodUserRegistrationDetail { param([switch]$All)
+        [pscustomobject]@{ UserPrincipalName = 'a@cyberlabx.lab'; IsMfaRegistered = $false; IsAdmin = $false }
+        [pscustomobject]@{ UserPrincipalName = 'b@cyberlabx.lab'; IsMfaRegistered = $true; IsAdmin = $true } }
+    function Get-MgIdentityConditionalAccessPolicy { param([switch]$All) [pscustomobject]@{ DisplayName = 'CA-MFA'; State = 'enabled' } }
+    $d = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid()); New-Item -ItemType Directory $d | Out-Null
+    & "$ps/Get-ClxEntraAudit.ps1" -OutFolder $d *> $null
+    $a = @(Import-Csv "$d/clx-entra-admins.csv"); $n = @(Import-Csv "$d/clx-entra-no-mfa.csv")
+    Assert ($a.Count -eq 1 -and $a[0].Role -eq 'Global Administrator' -and $a[0].Type -eq 'user') "only administrator roles are listed"
+    Assert ($n.Count -eq 1 -and $n[0].UserPrincipalName -eq 'a@cyberlabx.lab') "only users without MFA are listed"
+    Remove-Item $d -Recurse -Force
+}
+
+# ---------------------------------------------------------------------------
+Write-Host "Test-ClxTlsCertificate.ps1"
+& {
+    $csv = New-TempCsv
+    $pwshExe = (Get-Process -Id $PID).Path
+    & $pwshExe -NoProfile -File "$ps/Test-ClxTlsCertificate.ps1" -Target '127.0.0.1:1' -TimeoutMs 2000 -OutFile $csv *> $null
+    Assert ($LASTEXITCODE -eq 2) "an unreachable target is a FAIL (exit code 2)"
+    $global:LASTEXITCODE = 0
+}
+
+# ---------------------------------------------------------------------------
 Write-Host ""
 if ($failed) { Write-Host "$failed test(s) failed" -ForegroundColor Red; exit 1 }
 Write-Host "All tests passed" -ForegroundColor Green
