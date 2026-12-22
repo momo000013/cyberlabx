@@ -55,6 +55,7 @@ commands:
   - linux-services-logs
   Virtualization & databases:
   - powercli
+  - proxmox-cli
   - tsql-admin
   Microsoft 365 & security:
   - kql
