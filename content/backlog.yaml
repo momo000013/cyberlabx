@@ -7,7 +7,7 @@ items:
   - {section: harden, slug: adcs-hardening, title: "AD CS hardening (ESC1 to ESC8)", status: done}
   - {section: troubleshoot, slug: ad-replication, title: "AD replication problems", status: done}
   - {section: learn, slug: pki-adcs, title: "PKI and Active Directory Certificate Services", status: done}
-  - {section: scripts, slug: Get-ClxAdcsTemplateAudit, title: "Audit AD CS certificate templates", status: todo}
+  - {section: scripts, slug: Get-ClxAdcsTemplateAudit, title: "Audit AD CS certificate templates", status: done}
   - {section: learn, slug: windows-laps, title: "Windows LAPS in practice", status: done}
   - {section: commands, slug: hyper-v-powershell, title: "Hyper-V PowerShell", status: done}
   - {section: harden, slug: sysmon, title: "Sysmon: deploy and tune", status: done}

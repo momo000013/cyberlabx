@@ -154,6 +154,7 @@ scripts:
   - test-clxtlscertificate
   - get-clxentraaudit
   - get-clxadspninventory
+  - get-clxadcstemplateaudit
   - get-clxkrbtgtstatus
   - get-clxntlmusage
   - get-clxlogonevents

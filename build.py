@@ -39,6 +39,11 @@ SCRIPT_SOURCES = [
     ("v=spf1", "RFC 7208 · SPF", "https://www.rfc-editor.org/rfc/rfc7208"),
     ("Resolve-DnsName", "Microsoft Learn · Resolve-DnsName", "https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname"),
     ("SslStream", "Microsoft Learn · SslStream", "https://learn.microsoft.com/en-us/dotnet/api/system.net.security.sslstream"),
+    ("msPKI-Certificate-Name-Flag", "Microsoft Learn · MS-CRTD msPKI-Certificate-Name-Flag", "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-crtd/1192823c-d839-4bc3-9b6b-fa8c53507ae1"),
+    ("msPKI-Enrollment-Flag", "Microsoft Learn · MS-CRTD msPKI-Enrollment-Flag", "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-crtd/ec71fd43-61c2-407b-83c9-b52272dec8a1"),
+    ("Certificate-Enrollment", "Microsoft Learn · Certificate-Enrollment extended right", "https://learn.microsoft.com/en-us/windows/win32/adschema/r-certificate-enrollment"),
+    ("pKIEnrollmentService", "Microsoft Learn · MS-WCCE directory objects", "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-wcce/81883f19-c04b-4b65-9894-de06e16cbc70"),
+    ("Smart Card Logon", "Microsoft Learn · Smart card logon with third-party CAs", "https://learn.microsoft.com/en-us/troubleshoot/windows-server/certificates-and-public-key-infrastructure-pki/enabling-smart-card-logon-third-party-certification-authorities"),
     ("ActiveDirectory", "Microsoft Learn · ActiveDirectory module", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/"),
     ("DhcpServer", "Microsoft Learn · DhcpServer module", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"),
     ("Get-Mailbox", "Microsoft Learn · Exchange PowerShell", "https://learn.microsoft.com/en-us/powershell/exchange/exchange-management-shell"),
@@ -116,7 +121,7 @@ def script_meta(p: Path, rel: str, text: str) -> str:
         test = "No automated logic test yet. Try it in a lab first."
     rows = [("Compatibility", req), ("Last change", changed or "unknown"), ("Testing", test),
             ("SHA-256", hashlib.sha256(p.read_bytes()).hexdigest())]
-    return ('<h2>Validation</h2><table>' + "".join(f"<tr><th>{k}</th><td>{esc(v)}</td></tr>" for k, v in rows) + "</table>")
+    return ('<h2>Validation</h2><table>' + "".join(f"<tr><th>{k}</th><td style=\"overflow-wrap:anywhere\">{esc(v)}</td></tr>" for k, v in rows) + "</table>")
 
 
 def script_pages(index: list) -> list:
