@@ -1609,3 +1609,63 @@ tools:
   cat: ai
   team: purple
   kind: tool
+- name: osquery
+  url: https://github.com/osquery/osquery
+  desc: Query Linux, macOS and Windows hosts with SQL, once or on a schedule, to watch the state of the operating system.
+  cat: detect
+  team: blue
+  kind: tool
+- name: Timesketch
+  url: https://github.com/google/timesketch
+  desc: Analyse forensic timelines as a team, with annotations, comments, tags and stars.
+  cat: dfir
+  team: blue
+  kind: tool
+- name: OpenSCAP
+  url: https://github.com/OpenSCAP/openscap
+  desc: The oscap command line tool loads, validates and scans with SCAP content (XCCDF, OVAL) and builds reports.
+  cat: harden
+  team: blue
+  kind: tool
+- name: UAC (Unix-like Artifacts Collector)
+  url: https://github.com/tclahr/uac
+  desc: Collects incident response artifacts from Linux, macOS, ESXi, BSD and other Unix-like systems, with no installation.
+  cat: dfir
+  team: blue
+  kind: tool
+- name: Plaso (log2timeline)
+  url: https://github.com/log2timeline/plaso
+  desc: Python engine that builds forensic super timelines from many kinds of files and logs.
+  cat: dfir
+  team: blue
+  kind: tool
+- name: subfinder
+  url: https://github.com/projectdiscovery/subfinder
+  desc: Finds the subdomains of a website from passive online sources. Use on your own scope or with permission.
+  cat: osint
+  team: purple
+  kind: tool
+- name: OWASP Amass
+  url: https://github.com/owasp-amass/amass
+  desc: Maps the attack surface of an organisation and discovers its external assets. Use on your own scope or with permission.
+  cat: osint
+  team: purple
+  kind: tool
+- name: Grype
+  url: https://github.com/anchore/grype
+  desc: Finds known vulnerabilities in container images, filesystems and SBOMs, with EPSS and KEV to set priorities.
+  cat: check
+  team: blue
+  kind: tool
+- name: capa
+  url: https://github.com/mandiant/capa
+  desc: Tells you what an executable file or sandbox report can do, to speed up malware triage.
+  cat: analyze
+  team: blue
+  kind: tool
+- name: Packet Monitor (pktmon)
+  url: https://learn.microsoft.com/en-us/windows-server/networking/technologies/pktmon/pktmon
+  desc: Built-in Windows tool to capture and count packets along the network stack and see where they are dropped.
+  cat: network
+  team: blue
+  kind: tool
