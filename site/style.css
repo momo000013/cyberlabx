@@ -165,3 +165,7 @@ main .tiles{margin-top:12px}
 pre{max-width:100%;overflow-x:auto}
 @media (max-width:700px){table{display:block;overflow-x:auto}}
 h1{overflow-wrap:anywhere}
+
+/* 23.12: top bar aligned with the page content (same width as main) */
+.top{padding-left:max(28px,calc((100% - 1120px)/2 + 28px));padding-right:max(28px,calc((100% - 1120px)/2 + 28px))}
+@media(max-width:640px){.top{padding-left:18px;padding-right:18px}}
