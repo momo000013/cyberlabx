@@ -372,6 +372,50 @@ Write-Host "Test-ClxTlsCertificate.ps1"
 }
 
 # ---------------------------------------------------------------------------
+Write-Host "Get-ClxAdcsTemplateAudit.ps1"
+& {
+    function Import-Module { }
+    function Get-ADRootDSE { [pscustomobject]@{ configurationNamingContext = 'CN=Configuration,DC=cyberlabx,DC=lab' } }
+    function Get-ADDomain { [pscustomobject]@{ DomainSID = [pscustomobject]@{ Value = 'S-1-5-21-1-2-3' } } }
+    function Get-ADObject { param($SearchBase, $LDAPFilter, $Properties)
+        if ($SearchBase -like 'CN=Enrollment Services*') {
+            [pscustomobject]@{ Name = 'CLX-CA01'; dNSHostName = 'clx-ca01.cyberlabx.lab'; certificateTemplates = @('CLX-Vuln', 'CLX-Writable', 'CLX-Safe') }
+        } else {
+            [pscustomobject]@{ Name = 'CLX-Vuln'; DistinguishedName = 'CN=CLX-Vuln'; displayName = 'Vuln'; 'msPKI-Certificate-Name-Flag' = 1; 'msPKI-Enrollment-Flag' = 0
+                'msPKI-RA-Signature' = 0; 'msPKI-Template-Schema-Version' = 2; pKIExtendedKeyUsage = @('1.3.6.1.5.5.7.3.2'); 'msPKI-Certificate-Application-Policy' = $null }
+            [pscustomobject]@{ Name = 'CLX-Writable'; DistinguishedName = 'CN=CLX-Writable'; displayName = 'Writable'; 'msPKI-Certificate-Name-Flag' = 0; 'msPKI-Enrollment-Flag' = 0
+                'msPKI-RA-Signature' = 0; 'msPKI-Template-Schema-Version' = 2; pKIExtendedKeyUsage = @('1.3.6.1.5.5.7.3.2'); 'msPKI-Certificate-Application-Policy' = $null }
+            [pscustomobject]@{ Name = 'CLX-Safe'; DistinguishedName = 'CN=CLX-Safe'; displayName = 'Safe'; 'msPKI-Certificate-Name-Flag' = 0; 'msPKI-Enrollment-Flag' = 0
+                'msPKI-RA-Signature' = 0; 'msPKI-Template-Schema-Version' = 2; pKIExtendedKeyUsage = @('1.3.6.1.5.5.7.3.2'); 'msPKI-Certificate-Application-Policy' = $null }
+        } }
+    function Get-Acl { param($Path)
+        # SecurityIdentifier is not available on Linux: a stand-in with the same Translate() call
+        function New-Id($sid, $name) {
+            $o = [pscustomobject]@{ Sid = $sid; Name = $name }
+            $o | Add-Member ScriptMethod Translate { param($t) [pscustomobject]@{ Value = $this.Sid } }
+            $o | Add-Member ScriptMethod ToString { $this.Name } -Force
+            $o
+        }
+        $users = New-Id 'S-1-5-21-1-2-3-513' 'CLX\Domain Users'
+        $admins = New-Id 'S-1-5-21-1-2-3-512' 'CLX\Domain Admins'
+        $enroll = [guid]'0e10c968-78fb-11d2-90d4-00c04f79dc55'
+        $rules = switch ($Path) {
+            'AD:CN=CLX-Vuln'     { @([pscustomobject]@{ AccessControlType = 'Allow'; IdentityReference = $users; ActiveDirectoryRights = 256; ObjectType = $enroll }) }
+            'AD:CN=CLX-Writable' { @([pscustomobject]@{ AccessControlType = 'Allow'; IdentityReference = $users; ActiveDirectoryRights = 983551; ObjectType = [guid]::Empty }) }
+            default              { @([pscustomobject]@{ AccessControlType = 'Allow'; IdentityReference = $admins; ActiveDirectoryRights = 983551; ObjectType = [guid]::Empty }) }
+        }
+        [pscustomobject]@{ Access = $rules } }
+    $csv = New-TempCsv
+    & "$ps/Get-ClxAdcsTemplateAudit.ps1" -OutFile $csv *> $null
+    $r = @(Import-Csv $csv)
+    Assert ($r.Count -eq 3) "one row per template"
+    Assert (($r | Where-Object Template -eq 'CLX-Vuln').Level -eq 'HIGH') "supply in request + logon EKU + Domain Users enroll is HIGH (ESC1 pattern)"
+    Assert (($r | Where-Object Template -eq 'CLX-Writable').Level -eq 'HIGH') "Full control for Domain Users is HIGH (ESC4)"
+    Assert (($r | Where-Object Template -eq 'CLX-Safe').Level -eq 'OK') "admin-only template is OK"
+    Assert (($r | Where-Object Template -eq 'CLX-Vuln').PublishedOn -eq 'clx-ca01.cyberlabx.lab') "the publishing CA is listed"
+}
+
+# ---------------------------------------------------------------------------
 Write-Host ""
 if ($failed) { Write-Host "$failed test(s) failed" -ForegroundColor Red; exit 1 }
 Write-Host "All tests passed" -ForegroundColor Green

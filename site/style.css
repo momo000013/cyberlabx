@@ -164,3 +164,4 @@ main .tiles{margin-top:12px}
 /* 22.12 : blocs de résultat et tableaux sans débordement sur téléphone */
 pre{max-width:100%;overflow-x:auto}
 @media (max-width:700px){table{display:block;overflow-x:auto}}
+h1{overflow-wrap:anywhere}

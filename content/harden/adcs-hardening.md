@@ -149,4 +149,5 @@ Send these events to your SIEM (see [event IDs](event-ids.html) and [attack dete
 - [Active Directory hardening](ad-hardening.html)
 - [Kerberos and NTLM](../learn/kerberos-ntlm.html)
 - [TLS and certificates](../learn/tls-certificates.html)
+- [Audit AD CS certificate templates (script)](../scripts/get-clxadcstemplateaudit.html)
 - [Privileged group members (script)](../scripts/get-clxprivilegedgroupmembers.html)
