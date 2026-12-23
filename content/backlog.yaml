@@ -22,7 +22,7 @@ items:
   - {section: scripts, slug: Get-ClxDfsrHealth, title: "DFS-R replication health", status: todo}
   - {section: learn, slug: intune-basics, title: "Intune basics", status: done}
   - {section: commands, slug: nmap, title: "Nmap cheat sheet", status: done}
-  - {section: harden, slug: m365-baseline, title: "Microsoft 365 security baseline", status: todo}
+  - {section: harden, slug: m365-baseline, title: "Microsoft 365 security baseline", status: done}
   - {section: troubleshoot, slug: exchange-certificates, title: "Exchange certificate problems", status: done}
   - {section: learn, slug: defender-for-endpoint, title: "Microsoft Defender for Endpoint basics", status: done}
   - {section: scripts, slug: Get-ClxHyperVReport, title: "Hyper-V hosts and VMs report", status: todo}
@@ -56,7 +56,7 @@ items:
   - {section: commands, slug: kql, title: "KQL cheat sheet for security logs", status: done}
   - {section: harden, slug: veeam-hardening, title: "Veeam Backup & Replication hardening", status: done}
   - {section: learn, slug: nutanix-basics, title: "Nutanix AHV basics", status: done}
-  - {section: harden, slug: dfir-first-evidence, title: "DFIR: collect evidence on a Windows server", status: todo}
+  - {section: harden, slug: dfir-first-evidence, title: "DFIR: collect evidence on a Windows server", status: done}
   - {section: learn, slug: azure-virtual-desktop, title: "Azure Virtual Desktop basics", status: todo}
   - {section: troubleshoot, slug: account-lockouts, title: "Find the source of account lockouts", status: todo}
   - {section: commands, slug: robocopy, title: "Robocopy for migrations and backups", status: todo}
@@ -76,4 +76,4 @@ items:
   - {section: harden, slug: smb-hardening, title: "SMB hardening: signing, encryption, SMBv1", status: done}
   - {section: troubleshoot, slug: certificate-chain-errors, title: "Certificate chain and revocation errors", status: todo}
   - {section: learn, slug: mfa-methods, title: "MFA methods compared: TOTP, push, FIDO2, passkeys", status: todo}
-  - {section: harden, slug: privileged-access-workstations, title: "Privileged access workstations", status: todo}
+  - {section: harden, slug: privileged-access-workstations, title: "Privileged access workstations", status: done}
