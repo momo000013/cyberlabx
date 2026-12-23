@@ -169,3 +169,5 @@ h1{overflow-wrap:anywhere}
 /* 23.12: top bar aligned with the page content (same width as main) */
 .top{padding-left:max(28px,calc((100% - 1120px)/2 + 28px));padding-right:max(28px,calc((100% - 1120px)/2 + 28px))}
 @media(max-width:640px){.top{padding-left:18px;padding-right:18px}}
+/* 23.12: menu spread across the content width, last link ends on the right edge of the cards */
+@media(min-width:901px){.top nav{flex:1;justify-content:space-between;margin-left:16px}}
