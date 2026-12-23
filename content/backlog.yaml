@@ -61,19 +61,19 @@ items:
   - {section: troubleshoot, slug: account-lockouts, title: "Find the source of account lockouts", status: todo}
   - {section: commands, slug: robocopy, title: "Robocopy for migrations and backups", status: todo}
   - {section: learn, slug: storage-iscsi-nfs-smb, title: "iSCSI, NFS and SMB for virtualization storage", status: todo}
-  - {section: harden, slug: browser-hardening, title: "Edge and Chrome enterprise hardening", status: todo}
+  - {section: harden, slug: browser-hardening, title: "Edge and Chrome enterprise hardening", status: done}
   - {section: troubleshoot, slug: time-sync, title: "Windows time synchronisation problems", status: todo}
   - {section: commands, slug: winget-choco, title: "winget and Chocolatey for admins", status: todo}
   - {section: learn, slug: conditional-access, title: "Entra Conditional Access in practice", status: todo}
-  - {section: harden, slug: attack-surface-reduction, title: "Defender attack surface reduction rules", status: todo}
+  - {section: harden, slug: attack-surface-reduction, title: "Defender attack surface reduction rules", status: done}
   - {section: troubleshoot, slug: slow-file-shares, title: "Slow SMB file shares", status: todo}
   - {section: learn, slug: high-availability-patterns, title: "High availability patterns: active/passive, active/active, quorum", status: todo}
   - {section: commands, slug: ansible-basics, title: "Ansible ad-hoc commands and playbooks", status: todo}
-  - {section: harden, slug: wsus-hardening, title: "WSUS: secure and keep it lean", status: todo}
+  - {section: harden, slug: wsus-hardening, title: "WSUS: secure and keep it lean", status: done}
   - {section: troubleshoot, slug: veeam-job-failures, title: "Veeam backup job failures", status: todo}
   - {section: learn, slug: ipam-dns-dhcp, title: "IP address management (IPAM) with Windows Server", status: todo}
   - {section: commands, slug: netsh, title: "netsh cheat sheet", status: todo}
-  - {section: harden, slug: smb-hardening, title: "SMB hardening: signing, encryption, SMBv1", status: todo}
+  - {section: harden, slug: smb-hardening, title: "SMB hardening: signing, encryption, SMBv1", status: done}
   - {section: troubleshoot, slug: certificate-chain-errors, title: "Certificate chain and revocation errors", status: todo}
   - {section: learn, slug: mfa-methods, title: "MFA methods compared: TOTP, push, FIDO2, passkeys", status: todo}
   - {section: harden, slug: privileged-access-workstations, title: "Privileged access workstations", status: todo}

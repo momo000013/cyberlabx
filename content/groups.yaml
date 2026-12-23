@@ -100,6 +100,11 @@ harden:
   - windows-server-baseline
   - exchange-hardening
   - linux-hardening
+  - smb-hardening
+  - attack-surface-reduction
+  - powershell-hardening
+  - browser-hardening
+  - wsus-hardening
 troubleshoot:
   Network:
   - network-troubleshooting
