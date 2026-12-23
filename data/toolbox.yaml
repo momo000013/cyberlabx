@@ -1669,3 +1669,165 @@ tools:
   cat: network
   team: blue
   kind: tool
+- name: regex101
+  url: https://regex101.com/
+  desc: Build, test and explain regular expressions, for example for log filters. Never paste or save real logs, secrets or personal data; use made-up samples.
+  cat: admin
+  team: blue
+  kind: service
+- name: explainshell
+  url: https://explainshell.com/
+  desc: Breaks down a Linux command line and shows the manual page text for each part. Remove passwords, tokens and internal host names before pasting a command.
+  cat: admin
+  team: blue
+  kind: service
+- name: Time Zone Converter (timeanddate.com)
+  url: https://www.timeanddate.com/worldclock/converter.html
+  desc: Converts times between UTC and local time zones, to line up log entries from systems in different zones.
+  cat: admin
+  team: blue
+  kind: service
+- name: PDF24 Creator
+  url: https://tools.pdf24.org/en/creator
+  desc: Free Windows program to create, merge, split and compress PDF files. The desktop version works offline and files stay on the PC; prefer it to online PDF tools for confidential documents.
+  cat: admin
+  team: blue
+  kind: tool
+- name: TinEye
+  url: https://tineye.com/
+  desc: Reverse image search to find where a picture appears online and spot reused photos. Free for non-commercial use. Do not upload confidential images.
+  cat: osint
+  team: blue
+  kind: service
+- name: Wayback Machine
+  url: https://web.archive.org/
+  desc: Internet Archive service to see older versions of web pages and recover changed or deleted content. Saved pages are public, so never archive a private link.
+  cat: osint
+  team: blue
+  kind: service
+- name: Downdetector
+  url: https://downdetector.com/
+  desc: Shows user-reported problems with online services and providers. Useful to tell a local fault from a wider one, but it is an indication, not proof; confirm on the provider's status page.
+  cat: network
+  team: blue
+  kind: service
+- name: Submarine Cable Map
+  url: https://www.submarinecablemap.com/
+  desc: TeleGeography's interactive map of submarine Internet cables and landing points, to understand how regions are connected.
+  cat: network
+  team: blue
+  kind: reference
+- name: Microsoft Remote Connectivity Analyzer
+  url: https://testconnectivity.microsoft.com/
+  desc: 'Microsoft''s online tests for Exchange, Outlook, mail flow and DNS seen from the Internet. Use a dedicated test account, never an administrator, and change its password afterwards.'
+  cat: admin
+  team: blue
+  kind: service
+- name: Message Header Analyzer
+  url: https://mha.azurewebsites.net/
+  desc: 'Turns raw e-mail headers into a readable table of hops, delays and anti-spam results. The code is published by Microsoft on GitHub (microsoft/MHA).'
+  cat: admin
+  team: blue
+  kind: service
+- name: Graph Explorer
+  url: https://developer.microsoft.com/en-us/graph/graph-explorer
+  desc: 'Try Microsoft Graph queries in the browser on a sample tenant before using them in a script. Signed in to your own tenant, write requests change real data.'
+  cat: admin
+  team: blue
+  kind: service
+- name: Windows Admin Center
+  url: https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/overview
+  desc: 'Microsoft''s browser-based console to manage Windows servers, clusters and Hyper-V hosts, installed on your own network.'
+  cat: admin
+  team: blue
+  kind: tool
+- name: VCF PowerCLI
+  url: https://developer.broadcom.com/powercli
+  desc: 'Broadcom''s PowerShell modules to manage and automate VMware environments.'
+  cat: admin
+  team: blue
+  kind: tool
+- name: PowerShell Gallery
+  url: https://www.powershellgallery.com/
+  desc: 'Central repository of PowerShell modules and scripts. Packages come from the community: read the code and check the publisher before installing.'
+  cat: admin
+  team: blue
+  kind: reference
+- name: Pester
+  url: https://github.com/pester/Pester
+  desc: 'Test framework for PowerShell, to check scripts and infrastructure settings automatically.'
+  cat: admin
+  team: blue
+  kind: tool
+- name: PSScriptAnalyzer
+  url: https://github.com/PowerShell/PSScriptAnalyzer
+  desc: 'Static code checker for PowerShell that reports errors, risky patterns and style problems before a script runs.'
+  cat: admin
+  team: blue
+  kind: tool
+- name: ShellCheck
+  url: https://github.com/koalaman/shellcheck
+  desc: 'Static analysis for shell scripts that finds quoting mistakes, portability problems and common bugs.'
+  cat: admin
+  team: blue
+  kind: tool
+- name: dbatools
+  url: https://github.com/dataplat/dbatools
+  desc: 'PowerShell module to administer SQL Server: migrations, backups, restores, checks and inventory across instances.'
+  cat: admin
+  team: blue
+  kind: tool
+- name: SQL Server First Responder Kit
+  url: https://github.com/BrentOzarULTD/SQL-Server-First-Responder-Kit
+  desc: 'Stored procedures, including sp_Blitz, to check the health, indexes and slow queries of a SQL Server.'
+  cat: admin
+  team: blue
+  kind: script
+- name: sp_WhoIsActive
+  url: https://github.com/amachanic/sp_whoisactive
+  desc: 'Stored procedure that shows what is running on a SQL Server right now, including blocking and waits.'
+  cat: admin
+  team: blue
+  kind: script
+- name: SQL Server Maintenance Solution
+  url: https://github.com/olahallengren/sql-server-maintenance-solution
+  desc: 'Ola Hallengren''s scripts for SQL Server backups, integrity checks and index maintenance.'
+  cat: admin
+  team: blue
+  kind: script
+- name: simple-acme
+  url: https://github.com/simple-acme/simple-acme
+  desc: 'ACME client to request and renew certificates automatically, for example from Let''s Encrypt. Actively developed fork of win-acme.'
+  cat: admin
+  team: blue
+  kind: tool
+- name: XCA
+  url: https://github.com/chris2511/xca
+  desc: 'Desktop program to create and manage certificates, signing requests, private keys and small certificate authorities.'
+  cat: admin
+  team: blue
+  kind: tool
+- name: WinMerge
+  url: https://github.com/WinMerge/winmerge
+  desc: 'Compares and merges files and folders on Windows, handy to see what changed between two configurations.'
+  cat: admin
+  team: blue
+  kind: tool
+- name: Zabbix
+  url: https://github.com/zabbix/zabbix
+  desc: 'Open-source monitoring for servers, networks, virtual machines and applications, with alerts and history.'
+  cat: admin
+  team: blue
+  kind: tool
+- name: VeeamHub PowerShell scripts
+  url: https://github.com/VeeamHub/powershell
+  desc: 'Community sample scripts for Veeam. Not validated by Veeam: read and test each script in a lab first.'
+  cat: admin
+  team: blue
+  kind: script
+- name: DNSViz
+  url: https://dnsviz.net/
+  desc: 'Draws the DNSSEC chain and delegation of a domain and lists the configuration errors it finds.'
+  cat: network
+  team: blue
+  kind: service
