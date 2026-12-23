@@ -83,6 +83,7 @@ harden:
   - attack-detect
   - sigma-rules
   - incident-first-steps
+  - dfir-first-evidence
   - sysmon
   - phishing-analysis
   - ransomware-response
@@ -105,6 +106,10 @@ harden:
   - powershell-hardening
   - browser-hardening
   - wsus-hardening
+  - m365-baseline
+  - privileged-access-workstations
+  - esxi-hardening
+  - docker-hardening
 troubleshoot:
   Network:
   - network-troubleshooting
