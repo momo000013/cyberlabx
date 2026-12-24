@@ -78,6 +78,7 @@ SCRIPT_SOURCES = [
     ("Posh-SSH", "GitHub · Posh-SSH documentation", "https://github.com/darkoperator/Posh-SSH/tree/master/docs"),
     ("LmPackageName", "Microsoft Learn · Event 4624", "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624"),
     ("Get-Acl", "Microsoft Learn · Get-Acl", "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/get-acl"),
+    ("msLAPS-PasswordExpirationTime", "Microsoft Learn · Windows LAPS schema and rights extensions", "https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-technical-reference"),
     ("krbtgt", "Microsoft Learn · AD Forest Recovery: reset the krbtgt password", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-reset-the-krbtgt-password"),
     ("Get-VBRRestorePoint", "Veeam Help Center · Get-VBRRestorePoint", "https://helpcenter.veeam.com/docs/vbr/powershell/get-vbrrestorepoint.html"),
     ("sysjobhistory", "Microsoft Learn · dbo.sysjobhistory", "https://learn.microsoft.com/en-us/sql/relational-databases/system-tables/dbo-sysjobhistory-transact-sql"),

@@ -416,6 +416,37 @@ Write-Host "Get-ClxAdcsTemplateAudit.ps1"
 }
 
 # ---------------------------------------------------------------------------
+Write-Host "Get-ClxLapsReport.ps1"
+& {
+    function Import-Module { }
+    function Get-ADRootDSE { [pscustomobject]@{ schemaNamingContext = 'CN=Schema,CN=Configuration,DC=cyberlabx,DC=lab' } }
+    function Get-ADObject { param($SearchBase, $LDAPFilter, $ErrorAction) [pscustomobject]@{ Name = 'attr' } }
+    function Get-ADComputer { param($Filter, $Properties, $SearchBase)
+        $now = [datetime]::UtcNow
+        function ft($days) { $now.AddDays($days).ToFileTimeUtc() }
+        [pscustomobject]@{ Name = 'CLX-FS01'; DistinguishedName = 'CN=CLX-FS01,OU=Servers,DC=cyberlabx,DC=lab'; OperatingSystem = 'Windows Server 2025'; LastLogonDate = (Get-Date).AddDays(-1); PrimaryGroupID = 515; 'msLAPS-PasswordExpirationTime' = (ft 10); 'ms-Mcs-AdmPwdExpirationTime' = $null }
+        [pscustomobject]@{ Name = 'CLX-SQL01'; DistinguishedName = 'CN=CLX-SQL01,OU=Servers,DC=cyberlabx,DC=lab'; OperatingSystem = 'Windows Server 2022'; LastLogonDate = (Get-Date).AddDays(-1); PrimaryGroupID = 515; 'msLAPS-PasswordExpirationTime' = $null; 'ms-Mcs-AdmPwdExpirationTime' = (ft 5) }
+        [pscustomobject]@{ Name = 'CLX-RDS01'; DistinguishedName = 'CN=CLX-RDS01,OU=Servers,DC=cyberlabx,DC=lab'; OperatingSystem = 'Windows Server 2022'; LastLogonDate = (Get-Date).AddDays(-2); PrimaryGroupID = 515; 'msLAPS-PasswordExpirationTime' = (ft -20); 'ms-Mcs-AdmPwdExpirationTime' = $null }
+        [pscustomobject]@{ Name = 'CLX-EX01'; DistinguishedName = 'CN=CLX-EX01,OU=Servers,DC=cyberlabx,DC=lab'; OperatingSystem = 'Windows Server 2022'; LastLogonDate = (Get-Date).AddDays(-3); PrimaryGroupID = 515; 'msLAPS-PasswordExpirationTime' = $null; 'ms-Mcs-AdmPwdExpirationTime' = $null }
+        [pscustomobject]@{ Name = 'CLX-ESX01'; DistinguishedName = 'CN=CLX-ESX01,OU=Servers,DC=cyberlabx,DC=lab'; OperatingSystem = 'Windows Server 2019'; LastLogonDate = (Get-Date).AddDays(-4); PrimaryGroupID = 515; 'msLAPS-PasswordExpirationTime' = (ft 3); 'ms-Mcs-AdmPwdExpirationTime' = (ft 3) }
+        [pscustomobject]@{ Name = 'CLX-DC01'; DistinguishedName = 'CN=CLX-DC01,OU=Domain Controllers,DC=cyberlabx,DC=lab'; OperatingSystem = 'Windows Server 2025'; LastLogonDate = (Get-Date).AddDays(-1); PrimaryGroupID = 516; 'msLAPS-PasswordExpirationTime' = $null; 'ms-Mcs-AdmPwdExpirationTime' = $null }
+        [pscustomobject]@{ Name = 'CLX-OLD01'; DistinguishedName = 'CN=CLX-OLD01,OU=Servers,DC=cyberlabx,DC=lab'; OperatingSystem = 'Windows Server 2012 R2'; LastLogonDate = (Get-Date).AddDays(-300); PrimaryGroupID = 515; 'msLAPS-PasswordExpirationTime' = $null; 'ms-Mcs-AdmPwdExpirationTime' = $null } }
+    $csv = New-TempCsv
+    & "$ps/Get-ClxLapsReport.ps1" -OutFile $csv *> $null
+    $r = @(Import-Csv $csv)
+    Assert ($r.Count -eq 5) "domain controller and inactive computer are left out"
+    Assert (($r | Where-Object Computer -eq 'CLX-FS01').LAPS -eq 'Windows LAPS') "Windows LAPS attribute is detected"
+    Assert (($r | Where-Object Computer -eq 'CLX-SQL01').LAPS -eq 'Legacy LAPS') "legacy LAPS attribute is detected"
+    Assert (($r | Where-Object Computer -eq 'CLX-EX01').LAPS -eq 'None') "no attribute is reported as None"
+    Assert (($r | Where-Object Computer -eq 'CLX-ESX01').LAPS -eq 'Both') "both attributes are reported as Both"
+    Assert (($r | Where-Object Computer -eq 'CLX-RDS01').Overdue -eq 'True') "expiration 20 days ago is overdue"
+    Assert (($r | Where-Object Computer -eq 'CLX-FS01').Overdue -eq 'False') "future expiration is not overdue"
+    $csv2 = New-TempCsv
+    & "$ps/Get-ClxLapsReport.ps1" -IncludeDomainControllers -InactiveDays 0 -OutFile $csv2 *> $null
+    Assert (@(Import-Csv $csv2).Count -eq 7) "switches include domain controllers and inactive computers"
+}
+
+# ---------------------------------------------------------------------------
 Write-Host ""
 if ($failed) { Write-Host "$failed test(s) failed" -ForegroundColor Red; exit 1 }
 Write-Host "All tests passed" -ForegroundColor Green
