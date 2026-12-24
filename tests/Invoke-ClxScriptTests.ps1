@@ -447,6 +447,48 @@ Write-Host "Get-ClxLapsReport.ps1"
 }
 
 # ---------------------------------------------------------------------------
+Write-Host "Get-ClxPathAudit.ps1"
+& {
+    function Get-ItemProperty { param($Path, $Name)
+        [pscustomobject]@{ Path = 'C:\Early;C:\Windows\system32;C:\Windows;C:\Early2;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Late;C:\Gone;C:\Denied;C:\Children;' } }
+    function Test-Path { param($LiteralPath) $LiteralPath -ne 'C:\Gone' }
+    function Get-Acl { param($LiteralPath, $ErrorAction)
+        if ($LiteralPath -eq 'C:\Denied') { throw 'Access denied' }
+        function New-Id($sid, $name) {
+            $o = [pscustomobject]@{ Sid = $sid; Name = $name }
+            $o | Add-Member ScriptMethod Translate { param($t) [pscustomobject]@{ Value = $this.Sid } }
+            $o | Add-Member ScriptMethod ToString { $this.Name } -Force
+            $o
+        }
+        $users  = New-Id 'S-1-5-32-545' 'BUILTIN\Users'
+        $domain = New-Id 'S-1-5-21-1-2-3-513' 'CLX\Domain Users'
+        $admins = New-Id 'S-1-5-32-544' 'BUILTIN\Administrators'
+        $rules = switch ($LiteralPath) {
+            'C:\Early'    { [pscustomobject]@{ AccessControlType = 'Allow'; PropagationFlags = 'None'; FileSystemRights = 0x1301bf; IdentityReference = $users } }
+            'C:\Early2'   { [pscustomobject]@{ AccessControlType = 'Allow'; PropagationFlags = 'None'; FileSystemRights = 0x1f01ff; IdentityReference = $domain } }
+            'C:\Late'     { [pscustomobject]@{ AccessControlType = 'Allow'; PropagationFlags = 'None'; FileSystemRights = 0x1301bf; IdentityReference = $users } }
+            'C:\Children' { [pscustomobject]@{ AccessControlType = 'Allow'; PropagationFlags = 'InheritOnly'; FileSystemRights = 0x1301bf; IdentityReference = $users } }
+            default       { [pscustomobject]@{ AccessControlType = 'Allow'; PropagationFlags = 'None'; FileSystemRights = 0x1f01ff; IdentityReference = $admins }
+                            [pscustomobject]@{ AccessControlType = 'Allow'; PropagationFlags = 'None'; FileSystemRights = 0x1200a9; IdentityReference = $users } }
+        }
+        [pscustomobject]@{ Access = @($rules) } }
+    function Invoke-Command { param($ComputerName, $ScriptBlock, $ErrorAction)
+        if ($ComputerName -eq 'CLX-DOWN') { throw 'WinRM unavailable' }
+        & $ScriptBlock }
+    $csv = New-TempCsv
+    & "$ps/Get-ClxPathAudit.ps1" -ComputerName CLX-SRV01, CLX-DOWN -OutFile $csv *> $null
+    $r = @(Import-Csv $csv)
+    Assert ($r.Count -eq 9) "one row per PATH folder, empty entries ignored, unreachable computer skipped"
+    Assert (($r | Where-Object Folder -eq 'C:\Early').Level -eq 'HIGH') "writable folder before the Windows folders is HIGH"
+    Assert (($r | Where-Object Folder -eq 'C:\Early2').Level -eq 'HIGH') "writable by Domain Users before the PowerShell folder is HIGH"
+    Assert (($r | Where-Object Folder -eq 'C:\Late').Level -eq 'MEDIUM') "writable folder after the Windows folders is MEDIUM"
+    Assert (($r | Where-Object Folder -eq 'C:\Gone').Level -eq 'CHECK') "missing folder is CHECK"
+    Assert (($r | Where-Object Folder -eq 'C:\Denied').Level -eq 'CHECK') "unreadable permissions are CHECK, not OK"
+    Assert (($r | Where-Object Folder -eq 'C:\Children').Level -eq 'OK') "inherit-only permission is not counted on the folder itself"
+    Assert (($r | Where-Object Folder -eq 'C:\Windows').Level -eq 'OK') "read and execute for Users is OK"
+}
+
+# ---------------------------------------------------------------------------
 Write-Host ""
 if ($failed) { Write-Host "$failed test(s) failed" -ForegroundColor Red; exit 1 }
 Write-Host "All tests passed" -ForegroundColor Green

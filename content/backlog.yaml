@@ -77,3 +77,10 @@ items:
   - {section: troubleshoot, slug: certificate-chain-errors, title: "Certificate chain and revocation errors", status: todo}
   - {section: learn, slug: mfa-methods, title: "MFA methods compared: TOTP, push, FIDO2, passkeys", status: todo}
   - {section: harden, slug: privileged-access-workstations, title: "Privileged access workstations", status: done}
+  - {section: harden, slug: usb-device-control, title: "USB device control", status: done}
+  - {section: harden, slug: edr-wfp-tampering, title: "Detect EDR blinding through WFP", status: done}
+  - {section: harden, slug: bitlocker-hardening, title: "BitLocker: TPM, PIN and recovery", status: done}
+  - {section: harden, slug: lsass-protection, title: "Protect LSASS", status: done}
+  - {section: harden, slug: stale-dns-records, title: "Stale DNS records in Active Directory", status: done}
+  - {section: harden, slug: azure-container-registry-access, title: "Azure Container Registry access", status: done}
+  - {section: scripts, slug: Get-ClxPathAudit, title: "Audit the system PATH", status: done}

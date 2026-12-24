@@ -1831,3 +1831,15 @@ tools:
   cat: network
   team: blue
   kind: service
+- name: PrivescCheck
+  url: https://github.com/itm4n/PrivescCheck
+  desc: PowerShell script that lists Windows misconfigurations a standard user could abuse to become administrator. Run it as a standard user. By Clément Labro, author on the SCRT blog.
+  cat: assess
+  team: purple
+  kind: script
+- name: Event Masker
+  url: https://github.com/scrt/event_masker
+  desc: Splunk app from SCRT that manages exclusion rules for noisy events, with an audit trail of what was masked.
+  cat: detect
+  team: blue
+  kind: tool

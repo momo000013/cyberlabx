@@ -53,6 +53,7 @@ sources:
 | 4697 | Security | New service installed (needs auditing) |
 | 4698 | Security | Scheduled task created |
 | 4719 | Security | Audit policy changed |
+| 5447 | Security | Windows Filtering Platform filter changed (noisy): see [EDR blinding](edr-wfp-tampering.html) |
 | 1102 | Security | **Security log cleared**: always investigate |
 | 104 | System | Another event log cleared |
 

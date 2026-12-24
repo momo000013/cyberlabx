@@ -32,6 +32,8 @@ REPO = "https://github.com/momo000013/cyberlabx/blob/main/"
 LANG = {".ps1": "powershell", ".sql": "sql", ".sh": "bash"}
 # Official documentation linked from script pages, chosen by keywords found in the script
 SCRIPT_SOURCES = [
+    ("hijacking-the-windows-marebackup", "SCRT blog · Hijacking the Windows MareBackup scheduled task (Clément Labro, 20 May 2025)", "https://blog.scrt.ch/2025/05/20/hijacking-the-windows-marebackup-scheduled-task-for-privilege-escalation/"),
+    ("hijacking-the-windows-marebackup", "Microsoft Learn · CreateProcessW (search order)", "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessw"),
     ("Get-MgDirectoryRole", "Microsoft Learn · Get-MgDirectoryRoleMember", "https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdirectoryrolemember"),
     ("Get-MgReportAuthenticationMethodUserRegistrationDetail", "Microsoft Learn · user registration details", "https://learn.microsoft.com/en-us/graph/api/authenticationmethodsroot-list-userregistrationdetails"),
     ("Get-MgIdentityConditionalAccessPolicy", "Microsoft Learn · Get-MgIdentityConditionalAccessPolicy", "https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/get-mgidentityconditionalaccesspolicy"),

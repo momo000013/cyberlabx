@@ -87,6 +87,7 @@ harden:
   - sysmon
   - phishing-analysis
   - ransomware-response
+  - edr-wfp-tampering
   Hardening:
   - veeam-hardening
   - exchange-patching
@@ -110,6 +111,11 @@ harden:
   - privileged-access-workstations
   - esxi-hardening
   - docker-hardening
+  - usb-device-control
+  - bitlocker-hardening
+  - lsass-protection
+  - stale-dns-records
+  - azure-container-registry-access
 troubleshoot:
   Network:
   - network-troubleshooting
@@ -172,6 +178,7 @@ scripts:
   - test-clxsecurebootcertificates
   - get-clxnetconnections
   - get-clxscheduledtaskreport
+  - get-clxpathaudit
   - new-clxpassword
   Exchange:
   - test-clxexchangehealth
