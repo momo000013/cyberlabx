@@ -228,6 +228,12 @@ def kev_band(n: int = 10) -> str:
             f'<div class="kev-run" aria-hidden="true">{run}</div></div></div>'
             f'<a class="kev-more" href="https://exploitwatch.net" rel="noopener">ExploitWatch →</a></section>')
 
+# GoatCounter visit counter (no cookies), shared with the sister sites: the path is prefixed to keep the figures apart.
+# The settings must come before count.js. https://www.goatcounter.com/help/domains
+STATS = ("<script>window.goatcounter={path:function(p){return 'cyberlabx.ch'+p}}</script>"
+         '<script data-goatcounter="https://thethreatwatch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>')
+
+
 def page(title: str, body: str, desc: str = "", root: str = "", on: str = "") -> str:
     nav = "".join(f'<a href="{root}{s["id"]}/index.html"{" class=on" if s["id"] == on else ""}>{esc(s["title"])}</a>'
                   for s in CFG["sections"])
@@ -237,8 +243,8 @@ def page(title: str, body: str, desc: str = "", root: str = "", on: str = "") ->
 <link rel="stylesheet" href="{root}style.css?v={hashlib.md5((ROOT / 'site' / 'style.css').read_bytes()).hexdigest()[:8]}"></head><body>
 <header class="top"><a class="brand" href="{root}index.html"><span class="logo">C<b>X</b></span>{esc(CFG['name'])}</a><nav>{nav}</nav></header>
 <main>{body}</main>
-<footer>{esc(CFG['name'])} · Commands and scripts are provided as is: test them before using them in production. · <a href="mailto:{esc(CFG['contact'])}">{esc(CFG['contact'])}</a><div class="sister">Our sites: <a href="https://thethreatwatch.com/">The Threat Watch</a> · <a href="https://exploitwatch.net/">ExploitWatch</a> · <a href="https://aithreatwatch.net/">AI Threat Watch</a> · <a href="https://swissthreatwatch.ch/">Swiss Threat Watch</a> · <a href="https://cyberlabx.ch/">CyberLabX</a> · <a href="https://thethreatwatch.com/child-online-safety/">🛡 Child Online Safety</a><br><a href="https://x.com/TheThreatWatch" rel="noopener me">X @TheThreatWatch</a> · <a href="https://www.linkedin.com/company/thethreatwatch/" rel="noopener me">LinkedIn</a> · <a href="https://mastodon.social/@thethreatwatch" rel="noopener me">Mastodon</a> · <a href="https://bsky.app/profile/thethreatwatch.bsky.social" rel="noopener me">Bluesky</a></div></footer>
-<script src="{root}site.js"></script></body></html>"""
+<footer>{esc(CFG['name'])} · Commands and scripts are provided as is: test them before using them in production. · <a href="mailto:{esc(CFG['contact'])}">{esc(CFG['contact'])}</a> · <a href="{root}privacy.html">Privacy</a><div class="sister">Our sites: <a href="https://thethreatwatch.com/">The Threat Watch</a> · <a href="https://exploitwatch.net/">ExploitWatch</a> · <a href="https://aithreatwatch.net/">AI Threat Watch</a> · <a href="https://swissthreatwatch.ch/">Swiss Threat Watch</a> · <a href="https://cyberlabx.ch/">CyberLabX</a> · <a href="https://thethreatwatch.com/child-online-safety/">🛡 Child Online Safety</a><br><a href="https://x.com/TheThreatWatch" rel="noopener me">X @TheThreatWatch</a> · <a href="https://www.linkedin.com/company/thethreatwatch/" rel="noopener me">LinkedIn</a> · <a href="https://mastodon.social/@thethreatwatch" rel="noopener me">Mastodon</a> · <a href="https://bsky.app/profile/thethreatwatch.bsky.social" rel="noopener me">Bluesky</a></div></footer>
+<script src="{root}site.js"></script>{STATS}</body></html>"""
 
 
 def toolbox(index: list) -> int:
@@ -407,6 +413,15 @@ def build() -> None:
                 if cells and re.match(r"^\d", cells[0]):
                     rows.append(dict(zip(hdr, cells)))
         (OUT / dst).write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
+    privacy = ('<div class="crumbs"><a href="index.html">Home</a></div><article><h1>Privacy</h1>'
+               '<p>This site sets <b>no cookies</b>, shows no advertising and has no user accounts.</p>'
+               '<h2>Visit statistics</h2><p>Visits are counted with <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a>, '
+               'without cookies and without storing your IP address: page, referring site, browser, operating system, country, language and screen width.</p>'
+               '<h2>Online tools</h2><p>The email security checker sends the domain you type to Cloudflare\'s DNS over HTTPS service (cloudflare-dns.com) to read its public DNS records.</p>'
+               '<h2>Hosting</h2><p>The site is hosted on GitHub Pages. See the '
+               '<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub General Privacy Statement</a>.</p>'
+               f'<h2>Contact</h2><p><a href="mailto:{esc(CFG["contact"])}">{esc(CFG["contact"])}</a></p></article>')
+    (OUT / "privacy.html").write_text(page(f'Privacy · {CFG["name"]}', privacy, "Privacy and visit statistics"), encoding="utf-8")
     new, news = new_info(index)
     badge = lambda sid: f' <span class="badge-new">+{new[sid]} new</span>' if new.get(sid) else ""
     tiles = "".join(f'<a class="tile" href="{s["id"]}/index.html"><h3>{esc(s["title"])}</h3><p>{esc(s["desc"])}</p>'
