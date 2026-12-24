@@ -69,5 +69,6 @@ Policy: Group Policy *Computer Configuration > Administrative Templates > System
 
 ## Related scripts and tools
 
+- Script [Get-ClxLapsReport](../scripts/get-clxlapsreport.html): which computers are covered by Windows LAPS or legacy LAPS, and which passwords are overdue.
 - Script [Get-ClxServerBaseline](../scripts/get-clxserverbaseline.html): checks the local admin accounts on servers.
 - [Active Directory hardening](../harden/ad-hardening.html) and [AD tiering](ad-tiering.html).

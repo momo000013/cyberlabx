@@ -13,7 +13,7 @@ items:
   - {section: harden, slug: sysmon, title: "Sysmon: deploy and tune", status: done}
   - {section: troubleshoot, slug: gpo-not-applying, title: "GPO not applying", status: done}
   - {section: learn, slug: entra-connect, title: "Entra Connect Sync and Cloud Sync", status: done}
-  - {section: scripts, slug: Get-ClxLapsReport, title: "Report Windows LAPS coverage", status: todo}
+  - {section: scripts, slug: Get-ClxLapsReport, title: "Report Windows LAPS coverage", status: done}
   - {section: learn, slug: routing-ospf-bgp, title: "OSPF and BGP in a nutshell", status: done}
   - {section: commands, slug: microsoft-graph-powershell, title: "Microsoft Graph PowerShell for admins", status: done}
   - {section: harden, slug: exchange-hardening, title: "Exchange Server hardening", status: done}

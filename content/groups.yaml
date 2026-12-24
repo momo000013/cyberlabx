@@ -166,6 +166,7 @@ scripts:
   - get-clxadspninventory
   - get-clxadcstemplateaudit
   - get-clxkrbtgtstatus
+  - get-clxlapsreport
   - get-clxntlmusage
   - get-clxlogonevents
   - test-clxsecurebootcertificates
