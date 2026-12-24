@@ -6,6 +6,9 @@ contact: contact@cyberlabx.ch
 # true = the public site shows only the "Under construction" page
 construction: false
 
+# Home page "new" badges and line: additions of the last 7 days, never older than this date
+new_since: "2026-12-23"
+
 # Order = order on the home page and in the menu
 sections:
   - id: learn

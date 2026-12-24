@@ -273,6 +273,57 @@ def toolbox(index: list) -> int:
     return len(tools)
 
 
+def recent_additions(days: int = 7) -> list[tuple[str, str]]:
+    """(date, path) of pages and scripts added to git in the last `days` days, newest first.
+    Nothing older than `new_since` (config.yaml) counts, so the first bulk import is not shown as new."""
+    import datetime, subprocess
+    first = (datetime.date.today() - datetime.timedelta(days=days - 1)).isoformat()
+    first = max(first, str(CFG.get("new_since", "")))
+    log = subprocess.run(["git", "log", "--diff-filter=A", "--format=@%cs", "--name-only", "--", "content", "scripts"],
+                         cwd=ROOT, capture_output=True, text=True).stdout
+    day, out = "", []
+    for line in log.splitlines():
+        if line.startswith("@"):
+            day = line[1:]
+        elif line and day >= first:
+            out.append((day, line))
+    return sorted(out, reverse=True)
+
+
+def new_info(index: list) -> tuple[dict, str]:
+    """Number of new pages per section, and the "New" line with the additions of the latest day."""
+    titles = {i["u"]: i["t"] for i in index}
+    found = {}
+    for day, path in recent_additions():
+        p = Path(path)
+        if p.parts[0] == "scripts" and p.suffix in LANG:
+            sid, url = "scripts", "scripts/" + re.sub(r"[^a-z0-9]+", "-", p.stem.lower()).strip("-") + ".html"
+        elif p.parts[0] == "content" and len(p.parts) == 3 and p.suffix == ".md":
+            sid, url = p.parts[1], f"{p.parts[1]}/{p.stem}.html"
+        else:
+            continue
+        if url in titles:   # drafts, removed files and non-pages are not listed
+            found.setdefault(url, (day, sid))
+    if not found:
+        return {}, ""
+    counts, latest = {}, max(d for d, _ in found.values())
+    for d, sid in found.values():
+        counts[sid] = counts.get(sid, 0) + 1
+    parts = []
+    for sec in CFG["sections"]:
+        urls = sorted((u for u, v in found.items() if v == (latest, sec["id"])), key=lambda u: titles[u].lower())
+        if not urls:
+            continue
+        if len(urls) <= 2:
+            links = ", ".join(f'<a href="{u}">{esc(titles[u])}</a>' for u in urls)
+        else:
+            links = f'<a href="{sec["id"]}/index.html">{len(urls)} pages</a>'
+        parts.append(f'<span class="new-s"><b>{esc(sec["title"])}:</b> {links}</span>')
+    line = (f'<section class="news" aria-label="Latest additions"><span class="news-tag">New</span>'
+            f'<span class="news-d">{latest[8:10]}.{latest[5:7]}</span>{"".join(parts)}</section>')
+    return counts, line
+
+
 def build() -> None:
     import subprocess, sys
     subprocess.run([sys.executable, str(ROOT / "tools" / "diagrams.py")], check=True)
@@ -356,11 +407,13 @@ def build() -> None:
                 if cells and re.match(r"^\d", cells[0]):
                     rows.append(dict(zip(hdr, cells)))
         (OUT / dst).write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
+    new, news = new_info(index)
+    badge = lambda sid: f' <span class="badge-new">+{new[sid]} new</span>' if new.get(sid) else ""
     tiles = "".join(f'<a class="tile" href="{s["id"]}/index.html"><h3>{esc(s["title"])}</h3><p>{esc(s["desc"])}</p>'
-                    f'<div class="n">{planned[s["id"]]} page(s)</div></a>' for s in CFG["sections"])
+                    f'<div class="n">{planned[s["id"]]} page(s){badge(s["id"])}</div></a>' for s in CFG["sections"])
     home = (f'<section class="hero"><h1>Cyber<span>LabX</span></h1><p>{esc(CFG["tagline"])}</p>'
             f'<div class="search"><input id="q" type="search" placeholder="Search: port 445, mailbox, DNS, ssh…" autocomplete="off">'
-            f'<div class="results" id="res"></div></div></section>{kev_band()}<div class="tiles">{tiles}</div>')
+            f'<div class="results" id="res"></div></div></section>{kev_band()}{news}<div class="tiles">{tiles}</div>')
     (OUT / "index.html").write_text(page(f'{CFG["name"]} · IT and security reference', home), encoding="utf-8")
     (OUT / "search.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
     print(f"Built {len(index)} page(s)")
