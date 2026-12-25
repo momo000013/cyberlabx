@@ -203,6 +203,7 @@ scripts:
   - find-clxduplicatefiles
   - get-clxsmbshareaudit
   - get-clxntfspermissionreport
+  - get-clxdfsrhealth
   - compare-clxfolders
   Remote Desktop:
   - get-clxrdssessions

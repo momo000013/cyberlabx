@@ -67,4 +67,5 @@ Write-DfsrHealthReport -GroupName "Files" -ReferenceComputerName CLX-FS01 -Path 
 
 - Script [Get-ClxSmbShareAudit](../scripts/get-clxsmbshareaudit.html): shares and their permissions on file servers.
 - Script [Get-ClxNtfsPermissionReport](../scripts/get-clxntfspermissionreport.html): NTFS rights behind the targets.
+- Script [Get-ClxDfsrHealth](../scripts/get-clxdfsrhealth.html): state, connections, backlog and stop events of every replication group.
 - [AD replication problems](../troubleshoot/ad-replication.html): SYSVOL replication uses DFS-R too.
