@@ -1843,3 +1843,9 @@ tools:
   cat: detect
   team: blue
   kind: tool
+- name: Intelligence X
+  url: https://intelx.io/
+  desc: 'Search engine and archive for leaks, pastes and darknet sources by e-mail, domain or IP: check what is exposed about your own organisation. Limited without a paid plan.'
+  cat: osint
+  team: blue
+  kind: service

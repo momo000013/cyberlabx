@@ -489,6 +489,47 @@ Write-Host "Get-ClxPathAudit.ps1"
 }
 
 # ---------------------------------------------------------------------------
+Write-Host "Get-ClxDfsrHealth.ps1"
+& {
+    function Import-Module { }
+    function Get-DfsReplicationGroup { param($GroupName, [switch]$IncludeSysvol) [pscustomobject]@{ GroupName = 'Files'; State = 'Normal' } }
+    function Get-DfsReplicatedFolder { param($GroupName) [pscustomobject]@{ FolderName = 'Finance'; State = 'Normal' } }
+    function Get-DfsrMembership { param($GroupName)
+        [pscustomobject]@{ ComputerName = 'CLX-FS01'; FolderName = 'Finance'; Enabled = $true; State = 'Normal'; ReadOnly = $false }
+        [pscustomobject]@{ ComputerName = 'CLX-FS02'; FolderName = 'Finance'; Enabled = $true; State = 'Normal'; ReadOnly = $true }
+        [pscustomobject]@{ ComputerName = 'CLX-FS03'; FolderName = 'Finance'; Enabled = $false; State = 'Normal'; ReadOnly = $false } }
+    function Get-DfsrConnection { param($GroupName)
+        [pscustomobject]@{ SourceComputerName = 'CLX-FS01'; DestinationComputerName = 'CLX-FS02'; Enabled = $true }
+        [pscustomobject]@{ SourceComputerName = 'CLX-FS02'; DestinationComputerName = 'CLX-FS01'; Enabled = $true }
+        [pscustomobject]@{ SourceComputerName = 'CLX-FS01'; DestinationComputerName = 'CLX-FS03'; Enabled = $false } }
+    function Get-DfsrBacklog { param($GroupName, $FolderName, $SourceComputerName, $DestinationComputerName, $ErrorAction)
+        if ($SourceComputerName -eq 'CLX-FS02') { throw 'RPC unavailable' }
+        1..100 | ForEach-Object { [pscustomobject]@{ FileName = "f$_" } } }
+    function Get-WinEvent { param($ComputerName, $FilterHashtable, $ErrorAction)
+        if ($ComputerName -eq 'CLX-FS03') { throw 'The RPC server is unavailable' }
+        if ($ComputerName -eq 'CLX-FS01') {
+            [pscustomobject]@{ Id = 2213; TimeCreated = (Get-Date).AddDays(-1) }
+            [pscustomobject]@{ Id = 2212; TimeCreated = (Get-Date).AddDays(-1) } } }
+    $csv = New-TempCsv
+    & "$ps/Get-ClxDfsrHealth.ps1" -OutFile $csv *> $null
+    $r = @(Import-Csv $csv)
+    Assert (($r | Where-Object { $_.Check -eq 'Connection' -and $_.Status -eq 'FAIL' }).Count -eq 1) "disabled connection is FAIL"
+    Assert (($r | Where-Object { $_.Check -eq 'Membership' -and $_.Computer -eq 'CLX-FS03' }).Status -eq 'WARN') "disabled membership is WARN"
+    Assert ((($r | Where-Object { $_.Check -eq 'Membership' -and $_.Computer -eq 'CLX-FS02' }).Detail) -like '*read-only*') "read-only member is shown"
+    $b = @($r | Where-Object Check -eq 'Backlog')
+    Assert ($b.Count -eq 2) "backlog read for each enabled connection"
+    Assert (($b | Where-Object Computer -eq 'CLX-FS02').Status -eq 'WARN') "backlog of 100 reaches the warning threshold"
+    Assert ((($b | Where-Object Computer -eq 'CLX-FS02').Detail) -like '*or more*') "backlog of 100 is shown as 100 or more"
+    Assert (($b | Where-Object Computer -eq 'CLX-FS01').Status -eq 'CHECK') "backlog error is CHECK, not OK"
+    $e = @($r | Where-Object Check -eq 'Events')
+    Assert (($e | Where-Object { $_.Computer -eq 'CLX-FS01' -and $_.Detail -like 'Event 2213*' }).Status -eq 'FAIL') "event 2213 is FAIL"
+    Assert (($e | Where-Object { $_.Computer -eq 'CLX-FS01' -and $_.Detail -like 'Event 2212*' }).Status -eq 'WARN') "event 2212 is WARN"
+    Assert (($e | Where-Object Computer -eq 'CLX-FS02').Status -eq 'OK') "member without events is OK"
+    Assert (($e | Where-Object Computer -eq 'CLX-FS03').Status -eq 'CHECK') "unreachable member is CHECK"
+    Assert ($r[0].Status -eq 'FAIL') "worst status first"
+}
+
+# ---------------------------------------------------------------------------
 Write-Host ""
 if ($failed) { Write-Host "$failed test(s) failed" -ForegroundColor Red; exit 1 }
 Write-Host "All tests passed" -ForegroundColor Green

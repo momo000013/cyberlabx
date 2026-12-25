@@ -19,7 +19,7 @@ items:
   - {section: harden, slug: exchange-hardening, title: "Exchange Server hardening", status: done}
   - {section: troubleshoot, slug: kerberos-troubleshooting, title: "Kerberos errors", status: done}
   - {section: learn, slug: wifi-8021x, title: "Wi-Fi and 802.1X with NPS / RADIUS", status: done}
-  - {section: scripts, slug: Get-ClxDfsrHealth, title: "DFS-R replication health", status: todo}
+  - {section: scripts, slug: Get-ClxDfsrHealth, title: "DFS-R replication health", status: done}
   - {section: learn, slug: intune-basics, title: "Intune basics", status: done}
   - {section: commands, slug: nmap, title: "Nmap cheat sheet", status: done}
   - {section: harden, slug: m365-baseline, title: "Microsoft 365 security baseline", status: done}
