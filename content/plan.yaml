@@ -1,5 +1,9 @@
 # Planned pages (50). A planned page shows as "Coming soon" until content/<section>/<slug>.md exists.
 learn:
+  - {slug: azure-security-basics, title: "Azure security basics"}
+  - {slug: aws-security-basics, title: "AWS security basics"}
+  - {slug: gcp-security-basics, title: "Google Cloud security basics"}
+  - {slug: kubernetes-basics, title: "Kubernetes security basics"}
   - {slug: nutanix-basics, title: "Nutanix AHV basics"}
   - {slug: sentinel-kql, title: "Microsoft Sentinel and KQL basics"}
   - {slug: defender-for-endpoint, title: "Microsoft Defender for Endpoint basics"}
@@ -52,6 +56,9 @@ troubleshoot:
   - {slug: vm-snapshots-backups, title: VM snapshots and backups}
   - {slug: sql-backup-restore, title: SQL Server backup and restore}
 harden:
+  - {slug: audit-checklists, title: "Security audit checklists"}
+  - {slug: log-sources-attack, title: "Log sources and ATT&CK coverage"}
+  - {slug: framework-mapping, title: "CIS, NIST CSF and ISO 27001 mapping"}
   - {slug: incident-report-template, title: "Incident report template"}
   - {slug: tabletop-exercises, title: "Tabletop exercises"}
   - {slug: veeam-hardening, title: "Veeam Backup and Replication hardening"}
@@ -65,6 +72,7 @@ harden:
   - {slug: sigma-rules, title: Write and convert Sigma rules}
   - {slug: incident-first-steps, title: Incident response first steps}
 tools:
+  - {slug: tool-comparison, title: "Open security tools compared"}
   - {slug: subnet-calculator, title: Subnet calculator}
   - {slug: email-security-check, title: Email security checker}
   - {slug: port-lookup, title: Port lookup}
@@ -72,6 +80,7 @@ tools:
   - {slug: ports, title: Ports and protocols table}
   - {slug: search-engines, title: Security search engines}
 training:
+  - {slug: blue-team-path, title: "SOC and blue team path"}
   - {slug: free-training, title: Free training sites}
   - {slug: certifications, title: Certification paths}
   - {slug: hacking-platforms, title: "Hands-on platforms: Hack The Box, TryHackMe and more"}

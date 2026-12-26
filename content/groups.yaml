@@ -52,6 +52,11 @@ learn:
   - entra-connect
   Backup & recovery:
   - backup-321
+  Cloud & containers:
+  - azure-security-basics
+  - aws-security-basics
+  - gcp-security-basics
+  - kubernetes-basics
 commands:
   Windows:
   - powershell-essentials
@@ -85,6 +90,9 @@ harden:
   - incident-first-steps
   - incident-report-template
   - tabletop-exercises
+  - audit-checklists
+  - log-sources-attack
+  - framework-mapping
   - dfir-first-evidence
   - sysmon
   - phishing-analysis
@@ -148,12 +156,14 @@ tools:
   - toolbox
   - ports
   - search-engines
+  - tool-comparison
 training:
   Training & practice:
   - free-training
   - hacking-platforms
   - certifications
   - labs
+  - blue-team-path
 scripts:
   Active Directory:
   - get-clxadinfrastructure
