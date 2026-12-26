@@ -52,6 +52,8 @@ troubleshoot:
   - {slug: vm-snapshots-backups, title: VM snapshots and backups}
   - {slug: sql-backup-restore, title: SQL Server backup and restore}
 harden:
+  - {slug: incident-report-template, title: "Incident report template"}
+  - {slug: tabletop-exercises, title: "Tabletop exercises"}
   - {slug: veeam-hardening, title: "Veeam Backup and Replication hardening"}
   - {slug: ad-hardening, title: Active Directory hardening}
   - {slug: event-ids, title: Windows Event IDs that matter}
