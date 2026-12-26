@@ -221,6 +221,8 @@ scripts:
   - get-clxesxdriverfirmware
   - get-clxvcenterevents
   - get-clxvcenterlicenses
+  Hyper-V:
+  - get-clxhypervreport
   Backup:
   - get-clxveeamrestorepoints
   SQL Server:
