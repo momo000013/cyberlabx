@@ -11,8 +11,8 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-URL = re.compile(r"""https?://[^\s)"'<>\]`}|]+""")
-SKIP = re.compile(r"example\.|localhost|127\.0\.0\.1|contoso|0\.0\.0\.0|\$|\{|<")
+URL = re.compile(r"""https?://(?:\([^\s()"'<>\]`}|]*\)|[^\s()"'<>\]`}|])+""")
+SKIP = re.compile(r"example\.|cyberlabx\.lab|\.local\b|localhost|127\.0\.0\.1|contoso|0\.0\.0\.0|\$|\{|<")
 UA = {"User-Agent": "Mozilla/5.0 (CyberLabX link check)"}
 
 
