@@ -34,6 +34,13 @@ jobs:
         run: |
           pwsh -NoProfile -File tests/Invoke-ClxScriptTests.ps1
           for f in scripts/bash/*.sh; do bash -n "$f"; done
+      - name: Quality gate (JavaScript errors stop the publication)
+        timeout-minutes: 8
+        run: |
+          pip install -q playwright || echo "::warning::playwright missing"
+          rc=0; python tools/quality.py _site --report /tmp/quality.md || rc=$?
+          cat /tmp/quality.md >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:
