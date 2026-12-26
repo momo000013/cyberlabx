@@ -553,7 +553,7 @@ Write-Host "Get-ClxHyperVReport.ps1"
         [pscustomobject]@{ VhdType = 'Dynamic'; FileSize = 50GB; Size = 100GB } }
     function Get-VMReplication { param($VMName, $ComputerName, $ErrorAction)
         if ($VMName -eq 'CLX-APP01') { [pscustomobject]@{ ReplicationState = 'Replicating'; ReplicationHealth = 'Critical' } }
-        elseif ($VMName -eq 'CLX-APP02') { [pscustomobject]@{ ReplicationState = 'Disabled'; ReplicationHealth = 'NotApplicable' } }
+        elseif ($VMName -eq 'CLX-APP02') { [pscustomobject]@{ ReplicationState = 'NotApplicable'; ReplicationHealth = 'NotApplicable' } }
         else { throw 'not replicated' } }
     $csv = New-TempCsv
     & "$ps/Get-ClxHyperVReport.ps1" -ComputerName CLX-HV01, CLX-HV02 -CheckpointDays 7 -OutFile $csv *> $null

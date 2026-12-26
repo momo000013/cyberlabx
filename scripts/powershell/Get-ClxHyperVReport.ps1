@@ -95,11 +95,15 @@ foreach ($h in $ComputerName) {
             if ($snaps.Count -eq 0) {
                 Add-Row $h $name 'Checkpoints' 'OK' 'No checkpoint'
             } else {
-                $oldest = ($snaps | Sort-Object CreationTime | Select-Object -First 1).CreationTime
-                $age = [int]((Get-Date) - $oldest).TotalDays
-                $status = 'OK'
-                if ($age -ge $CheckpointDays) { $status = 'WARN' }
-                Add-Row $h $name 'Checkpoints' $status "$($snaps.Count) checkpoint(s), the oldest is $age day(s) old"
+                $oldest = ($snaps | Where-Object { $_.CreationTime } | Sort-Object CreationTime | Select-Object -First 1).CreationTime
+                if (-not $oldest) {
+                    Add-Row $h $name 'Checkpoints' 'CHECK' "$($snaps.Count) checkpoint(s), creation time not available: age unknown"
+                } else {
+                    $age = [int]((Get-Date) - $oldest).TotalDays
+                    $status = 'OK'
+                    if ($age -ge $CheckpointDays) { $status = 'WARN' }
+                    Add-Row $h $name 'Checkpoints' $status "$($snaps.Count) checkpoint(s), the oldest is $age day(s) old"
+                }
             }
         } catch {
             Add-Row $h $name 'Checkpoints' 'CHECK' "Cannot read the checkpoints: $($_.Exception.Message)"
@@ -123,7 +127,7 @@ foreach ($h in $ComputerName) {
         # Hyper-V Replica (only VMs that replicate)
         try {
             $rep = Get-VMReplication -VMName $name -ComputerName $h -ErrorAction Stop
-            if ($rep -and "$($rep.ReplicationState)" -ne 'Disabled') {
+            if ($rep -and "$($rep.ReplicationState)" -ne 'NotApplicable') {
                 $health = "$($rep.ReplicationHealth)"
                 $status = 'OK'
                 if ($health -eq 'Warning') { $status = 'WARN' }
