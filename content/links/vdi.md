@@ -5,7 +5,7 @@ tldr: "VMware Horizon is no longer a Broadcom product: it became Omnissa Horizon
 verified: 2026-12-21
 sources:
   - {title: "VMware EUC blog · Introducing Omnissa", url: "https://blogs.vmware.com/euc/2024/04/introducing-omnissa-the-former-vmware-end-user-computing-business.html"}
-  - {title: "Citrix · LTSR lifecycle", url: "https://www.citrix.com/support/LTSR"}
+  - {title: "Citrix · LTSR lifecycle", url: "https://citrix.com/support/product-lifecycle/product-matrix.html"}
 ---
 
 ## Omnissa Horizon (ex VMware Horizon)
@@ -21,7 +21,7 @@ sources:
 | Link | What it is for |
 |---|---|
 | [Citrix product documentation](https://docs.citrix.com/) | Citrix Virtual Apps and Desktops (CVAD), DaaS, StoreFront, NetScaler |
-| [LTSR and lifecycle](https://www.citrix.com/support/LTSR) | Long Term Service Release vs Current Release, end-of-life dates |
+| [LTSR and lifecycle](https://citrix.com/support/product-lifecycle/product-matrix.html) | Long Term Service Release vs Current Release, end-of-life dates |
 | [Citrix security bulletins](https://support.citrix.com/securitybulletins) | Advisories; NetScaler / Gateway flaws are exploited fast, patch them first |
 | [Citrix vulnerability process](https://www.citrix.com/about/trust-center/vulnerability-process.html) | How Citrix publishes fixes, and how to subscribe to alerts |
 
