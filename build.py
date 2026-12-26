@@ -93,6 +93,11 @@ SCRIPT_SOURCES = [
     ("sysjobhistory", "Microsoft Learn · dbo.sysjobhistory", "https://learn.microsoft.com/en-us/sql/relational-databases/system-tables/dbo-sysjobhistory-transact-sql"),
     ("PWDCOMPARE", "Microsoft Learn · PWDCOMPARE", "https://learn.microsoft.com/en-us/sql/t-sql/functions/pwdcompare-transact-sql"),
     ("docker inspect", "Docker Docs · docker inspect", "https://docs.docker.com/reference/cli/docker/inspect/"),
+    ("Get-VMHost", "Microsoft Learn · Get-VMHost", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/get-vmhost"),
+    ("Get-VMSnapshot", "Microsoft Learn · Get-VMSnapshot", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/get-vmsnapshot"),
+    ("Get-VHD", "Microsoft Learn · Get-VHD", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/get-vhd"),
+    ("Get-VMReplication", "Microsoft Learn · Get-VMReplication", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/get-vmreplication"),
+    ("Import-Module Hyper-V", "Microsoft Learn · Hyper-V PowerShell module", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"),
     ("systemctl", "man7.org · systemctl(1)", "https://man7.org/linux/man-pages/man1/systemctl.1.html"),
 ]
 
