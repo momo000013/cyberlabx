@@ -28,7 +28,13 @@ def links() -> dict:
     return found
 
 
+# Sites qui refusent les robots avec une fausse erreur 404 (vérifiés à la main).
+BOT_404 = ("https://crt.sh",)
+
+
 def check(url: str):
+    if url.startswith(BOT_404):
+        return None
     m = re.match(r"https://github\.com/([\w.-]+)/([\w.-]+)/?$", url)
     head = dict(UA)
     target = url
