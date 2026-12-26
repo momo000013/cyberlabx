@@ -179,3 +179,8 @@ h1{overflow-wrap:anywhere}
 .news-d{font-family:var(--mono);color:var(--muted);font-size:12px}
 .news b{font-weight:600;color:var(--muted)}
 .badge-new{margin-left:8px;color:var(--accent2);border:1px solid var(--accent);border-radius:999px;padding:1px 8px;white-space:nowrap}
+/* 26.12 : aucune page plus large que l'écran d'un téléphone */
+.card,.code,.cards>*,.kv>*{min-width:0}
+p code,li code,td code{overflow-wrap:anywhere}
+@media(max-width:700px){.cards{grid-template-columns:minmax(0,1fr)}main pre{white-space:pre-wrap;overflow-wrap:anywhere}table{max-width:100%}td,th{overflow-wrap:anywhere}.kv{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.kv>div{overflow-wrap:anywhere}p{overflow-wrap:break-word}}
+@media(max-width:700px){.row>*{min-width:0;max-width:100%}code{white-space:pre-wrap;overflow-wrap:anywhere}}
