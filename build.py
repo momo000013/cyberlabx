@@ -37,6 +37,8 @@ SCRIPT_SOURCES = [
     ("hijacking-the-windows-marebackup", "Microsoft Learn · CreateProcessW (search order)", "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessw"),
     ("Get-MgDirectoryRole", "Microsoft Learn · Get-MgDirectoryRoleMember", "https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdirectoryrolemember"),
     ("Get-MgReportAuthenticationMethodUserRegistrationDetail", "Microsoft Learn · user registration details", "https://learn.microsoft.com/en-us/graph/api/authenticationmethodsroot-list-userregistrationdetails"),
+    ("Connect-MgGraph", "Microsoft Learn · Connect-MgGraph", "https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.authentication/connect-mggraph"),
+    ("Get-MgReportAuthenticationMethodUserRegistrationDetail", "Microsoft Learn · userRegistrationDetails resource", "https://learn.microsoft.com/en-us/graph/api/resources/userregistrationdetails"),
     ("Get-MgIdentityConditionalAccessPolicy", "Microsoft Learn · Get-MgIdentityConditionalAccessPolicy", "https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/get-mgidentityconditionalaccesspolicy"),
     ("_dmarc", "RFC 9989 · DMARC", "https://www.rfc-editor.org/rfc/rfc9989"),
     ("v=spf1", "RFC 7208 · SPF", "https://www.rfc-editor.org/rfc/rfc7208"),

@@ -576,6 +576,31 @@ Write-Host "Get-ClxHyperVReport.ps1"
 }
 
 # ---------------------------------------------------------------------------
+Write-Host "Get-ClxM365MfaStatus.ps1"
+& {
+    function Get-MgContext { [pscustomobject]@{ Account = 'clx.admin@cyberlabx.lab' } }
+    function Get-MgReportAuthenticationMethodUserRegistrationDetail { param([switch]$All)
+        [pscustomobject]@{ UserPrincipalName = 'admin.nomfa@cyberlabx.lab'; UserDisplayName = 'A'; UserType = 'member'; IsAdmin = $true; IsMfaRegistered = $false; IsMfaCapable = $false; IsPasswordlessCapable = $false; MethodsRegistered = @(); UserPreferredMethodForSecondaryAuthentication = 'none'; LastUpdatedDateTime = [datetime]'2026-12-28' }
+        [pscustomobject]@{ UserPrincipalName = 'user.nomfa@cyberlabx.lab'; UserDisplayName = 'B'; UserType = 'member'; IsAdmin = $false; IsMfaRegistered = $false; IsMfaCapable = $false; IsPasswordlessCapable = $false; MethodsRegistered = @('mobilePhone'); UserPreferredMethodForSecondaryAuthentication = 'none'; LastUpdatedDateTime = [datetime]'2026-12-28' }
+        [pscustomobject]@{ UserPrincipalName = 'user.blocked@cyberlabx.lab'; UserDisplayName = 'C'; UserType = 'member'; IsAdmin = $false; IsMfaRegistered = $true; IsMfaCapable = $false; IsPasswordlessCapable = $false; MethodsRegistered = @('mobilePhone'); UserPreferredMethodForSecondaryAuthentication = 'sms'; LastUpdatedDateTime = [datetime]'2026-12-28' }
+        [pscustomobject]@{ UserPrincipalName = 'user.ok@cyberlabx.lab'; UserDisplayName = 'D'; UserType = 'member'; IsAdmin = $false; IsMfaRegistered = $true; IsMfaCapable = $true; IsPasswordlessCapable = $true; MethodsRegistered = @('microsoftAuthenticatorPush', 'fido2'); UserPreferredMethodForSecondaryAuthentication = 'push'; LastUpdatedDateTime = [datetime]'2026-12-28' }
+        [pscustomobject]@{ UserPrincipalName = 'guest_x#EXT#@cyberlabx.lab'; UserDisplayName = 'G'; UserType = 'guest'; IsAdmin = $false; IsMfaRegistered = $false; IsMfaCapable = $false; IsPasswordlessCapable = $false; MethodsRegistered = @(); UserPreferredMethodForSecondaryAuthentication = 'none'; LastUpdatedDateTime = [datetime]'2026-12-28' } }
+    $csv = New-TempCsv
+    & "$ps/Get-ClxM365MfaStatus.ps1" -OutFile $csv *> $null
+    $r = @(Import-Csv $csv)
+    Assert ($r.Count -eq 5) "one row per user"
+    Assert ($r[0].Status -eq 'FAIL' -and $r[0].UserPrincipalName -eq 'admin.nomfa@cyberlabx.lab') "administrator without MFA is FAIL and first"
+    Assert (($r | Where-Object UserPrincipalName -eq 'user.nomfa@cyberlabx.lab').Status -eq 'WARN') "user without MFA is WARN"
+    Assert (($r | Where-Object UserPrincipalName -eq 'user.blocked@cyberlabx.lab').Status -eq 'WARN') "registered but not allowed by policy is WARN"
+    $ok = $r | Where-Object UserPrincipalName -eq 'user.ok@cyberlabx.lab'
+    Assert ($ok.Status -eq 'OK' -and $ok.Methods -eq 'microsoftAuthenticatorPush fido2' -and $ok.PasswordlessCapable -eq 'True') "registered and allowed is OK, methods listed"
+    $csv2 = New-TempCsv
+    & "$ps/Get-ClxM365MfaStatus.ps1" -MembersOnly -OutFile $csv2 *> $null
+    $m = @(Import-Csv $csv2)
+    Assert ($m.Count -eq 4 -and -not ($m | Where-Object UserType -eq 'guest')) "-MembersOnly leaves out guests"
+}
+
+# ---------------------------------------------------------------------------
 Write-Host ""
 if ($failed) { Write-Host "$failed test(s) failed" -ForegroundColor Red; exit 1 }
 Write-Host "All tests passed" -ForegroundColor Green
