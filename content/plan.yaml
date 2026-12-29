@@ -63,6 +63,11 @@ harden:
   - {slug: tabletop-exercises, title: "Tabletop exercises"}
   - {slug: veeam-hardening, title: "Veeam Backup and Replication hardening"}
   - {slug: ad-hardening, title: Active Directory hardening}
+  - {slug: aws-hardening, title: "AWS account hardening"}
+  - {slug: azure-hardening, title: "Azure subscription hardening"}
+  - {slug: gcp-hardening, title: "Google Cloud hardening"}
+  - {slug: cloud-iam-audit, title: "Audit cloud identities (AWS, Entra ID, Google Cloud)"}
+  - {slug: sigma-cloud-rules, title: "Sigma rules for AWS, Entra ID and Google Cloud"}
   - {slug: event-ids, title: Windows Event IDs that matter}
   - {slug: ssh-hardening, title: SSH hardening}
   - {slug: rdp-hardening, title: RDP hardening}
@@ -86,4 +91,5 @@ training:
   - {slug: hacking-platforms, title: "Hands-on platforms: Hack The Box, TryHackMe and more"}
   - {slug: labs, title: Hands-on labs}
   - {slug: pcap-and-log-exercises, title: "PCAP and log exercises with answers"}
+  - {slug: cloud-log-exercises, title: "Cloud log exercises with answers"}
 scripts: []

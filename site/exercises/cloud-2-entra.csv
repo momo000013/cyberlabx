@@ -1,0 +1,252 @@
+time_utc,category,identity,operation,application,ip,country,result,detail
+2026-12-15T07:00:03Z,SignIn,user13@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T07:04:30Z,SignIn,user13@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T07:07:16Z,SignIn,user11@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T07:09:28Z,SignIn,user24@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T07:09:55Z,SignIn,user10@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T07:18:02Z,SignIn,user18@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T07:19:29Z,SignIn,user10@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T07:20:15Z,SignIn,user02@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T07:21:04Z,SignIn,user07@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T07:23:11Z,SignIn,user25@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T07:24:59Z,SignIn,user21@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T07:34:01Z,SignIn,user16@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T07:37:32Z,SignIn,user05@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T07:43:44Z,SignIn,user01@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T07:44:41Z,SignIn,user21@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T07:45:15Z,SignIn,user08@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T07:46:08Z,SignIn,user05@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T07:47:47Z,SignIn,user15@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T08:02:35Z,SignIn,user23@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T08:03:27Z,SignIn,user04@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T08:05:58Z,SignIn,user04@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T08:07:00Z,SignIn,user24@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T08:08:08Z,SignIn,user09@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T08:08:54Z,SignIn,user16@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T08:11:15Z,SignIn,user09@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T08:11:20Z,SignIn,user09@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T08:13:47Z,SignIn,user08@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T08:13:55Z,SignIn,user05@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T08:14:01Z,SignIn,user08@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T08:20:36Z,SignIn,user18@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T08:21:02Z,SignIn,user04@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T08:24:38Z,SignIn,user14@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T08:26:08Z,SignIn,user21@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T08:28:22Z,SignIn,user15@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T08:29:31Z,SignIn,user19@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T08:30:25Z,SignIn,user23@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T08:30:55Z,SignIn,user16@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T08:31:50Z,SignIn,user15@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T08:37:35Z,SignIn,user13@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T08:40:37Z,SignIn,user22@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T08:43:00Z,SignIn,user17@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T08:46:43Z,SignIn,user15@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T08:55:29Z,SignIn,user05@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T08:55:53Z,SignIn,user25@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T09:03:38Z,SignIn,user10@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T09:07:37Z,SignIn,user15@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T09:08:49Z,SignIn,user23@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T09:08:56Z,SignIn,user11@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T09:12:32Z,SignIn,user14@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T09:14:08Z,SignIn,user09@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T09:16:29Z,SignIn,user20@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T09:16:44Z,SignIn,user20@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T09:17:39Z,SignIn,user13@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T09:17:49Z,SignIn,user07@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T09:18:00Z,SignIn,user09@cyberlabx.lab,Sign-in,Microsoft Authentication Broker,198.51.100.140,NL,Success,Protocol: device code; MFA satisfied
+2026-12-15T09:20:46Z,SignIn,user14@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T09:20:58Z,SignIn,user02@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T09:21:00Z,Audit,user09@cyberlabx.lab,Register device,Device Registration Service,198.51.100.140,NL,Success,Device: DESKTOP-8842
+2026-12-15T09:27:00Z,Audit,user09@cyberlabx.lab,Consent to application,Mail Backup Pro,198.51.100.140,NL,Success,Permissions: Mail.Read offline_access
+2026-12-15T09:28:08Z,SignIn,user04@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T09:29:03Z,SignIn,user11@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T09:29:42Z,SignIn,user18@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T09:32:00Z,Audit,user09@cyberlabx.lab,New-InboxRule,Exchange Online,198.51.100.140,NL,Success,Move messages containing 'invoice' to RSS Feeds
+2026-12-15T09:32:17Z,SignIn,user25@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T09:35:20Z,SignIn,user04@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T09:36:51Z,SignIn,user10@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T09:37:38Z,SignIn,user06@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T09:41:44Z,SignIn,user02@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T09:42:25Z,SignIn,user22@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T09:43:21Z,SignIn,user17@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T09:43:27Z,SignIn,user04@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T09:43:38Z,SignIn,user25@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T09:45:23Z,SignIn,user03@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T09:48:00Z,SignIn,user15@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T09:50:04Z,SignIn,user17@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T09:51:27Z,SignIn,user25@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T09:52:00Z,SignIn,user23@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T09:57:02Z,SignIn,user08@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T09:57:23Z,SignIn,user09@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T10:00:32Z,SignIn,user16@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T10:05:03Z,SignIn,user23@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T10:08:03Z,SignIn,user18@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T10:08:21Z,SignIn,user13@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T10:10:06Z,SignIn,user11@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T10:10:54Z,SignIn,user08@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T10:11:48Z,SignIn,user10@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T10:11:55Z,SignIn,user15@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T10:14:34Z,SignIn,user13@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T10:15:07Z,SignIn,user24@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T10:15:58Z,SignIn,user10@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T10:19:47Z,SignIn,user25@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T10:21:01Z,SignIn,user25@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T10:25:16Z,SignIn,user24@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T10:26:20Z,SignIn,user23@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T10:27:31Z,SignIn,user09@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T10:27:38Z,SignIn,user23@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T10:31:29Z,SignIn,user11@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T10:32:11Z,SignIn,user15@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T10:32:41Z,SignIn,user01@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T10:33:18Z,SignIn,user20@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T10:34:26Z,SignIn,user12@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T10:35:10Z,SignIn,user25@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T10:36:19Z,SignIn,user15@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T10:37:05Z,SignIn,user07@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T10:37:47Z,SignIn,user09@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T10:38:50Z,SignIn,user05@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T10:39:52Z,SignIn,user14@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T10:48:00Z,Audit,helpdesk@cyberlabx.lab,Reset user password,Entra ID,192.0.2.41,CH,Success,Target: user09@cyberlabx.lab
+2026-12-15T10:50:11Z,SignIn,user01@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T10:51:53Z,SignIn,user19@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T10:51:59Z,SignIn,user16@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T10:56:44Z,SignIn,user11@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T11:00:29Z,SignIn,user12@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T11:04:41Z,SignIn,user05@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T11:07:18Z,SignIn,user08@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T11:14:01Z,SignIn,user17@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T11:16:18Z,SignIn,user02@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T11:18:00Z,ServicePrincipalSignIn,Mail Backup Pro,Sign-in,Microsoft Graph,198.51.100.140,NL,Success,On behalf of user09@cyberlabx.lab
+2026-12-15T11:22:10Z,SignIn,user23@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T11:24:25Z,SignIn,user21@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T11:24:27Z,SignIn,user22@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T11:24:49Z,SignIn,user23@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T11:24:59Z,SignIn,user17@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T11:26:03Z,SignIn,user22@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T11:30:41Z,SignIn,user03@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T11:31:41Z,SignIn,user04@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T11:34:03Z,SignIn,user21@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T11:34:39Z,SignIn,user25@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T11:37:16Z,SignIn,user20@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T11:38:00Z,ServicePrincipalSignIn,Mail Backup Pro,Sign-in,Microsoft Graph,198.51.100.140,NL,Success,On behalf of user09@cyberlabx.lab
+2026-12-15T11:40:08Z,SignIn,user11@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T11:48:05Z,SignIn,user24@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T11:50:45Z,SignIn,user22@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T11:58:00Z,ServicePrincipalSignIn,Mail Backup Pro,Sign-in,Microsoft Graph,198.51.100.140,NL,Success,On behalf of user09@cyberlabx.lab
+2026-12-15T11:58:42Z,SignIn,user08@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T12:00:29Z,SignIn,user13@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T12:01:07Z,SignIn,user12@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T12:03:01Z,SignIn,user02@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T12:03:18Z,SignIn,user05@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T12:03:36Z,SignIn,user15@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T12:03:55Z,SignIn,user09@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T12:06:29Z,SignIn,user10@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T12:08:44Z,SignIn,user14@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T12:11:47Z,SignIn,user15@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T12:14:58Z,SignIn,user13@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T12:15:30Z,SignIn,user25@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T12:18:00Z,ServicePrincipalSignIn,Mail Backup Pro,Sign-in,Microsoft Graph,198.51.100.140,NL,Success,On behalf of user09@cyberlabx.lab
+2026-12-15T12:20:32Z,SignIn,user25@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T12:21:50Z,SignIn,user10@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T12:27:37Z,SignIn,user20@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T12:35:02Z,SignIn,user09@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T12:35:05Z,SignIn,user24@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T12:36:28Z,SignIn,user14@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T12:36:29Z,SignIn,user06@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T12:37:36Z,SignIn,user07@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T12:38:00Z,ServicePrincipalSignIn,Mail Backup Pro,Sign-in,Microsoft Graph,198.51.100.140,NL,Success,On behalf of user09@cyberlabx.lab
+2026-12-15T12:43:34Z,SignIn,user19@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T12:45:56Z,SignIn,user13@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T12:50:02Z,SignIn,user07@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T12:52:28Z,SignIn,user02@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T12:52:32Z,SignIn,user16@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T12:58:00Z,ServicePrincipalSignIn,Mail Backup Pro,Sign-in,Microsoft Graph,198.51.100.140,NL,Success,On behalf of user09@cyberlabx.lab
+2026-12-15T13:00:47Z,SignIn,user11@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T13:12:48Z,SignIn,user24@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T13:15:28Z,SignIn,user20@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T13:15:45Z,SignIn,user08@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T13:16:55Z,SignIn,user05@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T13:17:52Z,SignIn,user11@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T13:18:07Z,SignIn,user23@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T13:18:40Z,SignIn,user21@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T13:19:04Z,SignIn,user20@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T13:21:03Z,SignIn,user12@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T13:22:45Z,SignIn,user21@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T13:24:10Z,SignIn,user02@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T13:27:15Z,SignIn,user05@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T13:30:22Z,SignIn,user10@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T13:30:52Z,SignIn,user21@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T13:31:54Z,SignIn,user22@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T13:33:25Z,SignIn,user09@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T13:33:30Z,SignIn,user11@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T13:38:58Z,SignIn,user05@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T13:42:09Z,SignIn,user04@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T13:42:57Z,SignIn,user21@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T13:43:32Z,SignIn,user07@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T13:45:12Z,SignIn,user01@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T13:48:34Z,SignIn,user21@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T13:49:17Z,SignIn,user07@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T13:54:03Z,SignIn,user08@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T13:56:23Z,SignIn,user21@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T13:57:12Z,SignIn,user18@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T13:59:23Z,SignIn,user19@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T14:01:51Z,SignIn,user18@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T14:03:50Z,SignIn,user01@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T14:05:04Z,SignIn,user09@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T14:07:42Z,SignIn,user15@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T14:15:16Z,SignIn,user10@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T14:20:24Z,SignIn,user19@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T14:35:04Z,SignIn,user15@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T14:36:53Z,SignIn,user01@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T14:41:38Z,SignIn,user18@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T14:43:02Z,SignIn,user04@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T14:46:27Z,SignIn,user12@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T14:47:25Z,SignIn,user25@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T14:50:53Z,SignIn,user15@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T15:00:33Z,SignIn,user02@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T15:05:50Z,SignIn,user01@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T15:06:14Z,SignIn,user04@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T15:17:59Z,SignIn,user02@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T15:18:22Z,SignIn,user19@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T15:25:11Z,SignIn,user10@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T15:26:54Z,SignIn,user11@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T15:27:28Z,SignIn,user01@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T15:28:16Z,SignIn,user21@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T15:30:36Z,SignIn,user16@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T15:34:48Z,SignIn,user17@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T15:35:11Z,SignIn,user25@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T15:35:28Z,SignIn,user12@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T15:37:09Z,SignIn,user10@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T15:41:20Z,SignIn,user16@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T15:42:57Z,SignIn,user10@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T15:44:29Z,SignIn,user07@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T15:46:03Z,SignIn,user09@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T15:47:27Z,SignIn,user17@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T15:47:54Z,SignIn,user10@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T15:48:59Z,SignIn,user14@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T15:49:14Z,SignIn,user17@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T15:49:33Z,SignIn,user19@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T15:50:55Z,SignIn,user23@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T15:51:36Z,SignIn,user15@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T15:53:22Z,SignIn,user20@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T15:53:25Z,SignIn,user09@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T15:55:32Z,SignIn,user15@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T15:55:53Z,SignIn,user12@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T15:56:31Z,SignIn,user13@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T15:58:05Z,SignIn,user15@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T15:58:44Z,SignIn,user09@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T16:05:27Z,SignIn,user16@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T16:08:01Z,SignIn,user21@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T16:08:50Z,SignIn,user14@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T16:14:30Z,SignIn,user15@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T16:18:29Z,SignIn,user22@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T16:19:28Z,SignIn,user08@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T16:28:19Z,SignIn,user25@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T16:33:02Z,SignIn,user08@cyberlabx.lab,Sign-in,Teams,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T16:37:33Z,SignIn,user02@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T16:41:44Z,SignIn,user19@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T16:42:34Z,SignIn,user08@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T16:45:34Z,SignIn,user02@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T16:46:58Z,SignIn,user08@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T16:47:28Z,SignIn,user08@cyberlabx.lab,Sign-in,Outlook,192.0.2.40,CH,Success,MFA satisfied
+2026-12-15T16:49:53Z,SignIn,user20@cyberlabx.lab,Sign-in,SharePoint Online,192.0.2.40,CH,Success,MFA satisfied

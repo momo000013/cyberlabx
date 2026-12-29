@@ -30,3 +30,5 @@ az network nsg list --output table
 
 - Owner at subscription level is rarely needed.
 - A storage account can be public by mistake: review public access settings.
+
+Go further: [Azure subscription hardening](../harden/azure-hardening.html) and [audit cloud identities](../harden/cloud-iam-audit.html).

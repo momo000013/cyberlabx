@@ -1,0 +1,3407 @@
+{
+ "Records": [
+  {
+   "eventTime": "2026-12-15T07:02:24Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T07:03:22Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "CreateSnapshot",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T07:07:41Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T07:12:59Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "CreateSnapshot",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T07:14:07Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T07:14:24Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T07:17:05Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T07:17:43Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "CreateSnapshot",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T07:17:53Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T07:17:58Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T07:20:16Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T07:21:32Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "CreateSnapshot",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T07:23:04Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "CreateSnapshot",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T07:26:11Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T07:28:38Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T07:30:26Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T07:32:24Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T07:33:18Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T07:33:25Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T07:35:08Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T07:36:31Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T07:40:08Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeVolumes",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T07:47:32Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T07:49:34Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeVolumes",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T07:53:39Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T07:55:24Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeVolumes",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T07:55:50Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "CreateSnapshot",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T07:56:14Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T08:03:11Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "CreateSnapshot",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T08:03:54Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T08:04:29Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T08:09:56Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "CreateSnapshot",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T08:10:05Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T08:15:11Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T08:15:58Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T08:21:35Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeVolumes",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T08:21:54Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T08:23:08Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T08:23:13Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T08:28:01Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeVolumes",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T08:28:33Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "CreateSnapshot",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T08:30:24Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T08:37:14Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T08:38:15Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T08:38:58Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T08:40:46Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T08:44:34Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T08:46:56Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T08:48:09Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "CreateSnapshot",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T08:48:34Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T08:54:02Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T08:55:31Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T08:58:07Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T08:59:00Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeVolumes",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T09:00:18Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T09:00:31Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "CreateSnapshot",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T09:02:03Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T09:11:05Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T09:15:53Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "CreateSnapshot",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T09:15:58Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "CreateSnapshot",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T09:25:19Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T09:26:13Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T09:29:44Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T09:30:52Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T09:34:20Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "CreateSnapshot",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T09:35:55Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeVolumes",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T09:49:21Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T09:49:33Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T09:49:48Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "CreateSnapshot",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T09:57:09Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T10:05:18Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeVolumes",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T10:06:51Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeVolumes",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T10:08:15Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T10:10:10Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T10:10:31Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T10:10:59Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T10:14:28Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T10:16:23Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T10:18:46Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T10:20:41Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T10:21:27Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeVolumes",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T10:25:40Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T10:30:40Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T10:32:55Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeVolumes",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T10:34:18Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T10:36:24Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T10:38:50Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T10:41:32Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T10:46:10Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeVolumes",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T10:51:24Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "CreateSnapshot",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T10:52:14Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T10:52:34Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T10:54:20Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T10:59:03Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T11:03:06Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T11:04:36Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T11:06:27Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "CreateSnapshot",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T11:07:01Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T11:07:45Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T11:08:15Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T11:08:44Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T11:10:11Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "CreateSnapshot",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T11:10:39Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeVolumes",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T11:11:14Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T11:12:02Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeVolumes",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T11:20:36Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T11:25:53Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeVolumes",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T11:35:44Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T11:39:16Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T11:44:36Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T11:49:06Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T11:52:17Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T11:55:11Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T11:57:58Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "CreateSnapshot",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T11:58:15Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T12:06:05Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T12:06:48Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T12:08:18Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T12:12:29Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T12:20:06Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T12:20:27Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "CreateSnapshot",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T12:21:15Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T12:24:48Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeVolumes",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T12:25:01Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T12:25:13Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeVolumes",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T12:26:20Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T12:36:50Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T12:51:35Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "CreateSnapshot",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T12:57:32Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T13:00:46Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T13:01:57Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T13:02:08Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T13:06:08Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T13:08:51Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T13:11:35Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T13:14:02Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeVolumes",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T13:14:11Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeVolumes",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T13:17:05Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T13:17:18Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeVolumes",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T13:17:43Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T13:18:36Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T13:20:38Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "CreateSnapshot",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T13:23:05Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "CreateSnapshot",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T13:23:41Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T13:24:54Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeVolumes",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T13:33:30Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T13:36:20Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T13:41:00Z",
+   "eventSource": "sts.amazonaws.com",
+   "eventName": "GetCallerIdentity",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "203.0.113.77",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T13:41:35Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "203.0.113.77",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "errorCode": "AccessDenied",
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T13:42:10Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBuckets",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "203.0.113.77",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T13:42:17Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T13:42:45Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "GetAccountAuthorizationDetails",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "203.0.113.77",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "errorCode": "AccessDenied",
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T13:43:20Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "CreateUser",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "203.0.113.77",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": {
+    "userName": "support-sync"
+   }
+  },
+  {
+   "eventTime": "2026-12-15T13:43:55Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "AttachUserPolicy",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "203.0.113.77",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": {
+    "userName": "support-sync",
+    "policyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+   }
+  },
+  {
+   "eventTime": "2026-12-15T13:44:30Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "CreateAccessKey",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "203.0.113.77",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": {
+    "userName": "support-sync"
+   }
+  },
+  {
+   "eventTime": "2026-12-15T13:46:20Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeVolumes",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T13:47:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "StopLogging",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "203.0.113.77",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "support-sync",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAEXAMPLE0SUPPORT1"
+   },
+   "requestParameters": {
+    "name": "clx-trail"
+   }
+  },
+  {
+   "eventTime": "2026-12-15T13:49:00Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "RunInstances",
+   "awsRegion": "ap-southeast-1",
+   "sourceIPAddress": "203.0.113.77",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "support-sync",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAEXAMPLE0SUPPORT1"
+   },
+   "requestParameters": {
+    "instanceType": "p4d.24xlarge"
+   }
+  },
+  {
+   "eventTime": "2026-12-15T13:49:20Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "RunInstances",
+   "awsRegion": "ap-southeast-1",
+   "sourceIPAddress": "203.0.113.77",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "support-sync",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAEXAMPLE0SUPPORT1"
+   },
+   "requestParameters": {
+    "instanceType": "p4d.24xlarge"
+   }
+  },
+  {
+   "eventTime": "2026-12-15T13:49:40Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "RunInstances",
+   "awsRegion": "ap-southeast-1",
+   "sourceIPAddress": "203.0.113.77",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "support-sync",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAEXAMPLE0SUPPORT1"
+   },
+   "requestParameters": {
+    "instanceType": "p4d.24xlarge"
+   }
+  },
+  {
+   "eventTime": "2026-12-15T13:50:00Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "RunInstances",
+   "awsRegion": "ap-southeast-1",
+   "sourceIPAddress": "203.0.113.77",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "support-sync",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAEXAMPLE0SUPPORT1"
+   },
+   "requestParameters": {
+    "instanceType": "p4d.24xlarge"
+   }
+  },
+  {
+   "eventTime": "2026-12-15T13:50:20Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "RunInstances",
+   "awsRegion": "ap-southeast-1",
+   "sourceIPAddress": "203.0.113.77",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "support-sync",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAEXAMPLE0SUPPORT1"
+   },
+   "errorCode": "Client.InstanceLimitExceeded",
+   "requestParameters": {
+    "instanceType": "p4d.24xlarge"
+   }
+  },
+  {
+   "eventTime": "2026-12-15T13:50:40Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "RunInstances",
+   "awsRegion": "ap-southeast-1",
+   "sourceIPAddress": "203.0.113.77",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "support-sync",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAEXAMPLE0SUPPORT1"
+   },
+   "errorCode": "Client.InstanceLimitExceeded",
+   "requestParameters": {
+    "instanceType": "p4d.24xlarge"
+   }
+  },
+  {
+   "eventTime": "2026-12-15T13:51:00Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "RunInstances",
+   "awsRegion": "ap-southeast-1",
+   "sourceIPAddress": "203.0.113.77",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "support-sync",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAEXAMPLE0SUPPORT1"
+   },
+   "errorCode": "Client.InstanceLimitExceeded",
+   "requestParameters": {
+    "instanceType": "p4d.24xlarge"
+   }
+  },
+  {
+   "eventTime": "2026-12-15T13:51:20Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "RunInstances",
+   "awsRegion": "ap-southeast-1",
+   "sourceIPAddress": "203.0.113.77",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "support-sync",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAEXAMPLE0SUPPORT1"
+   },
+   "errorCode": "Client.InstanceLimitExceeded",
+   "requestParameters": {
+    "instanceType": "p4d.24xlarge"
+   }
+  },
+  {
+   "eventTime": "2026-12-15T13:51:40Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "RunInstances",
+   "awsRegion": "ap-southeast-1",
+   "sourceIPAddress": "203.0.113.77",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "support-sync",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAEXAMPLE0SUPPORT1"
+   },
+   "errorCode": "Client.InstanceLimitExceeded",
+   "requestParameters": {
+    "instanceType": "p4d.24xlarge"
+   }
+  },
+  {
+   "eventTime": "2026-12-15T13:52:00Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "RunInstances",
+   "awsRegion": "ap-southeast-1",
+   "sourceIPAddress": "203.0.113.77",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "support-sync",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAEXAMPLE0SUPPORT1"
+   },
+   "errorCode": "Client.InstanceLimitExceeded",
+   "requestParameters": {
+    "instanceType": "p4d.24xlarge"
+   }
+  },
+  {
+   "eventTime": "2026-12-15T13:52:16Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeVolumes",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T13:52:20Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "RunInstances",
+   "awsRegion": "ap-southeast-1",
+   "sourceIPAddress": "203.0.113.77",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "support-sync",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAEXAMPLE0SUPPORT1"
+   },
+   "errorCode": "Client.InstanceLimitExceeded",
+   "requestParameters": {
+    "instanceType": "p4d.24xlarge"
+   }
+  },
+  {
+   "eventTime": "2026-12-15T13:52:40Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "RunInstances",
+   "awsRegion": "ap-southeast-1",
+   "sourceIPAddress": "203.0.113.77",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "support-sync",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAEXAMPLE0SUPPORT1"
+   },
+   "errorCode": "Client.InstanceLimitExceeded",
+   "requestParameters": {
+    "instanceType": "p4d.24xlarge"
+   }
+  },
+  {
+   "eventTime": "2026-12-15T13:53:19Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T13:58:41Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeVolumes",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T14:00:45Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T14:08:48Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T14:10:54Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T14:12:03Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T14:13:51Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T14:15:54Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T14:16:36Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T14:17:45Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeVolumes",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T14:18:24Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeVolumes",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T14:19:57Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T14:20:40Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T14:23:31Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T14:26:52Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T14:26:58Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T14:27:24Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T14:28:13Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "CreateSnapshot",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T14:29:44Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T14:30:44Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeVolumes",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T14:36:08Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T14:41:39Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T14:44:31Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T14:44:44Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T14:45:27Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T14:47:37Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T14:47:42Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T14:54:12Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T14:56:03Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T14:59:50Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T14:59:54Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "CreateSnapshot",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T15:02:40Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T15:04:10Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "CreateSnapshot",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T15:04:30Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeVolumes",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T15:05:01Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T15:08:29Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T15:08:43Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T15:16:54Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T15:23:29Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T15:25:16Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "CreateSnapshot",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T15:25:28Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T15:27:59Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "CreateSnapshot",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T15:31:24Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T15:34:26Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T15:37:05Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T15:40:58Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeVolumes",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T15:42:38Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "CreateSnapshot",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T15:44:38Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T15:52:44Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T15:55:08Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeVolumes",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T15:55:11Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeVolumes",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T15:58:26Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T15:58:41Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T16:02:03Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T16:03:09Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T16:08:54Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T16:09:05Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T16:10:16Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T16:10:59Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T16:11:32Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T16:18:17Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T16:20:04Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeVolumes",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T16:22:18Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T16:32:03Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T16:33:25Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T16:40:52Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "GetSecretValue",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.15",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-app",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T16:46:39Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T16:48:27Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T16:48:41Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "ListUsers",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.40",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "anna.admin",
+    "accountId": "111122223333",
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE"
+   },
+   "requestParameters": null
+  },
+  {
+   "eventTime": "2026-12-15T16:50:47Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "CreateSnapshot",
+   "awsRegion": "eu-central-2",
+   "sourceIPAddress": "192.0.2.16",
+   "userIdentity": {
+    "type": "IAMUser",
+    "userName": "clx-backup",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
+   },
+   "requestParameters": null
+  }
+ ]
+}

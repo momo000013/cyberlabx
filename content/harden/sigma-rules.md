@@ -190,3 +190,5 @@ powershell.exe -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAnAHQAZQBzAHQAJ
 4. Check the rule again after each update of the converter.
 
 See also [how a SIEM works](../learn/siem.html) and [attack then detect](attack-detect.html).
+
+For AWS, Entra ID and Google Cloud, see [Sigma rules for cloud logs](sigma-cloud-rules.html).

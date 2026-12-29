@@ -30,3 +30,5 @@ gcloud compute firewall-rules list
 
 - Default service accounts often have broad rights.
 - Data access audit logs are mostly off by default.
+
+Go further: [Google Cloud hardening](../harden/gcp-hardening.html) and [audit cloud identities](../harden/cloud-iam-audit.html).

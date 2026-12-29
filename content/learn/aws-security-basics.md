@@ -30,3 +30,5 @@ aws cloudtrail describe-trails
 
 - Access keys pasted into code repositories are a common way in.
 - Check every region: resources can be created where you never look.
+
+Go further: [AWS account hardening](../harden/aws-hardening.html) and [audit cloud identities](../harden/cloud-iam-audit.html).
