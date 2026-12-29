@@ -77,5 +77,6 @@ Get-VM | Select-Object Name, State, Generation, ProcessorCount,
 
 ## Related scripts and tools
 
+- Script [Get-ClxHyperVReport](../scripts/get-clxhypervreport.html): hosts, VMs, old checkpoints, disks and replica health in one CSV.
 - [Hyper-V basics](../learn/hyper-v.html) and [Windows Failover Clustering](../learn/failover-clustering.html).
 - [VM snapshots and backups](../troubleshoot/vm-snapshots-backups.html).

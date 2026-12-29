@@ -530,6 +530,52 @@ Write-Host "Get-ClxDfsrHealth.ps1"
 }
 
 # ---------------------------------------------------------------------------
+Write-Host "Get-ClxHyperVReport.ps1"
+& {
+    function Import-Module { }
+    function Get-VMHost { param($ComputerName, $ErrorAction)
+        if ($ComputerName -eq 'CLX-HV02') { throw 'The WS-Management service cannot process the request' }
+        [pscustomobject]@{ LogicalProcessorCount = 16; MemoryCapacity = 64GB } }
+    function Get-VM { param($ComputerName, $ErrorAction)
+        [pscustomobject]@{ Name = 'CLX-APP01'; State = 'Running'; Generation = 2; Version = '12.0'; ProcessorCount = 4; MemoryAssigned = 40GB; DynamicMemoryEnabled = $false; Uptime = [timespan]::FromDays(10) }
+        [pscustomobject]@{ Name = 'CLX-APP02'; State = 'Running'; Generation = 2; Version = '12.0'; ProcessorCount = 8; MemoryAssigned = 20GB; DynamicMemoryEnabled = $true; Uptime = [timespan]::FromDays(2) }
+        [pscustomobject]@{ Name = 'CLX-OLD01'; State = 'Off'; Generation = 1; Version = '9.0'; ProcessorCount = 2; MemoryAssigned = 0; DynamicMemoryEnabled = $false; Uptime = [timespan]::Zero } }
+    function Get-VMSnapshot { param($VM, $ErrorAction)
+        if ($VM.Name -eq 'CLX-APP01') {
+            [pscustomobject]@{ Name = 'before-update'; CreationTime = (Get-Date).AddDays(-30) }
+            [pscustomobject]@{ Name = 'second'; CreationTime = (Get-Date).AddDays(-2) } }
+        if ($VM.Name -eq 'CLX-OLD01') { throw 'access denied' } }
+    function Get-VMHardDiskDrive { param($VM, $ErrorAction)
+        if ($VM.Name -eq 'CLX-APP01') { [pscustomobject]@{ Path = 'D:\\VMs\\CLX-APP01.vhdx' }; [pscustomobject]@{ Path = $null } }
+        if ($VM.Name -eq 'CLX-APP02') { [pscustomobject]@{ Path = 'D:\\VMs\\CLX-APP02.vhdx' } } }
+    function Get-VHD { param($Path, $ComputerName, $ErrorAction)
+        if ($Path -like '*APP02*') { throw 'file not found' }
+        [pscustomobject]@{ VhdType = 'Dynamic'; FileSize = 50GB; Size = 100GB } }
+    function Get-VMReplication { param($VMName, $ComputerName, $ErrorAction)
+        if ($VMName -eq 'CLX-APP01') { [pscustomobject]@{ ReplicationState = 'Replicating'; ReplicationHealth = 'Critical' } }
+        elseif ($VMName -eq 'CLX-APP02') { [pscustomobject]@{ ReplicationState = 'NotApplicable'; ReplicationHealth = 'NotApplicable' } }
+        else { throw 'not replicated' } }
+    $csv = New-TempCsv
+    & "$ps/Get-ClxHyperVReport.ps1" -ComputerName CLX-HV01, CLX-HV02 -CheckpointDays 7 -OutFile $csv *> $null
+    $r = @(Import-Csv $csv)
+    Assert (($r | Where-Object { $_.Host -eq 'CLX-HV02' }).Status -eq 'CHECK') "unreachable host is CHECK"
+    Assert (($r | Where-Object { $_.Check -eq 'Host' -and $_.Host -eq 'CLX-HV01' }).Status -eq 'WARN') "memory above 90 percent of the host is WARN"
+    Assert ((($r | Where-Object { $_.Check -eq 'Host' -and $_.Host -eq 'CLX-HV01' }).Detail) -like '*12 virtual CPUs*') "virtual CPUs of running VMs are summed"
+    Assert (($r | Where-Object { $_.Check -eq 'VM' }).Count -eq 3) "one VM row per VM"
+    $c = @($r | Where-Object Check -eq 'Checkpoints')
+    Assert ((($c | Where-Object VM -eq 'CLX-APP01').Status -eq 'WARN') -and (($c | Where-Object VM -eq 'CLX-APP01').Detail -like '2 checkpoint(s)*')) "old checkpoint is WARN with count"
+    Assert (($c | Where-Object VM -eq 'CLX-APP02').Status -eq 'OK') "VM without checkpoint is OK"
+    Assert (($c | Where-Object VM -eq 'CLX-OLD01').Status -eq 'CHECK') "checkpoint error is CHECK, not OK"
+    $d = @($r | Where-Object Check -eq 'Disk')
+    Assert (($d | Where-Object { $_.VM -eq 'CLX-APP01' -and $_.Detail -like '*Dynamic*file 50 GB, maximum 100 GB*' }).Count -eq 1) "disk type and sizes shown"
+    Assert (($d | Where-Object { $_.VM -eq 'CLX-APP01' -and $_.Detail -like 'Physical disk*' }).Count -eq 1) "pass-through disk without path is handled"
+    Assert (($d | Where-Object VM -eq 'CLX-APP02').Status -eq 'CHECK') "unreadable disk is CHECK"
+    $p = @($r | Where-Object Check -eq 'Replica')
+    Assert ($p.Count -eq 1 -and $p[0].Status -eq 'FAIL') "critical replica health is FAIL, disabled replication is not listed"
+    Assert ($r[0].Status -eq 'FAIL') "worst status first"
+}
+
+# ---------------------------------------------------------------------------
 Write-Host ""
 if ($failed) { Write-Host "$failed test(s) failed" -ForegroundColor Red; exit 1 }
 Write-Host "All tests passed" -ForegroundColor Green

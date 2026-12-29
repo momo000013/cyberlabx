@@ -25,7 +25,7 @@ items:
   - {section: harden, slug: m365-baseline, title: "Microsoft 365 security baseline", status: done}
   - {section: troubleshoot, slug: exchange-certificates, title: "Exchange certificate problems", status: done}
   - {section: learn, slug: defender-for-endpoint, title: "Microsoft Defender for Endpoint basics", status: done}
-  - {section: scripts, slug: Get-ClxHyperVReport, title: "Hyper-V hosts and VMs report", status: todo}
+  - {section: scripts, slug: Get-ClxHyperVReport, title: "Hyper-V hosts and VMs report", status: done}
   - {section: learn, slug: failover-clustering, title: "Windows Failover Clustering", status: done}
   - {section: commands, slug: openssl, title: "OpenSSL cheat sheet", status: done}
   - {section: harden, slug: sigma-rules, title: "Sigma rules: write and convert", status: done}
