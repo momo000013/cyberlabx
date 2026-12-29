@@ -37,7 +37,7 @@ items:
   - {section: harden, slug: ransomware-response, title: "Ransomware: first 24 hours", status: done}
   - {section: troubleshoot, slug: esxi-psod, title: "ESXi purple screen (PSOD)", status: done}
   - {section: learn, slug: kubernetes-basics, title: "Kubernetes basics for sysadmins", status: todo}
-  - {section: scripts, slug: Get-ClxM365MfaStatus, title: "Microsoft 365 MFA and sign-in methods report (Graph)", status: todo}
+  - {section: scripts, slug: Get-ClxM365MfaStatus, title: "Microsoft 365 MFA and sign-in methods report (Graph)", status: done}
   - {section: learn, slug: proxmox-ve, title: "Proxmox VE in detail", status: done}
   - {section: commands, slug: git-basics, title: "Git for admins", status: done}
   - {section: harden, slug: phishing-analysis, title: "Analyse a suspicious email", status: done}

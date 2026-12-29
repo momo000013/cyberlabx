@@ -181,6 +181,7 @@ scripts:
   - test-clxmaildnsrecords
   - test-clxtlscertificate
   - get-clxentraaudit
+  - get-clxm365mfastatus
   - get-clxadspninventory
   - get-clxadcstemplateaudit
   - get-clxkrbtgtstatus
