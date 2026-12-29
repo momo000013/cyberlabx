@@ -163,6 +163,7 @@ training:
   - hacking-platforms
   - certifications
   - labs
+  - pcap-and-log-exercises
   - blue-team-path
 scripts:
   Active Directory:

@@ -85,4 +85,5 @@ training:
   - {slug: certifications, title: Certification paths}
   - {slug: hacking-platforms, title: "Hands-on platforms: Hack The Box, TryHackMe and more"}
   - {slug: labs, title: Hands-on labs}
+  - {slug: pcap-and-log-exercises, title: "PCAP and log exercises with answers"}
 scripts: []
