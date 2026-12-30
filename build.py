@@ -450,7 +450,13 @@ def build() -> None:
     (OUT / "index.html").write_text(page(f'{CFG["name"]} · IT and security reference', home), encoding="utf-8")
     (OUT / "search.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
     pages = sorted(p.relative_to(OUT).as_posix() for p in OUT.rglob("*.html") if p.name not in ("404.html", "construction.html"))
-    locs = "".join(f"<url><loc>{esc(CFG['url'].rstrip('/'))}/{esc(re.sub(r'(^|/)index[.]html$', r'\1', p))}</loc></url>\n" for p in pages)
+    address = lambda p: f"{CFG['url'].rstrip('/')}/{re.sub(r'(^|/)index[.]html$', r'\1', p)}"
+    for p in pages:   # official address of each page for search engines, the same as in the sitemap
+        f = OUT / p
+        h = f.read_text(encoding="utf-8")
+        if 'rel="canonical"' not in h:
+            f.write_text(h.replace("</title>", f'</title><link rel="canonical" href="{esc(address(p))}">', 1), encoding="utf-8")
+    locs = "".join(f"<url><loc>{esc(address(p))}</loc></url>\n" for p in pages)
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                      + locs + "</urlset>\n", encoding="utf-8")
     print(f"Built {len(index)} page(s), sitemap: {len(pages)} URLs")
