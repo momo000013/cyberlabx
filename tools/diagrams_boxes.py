@@ -87,6 +87,16 @@ D["ransomware-24h"] = ("Ransomware: the first 24 hours", 760, 260, {
     "d": (585, 90, 150, 90, "Restore", "entry point closed", "g"),
 }, [("a", "b", ""), ("b", "c", ""), ("c", "d", "")])
 
+D["time-sync"] = ("Windows time: who gets time from whom", 760, 320, {
+    "ext": (30, 90, 170, 64, "Outside source", "NTP server or GPS clock", "o"),
+    "pdc": (295, 90, 170, 64, "PDC emulator", "forest root domain", "g"),
+    "dc": (560, 90, 170, 64, "Other DCs", "Type NT5DS", "g"),
+    "mem": (560, 220, 170, 64, "Members and PCs", "Type NT5DS", "b"),
+    "sa": (30, 220, 170, 64, "Stand-alone PC", "Type NTP", "s"),
+}, [("ext", "pdc", "UDP 123"), ("pdc", "dc", "signed NTP"), ("dc", "mem", "signed NTP"),
+    ("sa", "ext", "NTP", "dash", "s")],
+    "Inside the forest the time packets are signed. A manual peer outside the forest is not authenticated.")
+
 if __name__ == "__main__":
     for name, spec in D.items():
         (OUT / f"{name}.svg").write_text(svg(*spec), encoding="utf-8")

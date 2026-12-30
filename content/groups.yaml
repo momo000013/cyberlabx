@@ -136,6 +136,7 @@ troubleshoot:
   - gpo-not-applying
   - kerberos-troubleshooting
   - windows-update-errors
+  - time-sync
   - rds-issues
   Virtualization & databases:
   - vm-snapshots-backups

@@ -62,7 +62,7 @@ items:
   - {section: commands, slug: robocopy, title: "Robocopy for migrations and backups", status: todo}
   - {section: learn, slug: storage-iscsi-nfs-smb, title: "iSCSI, NFS and SMB for virtualization storage", status: todo}
   - {section: harden, slug: browser-hardening, title: "Edge and Chrome enterprise hardening", status: done}
-  - {section: troubleshoot, slug: time-sync, title: "Windows time synchronisation problems", status: todo}
+  - {section: troubleshoot, slug: time-sync, title: "Windows time synchronisation problems", status: done}
   - {section: commands, slug: winget-choco, title: "winget and Chocolatey for admins", status: todo}
   - {section: learn, slug: conditional-access, title: "Entra Conditional Access in practice", status: todo}
   - {section: harden, slug: attack-surface-reduction, title: "Defender attack surface reduction rules", status: done}
