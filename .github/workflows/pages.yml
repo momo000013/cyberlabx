@@ -34,6 +34,12 @@ jobs:
         run: |
           pwsh -NoProfile -File tests/Invoke-ClxScriptTests.ps1
           for f in scripts/bash/*.sh; do bash -n "$f"; done
+      - name: PDF guides (a failure never stops the publication)
+        timeout-minutes: 12
+        continue-on-error: true
+        run: |
+          pip install -q playwright
+          python tools/make_pdf.py _site
       - name: Quality gate (JavaScript errors stop the publication)
         timeout-minutes: 8
         run: |

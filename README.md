@@ -13,6 +13,7 @@ Site: https://cyberlabx.ch
 | `scripts/` | Generic scripts (PowerShell, Bash, PowerCLI, T-SQL) |
 | `site/` | Theme (`style.css`), `site.js`, "Under construction" page |
 | `build.py` | Builds the site into `_site/` |
+| `tools/make_pdf.py` | Makes the downloadable PDF of each guide (run after `build.py`) |
 | `tools/check_clean.py` | Fails the build if a forbidden name appears |
 
 ## Build

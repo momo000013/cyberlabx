@@ -192,3 +192,10 @@ p code,li code,td code{overflow-wrap:anywhere}
 main h1,main h1+p,main .crumbs{text-align:center}
 main h1+p{margin-left:auto;margin-right:auto}
 .tbar,nav.chips{justify-content:safe center}
+
+/* PDF download */
+.dl{margin:0 0 16px}
+.btn.main{background:var(--accent);color:#04120c;font-weight:700;padding:9px 16px}
+.btn.main:hover{background:var(--accent2);text-decoration:none}
+.btn.main small{font-weight:500;opacity:.75;margin-left:4px}
+.capture .dl,.capture .actions{display:none}
