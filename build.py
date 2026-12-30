@@ -253,6 +253,22 @@ STATS = ("<script>window.goatcounter={path:function(p){return 'cyberlabx.ch'+p}}
          '<script data-goatcounter="https://thethreatwatch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>')
 
 
+# menu du bas, comme sur les quatre autres sites : cinq colonnes, deux sur téléphone
+FOOT = (("Learn", (("learn/index.html", "All lessons"), ("learn/active-directory.html", "Active Directory"), ("learn/dns.html", "DNS"), ("learn/azure-security-basics.html", "Azure security"), ("learn/backup-321.html", "Backups (3-2-1)"))),
+        ("Protect and respond", (("harden/index.html", "All guides"), ("harden/cve-to-verified-fix.html", "From a flaw to a fix"), ("harden/phishing-analysis.html", "Analyse a phishing e-mail"), ("harden/incident-first-steps.html", "Incident: first steps"), ("harden/ransomware-response.html", "Ransomware response"))),
+        ("Commands", (("commands/index.html", "All commands"), ("commands/powershell-essentials.html", "PowerShell"), ("commands/linux-essentials.html", "Linux"), ("commands/kql.html", "KQL"), ("commands/sophos-xgs-cli.html", "Sophos XGS"))),
+        ("Tools and practice", (("tools/toolbox.html", "Toolbox"), ("harden/tabletop-exercises.html", "Tabletop exercises"), ("harden/audit-checklists.html", "Audit checklists"), ("harden/sigma-rules.html", "Sigma rules"))),
+        ("About", (("https://thethreatwatch.com/about.html", "About"), ("privacy.html", "Privacy"), ("mailto:", "Report an error"), ("https://thethreatwatch.com/sponsors.html", "Partners & Supporters"))))
+
+
+def foot(root: str) -> str:
+    def url(u: str) -> str:
+        if u == "mailto:":
+            return f"mailto:{CFG['contact']}?subject=Correction%20CyberLabX"
+        return u if u.startswith("https:") else root + u
+    return "".join(f'<div class="fc"><h2>{esc(t)}</h2><ul>' + "".join(f'<li><a href="{esc(url(u))}">{esc(n)}</a></li>' for u, n in links) + "</ul></div>" for t, links in FOOT)
+
+
 def page(title: str, body: str, desc: str = "", root: str = "", on: str = "") -> str:
     nav = "".join(f'<a href="{root}{s["id"]}/index.html" data-s="{s["id"]}"{" class=on" if s["id"] == on else ""}>{esc(s["title"])}</a>'
                   for s in CFG["sections"])
@@ -262,7 +278,7 @@ def page(title: str, body: str, desc: str = "", root: str = "", on: str = "") ->
 <link rel="stylesheet" href="{root}style.css?v={hashlib.md5((ROOT / 'site' / 'style.css').read_bytes()).hexdigest()[:8]}"></head><body data-s="{on or 'home'}">
 <header class="top"><a class="brand" href="{root}index.html"><span class="logo">C<b>X</b></span>{esc(CFG['name'])}</a><nav>{nav}</nav></header>
 <main>{body}</main>
-<footer>{esc(CFG['name'])} · Commands and scripts are provided as is: test them before using them in production. · <a href="mailto:{esc(CFG['contact'])}">{esc(CFG['contact'])}</a> · <a href="{root}privacy.html">Privacy</a> · <a href="https://thethreatwatch.com/about.html">About</a> · <a href="https://thethreatwatch.com/sponsors.html">Partners &amp; Supporters</a><div class="sister">Our sites: <a href="https://thethreatwatch.com/">The Threat Watch</a> · <a href="https://exploitwatch.net/">ExploitWatch</a> · <a href="https://aithreatwatch.net/">AI Threat Watch</a> · <a href="https://swissthreatwatch.ch/">Swiss Threat Watch</a> · <a href="https://cyberlabx.ch/">CyberLabX</a> · <a href="https://thethreatwatch.com/child-online-safety/">🛡 Child Online Safety</a><br><a href="https://x.com/TheThreatWatch" rel="noopener me">X @TheThreatWatch</a> · <a href="https://www.linkedin.com/company/thethreatwatch/" rel="noopener me">LinkedIn</a> · <a href="https://mastodon.social/@thethreatwatch" rel="noopener me">Mastodon</a> · <a href="https://bsky.app/profile/thethreatwatch.bsky.social" rel="noopener me">Bluesky</a></div></footer>
+<footer class="ff"><div class="fcols">{foot(root)}</div><div class="fend"><div class="sister">Our sites: <a href="https://thethreatwatch.com/">The Threat Watch</a> · <a href="https://exploitwatch.net/">ExploitWatch</a> · <a href="https://aithreatwatch.net/">AI Threat Watch</a> · <a href="https://swissthreatwatch.ch/">Swiss Threat Watch</a> · <a href="https://cyberlabx.ch/">CyberLabX</a> · <a href="https://thethreatwatch.com/child-online-safety/">🛡 Child Online Safety</a></div><div class="fsoc"><a href="https://x.com/TheThreatWatch" rel="noopener me">X @TheThreatWatch</a> <a href="https://www.linkedin.com/company/thethreatwatch/" rel="noopener me">LinkedIn</a> <a href="https://mastodon.social/@thethreatwatch" rel="noopener me">Mastodon</a> <a href="https://bsky.app/profile/thethreatwatch.bsky.social" rel="noopener me">Bluesky</a></div><p>{esc(CFG['name'])} · <a href="mailto:{esc(CFG['contact'])}">{esc(CFG['contact'])}</a> · <a href="{root}privacy.html">Privacy</a></p><p>Commands and scripts are provided as is: test them before using them in production.</p></div></footer>
 <script src="{root}site.js"></script>{STATS}</body></html>"""
 
 

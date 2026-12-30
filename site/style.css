@@ -300,3 +300,11 @@ tr:nth-child(even) td{background:#0f192c}
 .tgrid{margin-top:16px}.tcount{align-self:center}.tbar .tq{margin:0}
 @media(max-width:640px){.filters,nav.chips{justify-content:flex-start}}
 }
+/* menu du bas, commun aux cinq sites */
+footer .fcols{max-width:1120px;margin:0 auto 26px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 28px;text-align:left}
+footer .fc h2{all:unset;display:block;font-weight:700;font-size:14px;color:var(--text);margin:0 0 8px}
+footer .fc ul{list-style:none;margin:0;padding:0}footer .fc li{margin:0;padding:0}footer .fc a{display:inline-block;padding:4px 0;font-size:13px;line-height:1.4}
+footer .fend{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:12px;line-height:1.9;max-width:1120px;margin:0 auto}footer .fend>*{margin:0}
+footer .fsoc{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}footer .fsoc a{padding:3px 12px;border:1px solid currentColor;border-radius:999px;font-weight:600;line-height:1.6}
+@media(max-width:900px) and (min-width:641px){footer .fcols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){footer .fcols{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}footer .fc a{padding:6px 0}}
