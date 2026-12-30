@@ -295,7 +295,7 @@ FOOT = (("Learn", (("learn/index.html", "All lessons"), ("learn/active-directory
         ("Protect and respond", (("harden/index.html", "All guides"), ("harden/cve-to-verified-fix.html", "From a flaw to a fix"), ("harden/phishing-analysis.html", "Analyse a phishing e-mail"), ("harden/incident-first-steps.html", "Incident: first steps"), ("harden/ransomware-response.html", "Ransomware response"))),
         ("Commands", (("commands/index.html", "All commands"), ("commands/powershell-essentials.html", "PowerShell"), ("commands/linux-essentials.html", "Linux"), ("commands/kql.html", "KQL"), ("commands/sophos-xgs-cli.html", "Sophos XGS"))),
         ("Tools and practice", (("tools/toolbox.html", "Toolbox"), ("harden/tabletop-exercises.html", "Tabletop exercises"), ("harden/audit-checklists.html", "Audit checklists"), ("harden/sigma-rules.html", "Sigma rules"))),
-        ("About", (("https://thethreatwatch.com/about.html", "About"), ("privacy.html", "Privacy"), ("mailto:", "Report an error"), ("https://thethreatwatch.com/sponsors.html", "Partners & Supporters"))))
+        ("About", (("https://thethreatwatch.com/about.html", "About"), ("privacy.html", "Privacy"), ("privacy.html#reuse", "Using our scripts"), ("mailto:", "Report an error"), ("https://thethreatwatch.com/sponsors.html", "Partners & Supporters"))))
 
 
 def foot(root: str) -> str:
@@ -485,7 +485,7 @@ def build() -> None:
                 if cells and re.match(r"^\d", cells[0]):
                     rows.append(dict(zip(hdr, cells)))
         (OUT / dst).write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
-    privacy = ('<div class="crumbs"><a href="index.html">Home</a></div><article><h1>Privacy</h1>'
+    privacy = ('<div class="crumbs"><a href="index.html">Home</a></div><article><h1>Privacy and reuse</h1>'
                '<p>This site sets <b>no cookies</b>, shows no advertising and has no user accounts.</p>'
                '<h2>Visit statistics</h2><p>Visits are counted with <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a>, '
                'without cookies and without storing your IP address: page, referring site, browser, operating system, country, language and screen width.</p>'
@@ -493,8 +493,12 @@ def build() -> None:
                '<h2>Online tools</h2><p>The email security checker sends the domain you type to Cloudflare\'s DNS over HTTPS service (cloudflare-dns.com) to read its public DNS records.</p>'
                '<h2>Hosting</h2><p>The site is hosted on GitHub Pages. See the '
                '<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub General Privacy Statement</a>.</p>'
+               '<h2 id="reuse">Using our guides and scripts</h2><p><b>You may use them, at home and at work, companies included, free of charge.</b> You may copy, run and adapt our scripts, commands and guides for your own needs or inside your organisation, '
+               'print them, use them in training, and use them in your work for a client. When you share a guide or a script, name CyberLabX and link to https://cyberlabx.ch.</p>'
+               '<p><b>Not allowed without written permission:</b> selling them, alone or in a paid product or package, republishing the site or large parts of it, or presenting them as your own.</p>'
+               '<p>Third-party content keeps its own licence: rules, tools and documents we link to, product names, and the Archivo and JetBrains Mono fonts (SIL Open Font License 1.1). Scripts and commands are provided as is, without warranty: test them before using them in production.</p>'
                f'<h2>Contact</h2><p><a href="mailto:{esc(CFG["contact"])}">{esc(CFG["contact"])}</a></p></article>')
-    (OUT / "privacy.html").write_text(page(f'Privacy · {CFG["name"]}', privacy, "Privacy and visit statistics"), encoding="utf-8")
+    (OUT / "privacy.html").write_text(page(f'Privacy · {CFG["name"]}', privacy, "Privacy, visit statistics and how you may use our guides and scripts"), encoding="utf-8")
     new, news = new_info(index)
     # Home page: the sections are the ports of a patch panel, each with its own cable colour, plugged into the search box
     n, cables, ports = len(CFG["sections"]), [], []
