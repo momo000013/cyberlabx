@@ -253,12 +253,12 @@ STATS = ("<script>window.goatcounter={path:function(p){return 'cyberlabx.ch'+p}}
 
 
 def page(title: str, body: str, desc: str = "", root: str = "", on: str = "") -> str:
-    nav = "".join(f'<a href="{root}{s["id"]}/index.html"{" class=on" if s["id"] == on else ""}>{esc(s["title"])}</a>'
+    nav = "".join(f'<a href="{root}{s["id"]}/index.html" data-s="{s["id"]}"{" class=on" if s["id"] == on else ""}>{esc(s["title"])}</a>'
                   for s in CFG["sections"])
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc or CFG['tagline'])}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1220'/%3E%3Cpath d='M20 10h-6a5 5 0 000 12h6' stroke='%2310b981' stroke-width='2.6' fill='none'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="{root}style.css?v={hashlib.md5((ROOT / 'site' / 'style.css').read_bytes()).hexdigest()[:8]}"></head><body>
+<link rel="stylesheet" href="{root}style.css?v={hashlib.md5((ROOT / 'site' / 'style.css').read_bytes()).hexdigest()[:8]}"></head><body data-s="{on or 'home'}">
 <header class="top"><a class="brand" href="{root}index.html"><span class="logo">C<b>X</b></span>{esc(CFG['name'])}</a><nav>{nav}</nav></header>
 <main>{body}</main>
 <footer>{esc(CFG['name'])} · Commands and scripts are provided as is: test them before using them in production. · <a href="mailto:{esc(CFG['contact'])}">{esc(CFG['contact'])}</a> · <a href="{root}privacy.html">Privacy</a> · <a href="https://thethreatwatch.com/about.html">About</a> · <a href="https://thethreatwatch.com/sponsors.html">Partners &amp; Supporters</a><div class="sister">Our sites: <a href="https://thethreatwatch.com/">The Threat Watch</a> · <a href="https://exploitwatch.net/">ExploitWatch</a> · <a href="https://aithreatwatch.net/">AI Threat Watch</a> · <a href="https://swissthreatwatch.ch/">Swiss Threat Watch</a> · <a href="https://cyberlabx.ch/">CyberLabX</a> · <a href="https://thethreatwatch.com/child-online-safety/">🛡 Child Online Safety</a><br><a href="https://x.com/TheThreatWatch" rel="noopener me">X @TheThreatWatch</a> · <a href="https://www.linkedin.com/company/thethreatwatch/" rel="noopener me">LinkedIn</a> · <a href="https://mastodon.social/@thethreatwatch" rel="noopener me">Mastodon</a> · <a href="https://bsky.app/profile/thethreatwatch.bsky.social" rel="noopener me">Bluesky</a></div></footer>
@@ -441,12 +441,21 @@ def build() -> None:
                f'<h2>Contact</h2><p><a href="mailto:{esc(CFG["contact"])}">{esc(CFG["contact"])}</a></p></article>')
     (OUT / "privacy.html").write_text(page(f'Privacy · {CFG["name"]}', privacy, "Privacy and visit statistics"), encoding="utf-8")
     new, news = new_info(index)
-    badge = lambda sid: f' <span class="badge-new">+{new[sid]} new</span>' if new.get(sid) else ""
-    tiles = "".join(f'<a class="tile" href="{s["id"]}/index.html"><h3>{esc(s["title"])}</h3><p>{esc(s["desc"])}</p>'
-                    f'<div class="n">{planned[s["id"]]} page(s){badge(s["id"])}</div></a>' for s in CFG["sections"])
+    # Home page: the sections are the ports of a patch panel, each with its own cable colour, plugged into the search box
+    n, cables, ports = len(CFG["sections"]), [], []
+    for k, sec in enumerate(CFG["sections"]):
+        sid, x = sec["id"], round((k + .5) * 1200 / n, 1)
+        off = k - (n - 1) / 2
+        top, mid = round(600 + off * 62, 1), round(38 + (n / 2 - abs(off)) * 17)   # outer cables turn higher, so that none cross
+        cables.append(f'<path data-s="{sid}" d="M{top},0 C{top},{mid} {top},{mid} {round((top + x) / 2, 1)},{mid} S{x},{mid} {x},128"/>')
+        fresh = f' <em>{new[sid]} new</em>' if new.get(sid) else ""
+        ports.append(f'<a class="port" data-s="{sid}" href="{sid}/index.html"><i class="jack" aria-hidden="true"></i><span class="pt"><b>{esc(sec["title"])}</b>'
+                     f'<span class="pd">{esc(sec["desc"])}</span><span class="pn">{planned[sid]} pages{fresh}</span></span></a>')
+    panel = (f'<svg class="cables" viewBox="0 0 1200 128" preserveAspectRatio="none" aria-hidden="true">{"".join(cables)}</svg>'
+             f'<nav class="panel" aria-label="Sections">{"".join(ports)}</nav>')
     home = (f'<section class="hero"><h1>Cyber<span>LabX</span></h1><p>{esc(CFG["tagline"])}</p>'
-            f'<div class="search"><input id="q" type="search" placeholder="Search: port 445, mailbox, DNS, ssh…" autocomplete="off">'
-            f'<div class="results" id="res"></div></div></section>{kev_band()}{news}<div class="tiles">{tiles}</div>')
+            f'<div class="search"><input id="q" type="search" aria-label="Search the site" placeholder="Search: port 445, mailbox, DNS, ssh…" autocomplete="off">'
+            f'<div class="results" id="res"></div></div></section>{panel}{news}{kev_band()}')
     (OUT / "index.html").write_text(page(f'{CFG["name"]} · IT and security reference', home), encoding="utf-8")
     (OUT / "search.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
     pages = sorted(p.relative_to(OUT).as_posix() for p in OUT.rglob("*.html") if p.name not in ("404.html", "construction.html"))
