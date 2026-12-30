@@ -3,6 +3,7 @@ title: "PowerShell hardening and logging"
 summary: "Make PowerShell visible and harder to abuse: script block, module and transcription logging, protected event logging, removal of version 2.0, App Control with Constrained Language mode, and Just Enough Administration."
 tldr: "Turn on script block logging (event 4104) and transcription, and forward them. Execution policy is not a security boundary: use App Control for Business to restrict code and JEA to restrict administrators."
 verified: 2026-12-23
+attack: [T1059.001]
 sources:
   - {title: "Microsoft Learn · about_Logging (Windows PowerShell 5.1)", url: "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging?view=powershell-5.1"}
   - {title: "Microsoft Learn · about_Group_Policy_Settings", url: "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_group_policy_settings?view=powershell-5.1"}

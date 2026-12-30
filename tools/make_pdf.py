@@ -110,7 +110,7 @@ def button(page: Path, name: str, size: int) -> None:
     s = page.read_text(encoding="utf-8")
     link = f'href="../pdf/{name}" download>Download PDF <small>{max(1, round(size / 1024))} KB</small></a>'
     s = re.sub(r'(<article><h1>.*?</h1>)', lambda m: m.group(1) + f'<p class="dl"><a class="btn main" {link}</p>', s, count=1, flags=re.S)
-    s = s.replace('<button class="btn" type="button" onclick="window.print()">Print / save as PDF</button>', f'<a class="btn" {link}', 1)
+    s = s.replace('<button class="btn" type="button" data-print>Print / save as PDF</button>', f'<a class="btn" {link}', 1)
     page.write_text(s, encoding="utf-8")
 
 

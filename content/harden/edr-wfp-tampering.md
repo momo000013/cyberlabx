@@ -3,6 +3,7 @@ title: "Detect EDR blinding through Windows Filtering Platform"
 summary: "How attackers with admin rights use Windows Filtering Platform rules to cut an EDR agent from its cloud, which audit events reveal it (5446 to 5450), and how to check the filters on a suspicious host."
 tldr: "A silent EDR agent is an alert in itself. Turn on Windows Filtering Platform auditing, forward events 5446 to 5450, look for new filters that name a security product, and alert when an agent stops reporting."
 verified: 2026-12-24
+attack: [T1686, T1685]
 sources:
   - {title: "SCRT blog · Blinding EDRs: A deep dive into WFP manipulation (Florian Audon, 25 Aug 2025)", url: "https://blog.scrt.ch/2025/08/25/blinding-edrs-a-deep-dive-into-wfp-manipulation/"}
   - {title: "Microsoft Learn · Event 5447: a WFP filter has been changed", url: "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-5447"}

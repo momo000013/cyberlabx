@@ -10,7 +10,7 @@ sources:
   - {title: "Microsoft · Sysmon", url: "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon"}
   - {title: "MITRE ATT&CK · T1059.001 PowerShell", url: "https://attack.mitre.org/techniques/T1059/001/"}
   - {title: "AttackIQ · pySigma Kusto backend", url: "https://github.com/AttackIQ/pySigma-backend-kusto"}
-  - {title: "MITRE ATT&CK · T1070.001 Clear Windows Event Logs", url: "https://attack.mitre.org/techniques/T1070/001/"}
+  - {title: "MITRE ATT&CK · T1685.005 Clear Windows Event Logs", url: "https://attack.mitre.org/techniques/T1685/005/"}
   - {title: "MITRE ATT&CK · T1558.003 Kerberoasting", url: "https://attack.mitre.org/techniques/T1558/003/"}
 ---
 
@@ -98,7 +98,7 @@ It only catches these two spellings: PowerShell also accepts other short forms o
 
 | Rule | Log source | What must be enabled | MITRE ATT&CK |
 |---|---|---|---|
-| Log cleared | Security, event 1102 | Written by default | T1070.001 |
+| Log cleared | Security, event 1102 | Written by default | T1685.005 |
 | Kerberoasting | Security on domain controllers, event 4769 | Audit Kerberos Service Ticket Operations | T1558.003 |
 | Encoded PowerShell | Sysmon, event 1 | Sysmon installed with process creation | T1059.001 |
 

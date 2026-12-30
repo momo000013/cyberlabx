@@ -3,6 +3,7 @@ title: "Docker Engine hardening"
 summary: "Harden a Docker host: who controls the daemon, rootless mode, non-root containers, fewer capabilities, resource limits, published ports and the firewall, secrets, logs and image scanning."
 tldr: "Access to the daemon equals root: limit it and never expose it without TLS. Run containers as non-root, drop capabilities, set limits, publish ports only where needed (they bypass ufw) and never put secrets in images."
 verified: 2026-12-23
+attack: [T1611, T1610, T1609]
 sources:
   - {title: "Docker Docs · Engine security", url: "https://docs.docker.com/engine/security/"}
   - {title: "Docker Docs · Linux post-installation steps", url: "https://docs.docker.com/engine/install/linux-postinstall/"}

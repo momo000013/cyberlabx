@@ -3,6 +3,7 @@ title: "Google Cloud hardening"
 summary: "Organization policies, service account keys, public buckets, firewall rules and audit logs on Google Cloud: the checks and the settings, with gcloud commands."
 tldr: "Block new service account keys and public buckets with organization policies, remove the Editor role from default service accounts, and turn on Data Access logs where the sensitive data is."
 verified: 2026-12-29
+attack: [T1078.004, T1098.001]
 sources:
   - {title: "Google Cloud · Security baseline constraints", url: "https://docs.cloud.google.com/organization-policy/manage-baseline-constraints"}
   - {title: "Google Cloud · Preventative controls", url: "https://docs.cloud.google.com/architecture/blueprints/security-foundations/preventative-controls"}

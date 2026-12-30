@@ -3,6 +3,7 @@ title: "Microsoft 365 security baseline"
 summary: "A starting baseline for a Microsoft 365 tenant: MFA, emergency accounts, few Global Administrators, no legacy authentication, app consent, mail forwarding, DKIM and DMARC, and the audit log."
 tldr: "Require MFA (security defaults or Conditional Access), keep two tested emergency accounts, keep Global Administrators under five, block legacy authentication and external auto-forwarding, set up DKIM and DMARC, and check the audit log is on."
 verified: 2026-12-23
+attack: [T1078.004, T1528, T1114.003]
 sources:
   - {title: "Microsoft Learn · Security defaults", url: "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults"}
   - {title: "Microsoft Learn · Emergency access accounts", url: "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access"}

@@ -3,6 +3,7 @@ title: "AD CS hardening (ESC1 to ESC8)"
 summary: "How to harden Active Directory Certificate Services: the eight classic escalation paths (ESC1 to ESC8), the settings that close them, and the events to watch."
 tldr: "A CA that issues certificates for logon is as powerful as a domain controller. Treat it as Tier 0, remove Supply in the request from templates that allow logon, turn off the EDITF_ATTRIBUTESUBJECTALTNAME2 flag, keep Manage CA rights with admins only, and put HTTPS plus Extended Protection on every web enrollment endpoint. Then turn on CA auditing and watch template and permission changes."
 verified: 2026-12-22
+attack: [T1649]
 sources:
   - {title: "SpecterOps · Certified Pre-Owned (ESC1 to ESC8 and the defensive guidance)", url: "https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf"}
   - {title: "Microsoft Defender for Identity · Certificate security posture assessments", url: "https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/certificates"}

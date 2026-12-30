@@ -3,6 +3,7 @@ title: "Exchange Server: check and apply a security update"
 summary: "Procedure from a new CVE to a verified server: find the exact build, check if it is affected, apply the security update, and verify services afterwards."
 tldr: "Get the exact build with HealthChecker or Exsetup.exe (Get-ExchangeServer does not show security updates), compare with the Microsoft build list, install the security update from an elevated prompt, restart, then check build, services and databases again."
 verified: 2026-12-22
+attack: [T1190]
 sources:
   - {title: "Microsoft Learn · Exchange Server build numbers and release dates", url: "https://learn.microsoft.com/en-us/exchange/new-features/build-numbers-and-release-dates"}
   - {title: "Microsoft · Exchange Health Checker", url: "https://aka.ms/ExchangeHealthChecker"}

@@ -3,6 +3,7 @@ title: "Credentials in scripts"
 summary: "Stop putting passwords in scripts: Windows integrated auth, gMSA for scheduled tasks, SecretManagement vaults, DPAPI with Export-Clixml and its limits, and how to find the passwords that are already in your script folders."
 tldr: "Best: no secret at all (integrated Windows auth or a gMSA). Next: a vault through SecretManagement. Export-Clixml is fine for one user on one machine. A password in clear text in a script, even \"read-only\", ends up in backups, Git and shared folders: rotate it."
 verified: 2026-12-21
+attack: [T1552.001, T1552.004]
 sources:
   - {title: "Microsoft Learn · SecretManagement overview", url: "https://learn.microsoft.com/en-us/powershell/utility-modules/secretmanagement/overview"}
   - {title: "Microsoft Learn · Get started with the SecretStore module", url: "https://learn.microsoft.com/en-us/powershell/utility-modules/secretmanagement/get-started/using-secretstore"}

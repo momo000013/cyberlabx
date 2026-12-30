@@ -3,6 +3,7 @@ title: "SMB hardening: signing, encryption, SMBv1"
 summary: "Harden Windows file sharing: require SMB signing, encrypt sensitive shares, audit then remove SMBv1, block guest logons and NTLM where possible, and limit who can reach TCP 445."
 tldr: "Audit first, then remove SMBv1, require signing and encrypt sensitive shares. Block TCP 445 at the internet edge and between workstations. Defaults differ between Windows 11 24H2, Server 2025 and older versions: check each host."
 verified: 2026-12-23
+attack: [T1021.002, T1557.001, T1210]
 sources:
   - {title: "Microsoft Learn · Control SMB signing behavior", url: "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing"}
   - {title: "Microsoft Learn · SMB security enhancements", url: "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security"}

@@ -3,6 +3,7 @@ title: "Stale DNS records in Active Directory: risk and clean-up"
 summary: "Why old records in AD-integrated DNS are a security problem, how aging and scavenging work, how to enable them safely on one server, and what else limits the abuse of a reused IP address."
 tldr: "A record left by a machine that is gone still points to an IP address that DHCP will give to someone else. Enable aging on the zone and scavenging on one DNS server, check timestamps first, and require LDAP signing on domain controllers."
 verified: 2026-12-24
+attack: [T1584.001]
 sources:
   - {title: "SCRT blog · Exploiting stale ADIDNS entries (Alain Mowat, 25 Sep 2023)", url: "https://blog.scrt.ch/2023/09/25/exploiting-stale-adidns-entries/"}
   - {title: "Microsoft Learn · DNS aging and scavenging", url: "https://learn.microsoft.com/en-us/windows-server/networking/dns/aging-scavenging"}

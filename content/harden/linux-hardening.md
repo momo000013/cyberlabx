@@ -3,6 +3,7 @@ title: "Linux server hardening"
 summary: "Practical hardening of a Debian, Ubuntu or RHEL-family server: updates, accounts and sudo, SSH, firewall, services, file permissions, kernel settings, logging and audit, and how to check it with Lynis or OpenSCAP."
 tldr: "Patch automatically, remove what you do not use, log in with SSH keys only, filter traffic with nftables (ufw or firewalld), give sudo to named people, and send logs off the box. Then measure with Lynis or an OpenSCAP CIS profile and fix the findings that matter."
 verified: 2026-12-22
+attack: [T1548.003, T1021.004, T1053.003]
 sources:
   - {title: "CIS Benchmarks (Ubuntu, Debian, RHEL)", url: "https://www.cisecurity.org/cis-benchmarks"}
   - {title: "Ubuntu Server docs · Automatic updates", url: "https://documentation.ubuntu.com/server/how-to/software/automatic-updates/"}

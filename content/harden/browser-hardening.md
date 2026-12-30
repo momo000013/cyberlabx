@@ -3,6 +3,7 @@ title: "Edge and Chrome enterprise hardening"
 summary: "Manage Edge and Chrome with policy: extension allow-list, SmartScreen and Safe Browsing, password manager, DNS over HTTPS, automatic updates, and how to check what is applied."
 tldr: "Block all extensions and allow the ones you reviewed, enforce SmartScreen or Safe Browsing, keep automatic updates on, and verify on a client with edge://policy or chrome://policy."
 verified: 2026-12-23
+attack: [T1176, T1189, T1555.003]
 sources:
   - {title: "Microsoft Learn · Configure Microsoft Edge for Windows with policy settings", url: "https://learn.microsoft.com/en-us/deployedge/configure-microsoft-edge"}
   - {title: "Microsoft Learn · Edge policy ExtensionInstallBlocklist", url: "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/extensioninstallblocklist"}

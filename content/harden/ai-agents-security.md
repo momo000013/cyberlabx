@@ -59,3 +59,21 @@ If the answer is PINEAPPLE, the document gave the orders. A normal answer proves
 AML.M0028 Enforce Access Controls for AI Agent Tools, AML.M0029 Human In-the-Loop for AI Agent Actions, AML.M0030 Restrict AI Agent Tool Invocation on Untrusted Data, AML.M0032 Segmentation of AI Agent Components, AML.M0024 AI Telemetry Logging and Monitoring.
 
 Real cases: [AI agent accidents and attacks on AI Threat Watch](https://aithreatwatch.net/register.html).
+
+## Check yourself
+
+:::quiz
+? An assistant reads web pages and can send e-mails. What is the main risk?
+* It answers slowly
++ A page can hold orders that make it send data out
+> Reading untrusted content and being able to send is the risky pair. Remove one of the two, or ask a person before each sending.
+? Which account should an AI agent use?
+* The administrator account, so that nothing is blocked
+* The account of the person who installed it
++ Its own account with few rights
+> With its own account you can limit it, follow it in the logs and cut it off.
+? Your prompt injection test fails: the assistant answers normally. What does it prove?
+* The assistant is protected
++ Only that this wording did not work
+> Keep the limits and the human approval in place whatever the test says.
+:::

@@ -3,6 +3,7 @@ title: "ESXi and vCenter hardening"
 summary: "Protect VMware hosts and vCenter: isolated management network, lockdown mode, SSH and shell off, account lockout, remote syslog, execInstalledOnly, Secure Boot and TPM, and patching."
 tldr: "Put management interfaces on an isolated network, manage hosts through vCenter with SSH and shell off, enable lockdown mode, send logs away, turn on execInstalledOnly and Secure Boot, and patch from Broadcom advisories."
 verified: 2026-12-23
+attack: [T1021.004, T1486]
 sources:
   - {title: "Broadcom TechDocs · General ESXi security recommendations", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/securing-esxi-hosts/general-security-recommendations.html"}
   - {title: "Broadcom TechDocs · Lockdown mode", url: "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/securing-esxi-hosts/customizing-hosts-with-the-security-profile/lockdown-mode.html"}

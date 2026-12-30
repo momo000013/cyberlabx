@@ -3,6 +3,7 @@ title: "WSUS: secure and keep it lean"
 summary: "Secure a Windows Server Update Services server: patch CVE-2025-59287, use HTTPS on 8531, protect client settings and keep the database and IIS application pool healthy. WSUS is deprecated."
 tldr: "Make sure the October 2025 out-of-band fix (or a later cumulative update) is installed, serve clients over HTTPS, limit ports 8530/8531 to managed networks, and clean up monthly. Plan a replacement: WSUS is deprecated."
 verified: 2026-12-23
+attack: [T1072, T1557]
 sources:
   - {title: "Microsoft Learn · Windows Server Update Services overview", url: "https://learn.microsoft.com/en-us/windows-server/administration/windows-server-update-services/get-started/windows-server-update-services-wsus"}
   - {title: "Microsoft Learn · Features removed or no longer developed in Windows Server", url: "https://learn.microsoft.com/en-us/windows-server/get-started/removed-deprecated-features-windows-server"}

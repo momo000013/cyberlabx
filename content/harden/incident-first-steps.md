@@ -56,3 +56,17 @@ Tools used by responders: [KAPE](https://www.kroll.com/en/services/cyber-risk/in
 - A tabletop exercise once a year.
 
 Ransomware decryptors may exist for some families: check [No More Ransom](https://www.nomoreransom.org/).
+
+## Check yourself
+
+:::quiz
+? A server shows signs of an intrusion. What do you do first?
+* Reinstall it at once
++ Isolate it from the network and keep it powered on
+* Turn it off
+> Turning it off loses what is in memory. Reinstalling destroys the evidence.
+? How should the response team talk to each other?
+* By the company mail, as usual
++ By a channel outside the affected environment
+> An attacker who controls the mail can read your plan.
+:::

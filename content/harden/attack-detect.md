@@ -45,7 +45,7 @@ sources:
 | New service (T1543.003) | Installs a service for persistence or execution (PsExec) | 7045 / 4697 | Application control, alert on unknown services |
 | Scheduled task (T1053.005) | Creates a task for persistence | 4698 | Alert on tasks created outside change windows |
 | PowerShell (T1059.001) | Runs encoded or downloaded scripts | 4104 script blocks, 4688 with `-enc` | Script block logging, Constrained Language Mode, AMSI |
-| Log clearing (T1070.001) | Wipes the Security log | 1102, 104 | Forward logs off the host in real time |
+| Log clearing (T1685.005) | Wipes the Security log | 1102, 104 | Forward logs off the host in real time |
 
 Details of every event ID: [Windows Event IDs that matter](event-ids.html).
 

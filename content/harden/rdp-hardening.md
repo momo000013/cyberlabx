@@ -3,6 +3,7 @@ title: "RDP hardening"
 summary: "How to make Remote Desktop safe: never exposed to the internet, NLA, gateway and MFA, restricted users, lockout, logging and monitoring."
 tldr: "Never publish RDP (3389) to the internet - it is one of the most common ransomware entry points. Reach it through a VPN or RD Gateway with MFA, require NLA, limit who may log on, enforce lockout, and watch logon events."
 verified: 2026-12-21
+attack: [T1021.001, T1133, T1110]
 sources:
   - {title: "Microsoft Learn · Remote Desktop Services security", url: "https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/rds-plan-access-from-anywhere"}
   - {title: "Microsoft Learn · Appendix L, Events to Monitor", url: "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/appendix-l--events-to-monitor"}

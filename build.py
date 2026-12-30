@@ -12,6 +12,7 @@ Special blocks in the Markdown body:
 """
 from __future__ import annotations
 
+import base64
 import datetime as dt
 import hashlib
 import html
@@ -198,8 +199,36 @@ def cards_block(m: re.Match) -> str:
     return '\n<div class="cards">' + "".join(out) + "</div>\n"
 
 
+def quiz_block(m: re.Match) -> str:
+    """« ? question », « + bonne réponse », « * mauvaise réponse », « > explication ». Sans JavaScript, la réponse se déplie."""
+    out = []
+    for q in re.split(r"^\? ", m.group(1).strip(), flags=re.M)[1:]:
+        head, *lines = [x.strip() for x in q.strip().split("\n") if x.strip()]
+        opts = [(x[0] == "+", x[2:]) for x in lines if x[:2] in ("+ ", "* ")]
+        why = " ".join(x[2:] for x in lines if x[:2] == "> ")
+        if sum(ok for ok, _ in opts) != 1 or len(opts) < 2 or not why:
+            raise ValueError(f"quiz: one right answer and an explanation are needed: {head}")
+        right = next(t for ok, t in opts if ok)
+        out.append(f'<div class="card qz" role="group" aria-label="{esc(head)}"><h3>{esc(head)}</h3>'
+                   + "".join(f'<p><button class="btn" type="button"{" data-ok" if ok else ""}>{esc(t)}</button></p>' for ok, t in opts)
+                   + f'<details><summary>Answer</summary><p><b>{esc(right)}.</b> {esc(why)}</p></details></div>')
+    return '\n<div class="cards quiz">' + "".join(out) + "</div>\n"
+
+
+ATTACK = yaml.safe_load((ROOT / "data" / "attack_names.yaml").read_text(encoding="utf-8"))
+
+
+def attack_line(ids: list) -> str:
+    """Techniques MITRE ATT&CK du guide ; un code inconnu arrête la construction."""
+    if not ids:
+        return ""
+    return ('<h2>MITRE ATT&amp;CK</h2><p>Techniques this page helps to block, detect or handle:</p><ul>'
+            + "".join(f'<li><a href="https://attack.mitre.org/techniques/{i.replace(".", "/")}/" rel="noopener">{i}</a> {esc(ATTACK[i])}</li>' for i in ids) + "</ul>")
+
+
 def render_md(body: str) -> str:
     body = re.sub(r"```(\w+)[ \t]+(run|extract|danger)\n(.*?)```", code_block, body, flags=re.S)
+    body = re.sub(r"^:::quiz\n(.*?)^:::$", quiz_block, body, flags=re.S | re.M)
     body = re.sub(r"^:::cards\n(.*?)^:::$", cards_block, body, flags=re.S | re.M)
     return markdown.markdown(body, extensions=["tables", "toc", "fenced_code"])
 
@@ -253,6 +282,14 @@ STATS = ("<script>window.goatcounter={path:function(p){return 'cyberlabx.ch'+p}}
          '<script data-goatcounter="https://thethreatwatch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>')
 
 
+_INLINE = re.search(r"<script>(.*?)</script>", STATS).group(1)
+# seuls nos scripts, celui de GoatCounter et la ligne ci-dessus (par son empreinte) peuvent s'exécuter
+CSP = ('<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' https://gc.zgo.at \'sha256-'
+       + base64.b64encode(hashlib.sha256(_INLINE.encode()).digest()).decode()
+       + "'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://thethreatwatch.goatcounter.com; font-src 'self' data:; "
+       "connect-src 'self' https://cloudflare-dns.com https://thethreatwatch.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'\">\n")
+
+
 # menu du bas, comme sur les quatre autres sites : cinq colonnes, deux sur téléphone
 FOOT = (("Learn", (("learn/index.html", "All lessons"), ("learn/active-directory.html", "Active Directory"), ("learn/dns.html", "DNS"), ("learn/azure-security-basics.html", "Azure security"), ("learn/backup-321.html", "Backups (3-2-1)"))),
         ("Protect and respond", (("harden/index.html", "All guides"), ("harden/cve-to-verified-fix.html", "From a flaw to a fix"), ("harden/phishing-analysis.html", "Analyse a phishing e-mail"), ("harden/incident-first-steps.html", "Incident: first steps"), ("harden/ransomware-response.html", "Ransomware response"))),
@@ -274,7 +311,7 @@ def page(title: str, body: str, desc: str = "", root: str = "", on: str = "") ->
                   for s in CFG["sections"])
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc or CFG['tagline'])}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1220'/%3E%3Cpath d='M20 10h-6a5 5 0 000 12h6' stroke='%2310b981' stroke-width='2.6' fill='none'/%3E%3C/svg%3E">
+{CSP}<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1220'/%3E%3Cpath d='M20 10h-6a5 5 0 000 12h6' stroke='%2310b981' stroke-width='2.6' fill='none'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="{root}style.css?v={hashlib.md5((ROOT / 'site' / 'style.css').read_bytes()).hexdigest()[:8]}"></head><body data-s="{on or 'home'}">
 <header class="top"><a class="brand" href="{root}index.html"><span class="logo">C<b>X</b></span>{esc(CFG['name'])}</a><nav>{nav}</nav></header>
 <main>{body}</main>
@@ -391,10 +428,10 @@ def build() -> None:
             ver = f'<span class="verified">Verified on {esc(str(meta["verified"]))}</span>' if meta.get("verified") else ""
             tldr = f'<div class="tldr"><b>TL;DR</b> {esc(meta["tldr"])}</div>' if meta.get("tldr") else ""
             art = (f'<div class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">{esc(sec["title"])}</a></div>'
-                   f'<article{" data-path" if meta.get("path") else ""}><h1>{esc(meta.get("title", slug))}</h1>{tldr}{render_md(body)}'
+                   f'<article{" data-path" if meta.get("path") else ""}><h1>{esc(meta.get("title", slug))}</h1>{tldr}{render_md(body)}{attack_line(meta.get("attack") or [])}'
                    f'<div class="sources"><h2 style="border:0">Sources</h2><ul>{src}</ul>{ver}</div>'
                    f'<p class="actions"><button class="btn" type="button" data-png>Save cheat sheet as image (PNG)</button> '
-                   f'<button class="btn" type="button" onclick="window.print()">Print / save as PDF</button></p></article>')
+                   f'<button class="btn" type="button" data-print>Print / save as PDF</button></p></article>')
             (OUT / sid / f"{slug}.html").write_text(
                 page(f'{meta.get("title", slug)} · {CFG["name"]}', art, meta.get("summary", ""), "../", sid), encoding="utf-8")
             items.append({"slug": slug, "title": meta.get("title", slug), "summary": meta.get("summary", "")})

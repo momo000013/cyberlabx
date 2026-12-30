@@ -3,6 +3,7 @@ title: "AWS account hardening"
 summary: "Eight controls for an AWS account, each with the command that checks it and the command that sets it: root user, keys, public storage, logs, instance metadata and open ports."
 tldr: "Protect the root user, remove old access keys, block public S3 access for the whole account, log every region, require IMDSv2. Check first, change second."
 verified: 2026-12-29
+attack: [T1078.004, T1098.001, T1580]
 sources:
   - {title: "AWS · IAM security best practices", url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"}
   - {title: "AWS · Credential reports", url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-reports.html"}

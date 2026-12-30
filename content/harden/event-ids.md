@@ -3,6 +3,7 @@ title: "Windows Event IDs that matter"
 summary: "The Security, System, PowerShell and Sysmon events every blue team should collect, what they mean, and how to query them."
 tldr: "Collect logons (4624/4625), Kerberos (4768/4769/4771), account and group changes (4720, 4728, 4732, 4756), new services and tasks (7045, 4698), process creation (4688 or Sysmon 1), PowerShell script blocks (4104) and log clearing (1102). Without the right audit policy, most of these are never written."
 verified: 2026-12-21
+attack: [T1110.003, T1558.003, T1543.003, T1053.005, T1685.005]
 sources:
   - {title: "Microsoft Learn · Appendix L, Events to Monitor", url: "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/appendix-l--events-to-monitor"}
   - {title: "Microsoft Learn · Advanced security audit policy settings", url: "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/advanced-security-audit-policy-settings"}
@@ -94,3 +95,23 @@ Counts failed logons per target account name over the last 24 hours (property 5 
 - Default Windows auditing misses a lot. Deploy an **advanced audit policy** by GPO (Microsoft security baselines are a good start).
 - The default Security log size (20 MB on many systems) holds only hours on a busy DC. Increase it and **forward events** to a SIEM.
 - Enable **PowerShell script block logging** and **command line in 4688**: attackers live in PowerShell and cmd.
+
+## Check yourself
+
+:::quiz
+? You see hundreds of event 4625, one or two per account, on many accounts. What is it most likely?
+* A user who forgot a password
++ Password spraying
+* A Windows update
+> One or two tries per account stay under the lockout limit. Look for one source address that touches many accounts.
+? Many 4769 events with encryption type 0x17 come from one user in a minute. What do you suspect?
++ Kerberoasting
+* A normal logon
+* A full disk
+> 0x17 is RC4. The attacker asks for many service tickets, then tries to crack the service account passwords offline.
+? Which event must you always investigate, even alone?
+* 4624
+* 4672
++ 1102
+> 1102 means that the Security log was cleared. It is rare in normal work.
+:::

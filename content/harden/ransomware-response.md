@@ -3,6 +3,7 @@ title: "Ransomware: first 24 hours"
 summary: "What to do when ransomware hits: contain without destroying evidence, protect backups and identities, find the scope, communicate, report to the authorities, and restore in the right order."
 tldr: "Isolate affected machines from the network but do not power them off. Protect the backups and take admin accounts under control first. Find out how far it went before restoring. Call your incident response partner, insurer and the national authority early. Restore from clean, tested backups after the entry point is closed."
 verified: 2026-12-22
+attack: [T1486, T1490, T1489]
 sources:
   - {title: "CISA · #StopRansomware Guide", url: "https://www.cisa.gov/stopransomware/ransomware-guide"}
   - {title: "NCSC Switzerland · Report a cyber incident (voluntary and mandatory)", url: "https://www.report.ncsc.admin.ch/en/"}

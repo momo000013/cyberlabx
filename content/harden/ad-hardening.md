@@ -3,6 +3,7 @@ title: "Active Directory hardening"
 summary: "The AD hardening measures with the best return: tiered admin model, LAPS, Protected Users, removing legacy protocols, signing, krbtgt hygiene, and how to audit the result."
 tldr: "Most domain takeovers abuse weak admin practices, not exotic flaws. Separate and protect admin accounts (tiering, Protected Users, no admin logons on PCs), unique local admin passwords (LAPS), kill SMBv1/NTLMv1/LLMNR, enforce SMB and LDAP signing, and measure progress with PingCastle or Purple Knight."
 verified: 2026-12-21
+attack: [T1003.006, T1558.001, T1550.002, T1078.002]
 sources:
   - {title: "Microsoft Learn · Best practices for securing Active Directory", url: "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory"}
   - {title: "Microsoft Learn · Windows LAPS overview", url: "https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview"}

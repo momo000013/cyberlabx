@@ -3,6 +3,7 @@ title: "USB device control: stop Plug and Play attacks"
 summary: "Limit which USB devices Windows installs: Group Policy allow and prevent rules by device class, layered evaluation, co-installers, RDP Plug and Play redirection, and how to roll it out without blocking keyboards."
 tldr: "Plugging in a device can make Windows install a signed but vulnerable driver package. Patching alone does not remove that risk: prevent the device classes you do not need, allow the exceptions, and keep Plug and Play redirection off in RDP."
 verified: 2026-12-24
+attack: [T1091, T1200, T1052.001]
 sources:
   - {title: "SCRT blog · A Practical Guide to Plug&Pwn for Pentesters and Defenders (Clément Labro, 6 Oct 2026)", url: "https://blog.scrt.ch/2026/10/06/a-practical-guide-to-plugpwn-for-pentesters-and-defenders/"}
   - {title: "Microsoft Learn · Manage Device Installation with Group Policy", url: "https://learn.microsoft.com/en-us/windows/client-management/client-tools/manage-device-installation-with-group-policy"}

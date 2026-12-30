@@ -3,6 +3,7 @@ title: "Audit cloud identities (AWS, Entra ID, Google Cloud)"
 summary: "One method and the commands to review people, applications and keys in AWS, Microsoft Entra ID and Google Cloud: who is admin, which secrets are old, who has access from outside."
 tldr: "Answer five questions in each cloud: who is admin, who has no MFA, which keys are old, which applications hold strong rights, who comes from outside. Read only, one hour per cloud."
 verified: 2026-12-29
+attack: [T1078.004, T1098.001]
 sources:
   - {title: "AWS · IAM security best practices", url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"}
   - {title: "AWS CLI · get-account-authorization-details", url: "https://docs.aws.amazon.com/cli/latest/reference/iam/get-account-authorization-details.html"}

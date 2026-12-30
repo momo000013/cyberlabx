@@ -3,6 +3,7 @@ title: "Azure subscription hardening"
 summary: "Check and lock an Azure subscription: owners, anonymous storage access, shared keys, open management ports, activity logs and Defender for Cloud, with Azure CLI commands."
 tldr: "Keep few owners, stop anonymous access to storage, close SSH and RDP, send the activity log to a workspace. Identity comes first: Conditional Access and MFA are in the Microsoft 365 baseline."
 verified: 2026-12-29
+attack: [T1078.004, T1098.003]
 sources:
   - {title: "Microsoft Learn · Azure identity management best practices", url: "https://learn.microsoft.com/en-us/azure/security/fundamentals/identity-management-best-practices"}
   - {title: "Microsoft Learn · Best practices for Azure RBAC", url: "https://learn.microsoft.com/en-us/azure/role-based-access-control/best-practices"}

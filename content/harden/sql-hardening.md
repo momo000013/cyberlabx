@@ -3,6 +3,7 @@ title: "SQL Server hardening"
 summary: "Secure SQL Server: authentication, sa account, least privilege, service accounts, network exposure, encryption, features to disable, patching and auditing."
 tldr: "Use Windows authentication, disable or rename sa, give applications only the rights they need (no sysadmin), run services under low-privilege or managed accounts, never expose SQL to the internet, encrypt connections and backups, keep xp_cmdshell off, patch, and audit logins."
 verified: 2026-12-21
+attack: [T1190, T1505.001, T1110]
 sources:
   - {title: "Microsoft Learn · Security best practices for SQL Server", url: "https://learn.microsoft.com/en-us/sql/relational-databases/security/sql-server-security-best-practices"}
   - {title: "Microsoft Learn · xp_cmdshell server configuration option", url: "https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/xp-cmdshell-server-configuration-option"}

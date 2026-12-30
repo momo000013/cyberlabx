@@ -3,6 +3,7 @@ title: "BitLocker: TPM, PIN and recovery"
 summary: "Choose between TPM only and TPM with PIN, understand what TPM sniffing changes, set the right BitLocker policies, handle sleep and hibernation, and check that the Windows Recovery Environment is patched."
 tldr: "TPM only protects against a lost laptop in ordinary hands. For admins and sensitive data, add a startup PIN, replace sleep with hibernation, and patch the Windows Recovery Environment too. A PIN does not help if the attacker knows it."
 verified: 2026-12-24
+attack: [T1200]
 sources:
   - {title: "SCRT blog · Privilege escalation through TPM sniffing when BitLocker PIN is enabled (Julien Oberson, 28 Oct 2024)", url: "https://blog.scrt.ch/2024/10/28/privilege-escalation-through-tpm-sniffing-when-bitlocker-pin-is-enabled/"}
   - {title: "SCRT blog · CVE-2022-41099: analysis of a BitLocker Drive Encryption bypass (Clément Labro, 14 Aug 2023)", url: "https://blog.scrt.ch/2023/08/14/cve-2022-41099-analysis-of-a-bitlocker-drive-encryption-bypass/"}

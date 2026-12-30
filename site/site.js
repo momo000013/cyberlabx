@@ -266,3 +266,14 @@ if (sq) {
   p.append(r); (art.querySelector(".tldr") || art.querySelector("h1")).after(p);
   show();
 })();
+
+document.querySelectorAll("[data-print]").forEach(b => b.addEventListener("click", () => window.print()));
+
+// Quiz: click an answer, the explanation opens. Nothing is stored or sent.
+document.querySelectorAll(".qz").forEach(q => {
+  q.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    q.querySelectorAll("button").forEach(x => { x.disabled = true; if (x.hasAttribute("data-ok")) x.textContent = "✓ " + x.textContent; });
+    if (!b.hasAttribute("data-ok")) b.textContent = "✗ " + b.textContent;
+    q.querySelector("details").open = true;
+  }));
+});

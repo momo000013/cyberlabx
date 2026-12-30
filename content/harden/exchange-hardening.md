@@ -3,6 +3,7 @@ title: "Exchange Server hardening"
 summary: "Harden on-premises Exchange Server: patching, Extended Protection, AMSI, limiting ECP and remote PowerShell, removing internet exposure, TLS settings, admin tiering, and the Microsoft scripts that check it."
 tldr: "On-premises Exchange is a top target. Stay on the latest cumulative and security update, turn on Extended Protection, keep AMSI integration on, publish only OWA, ActiveSync and Autodiscover through a reverse proxy, block ECP and PowerShell from the internet, and run the HealthChecker after every change."
 verified: 2026-12-22
+attack: [T1190, T1505.003, T1114.002]
 sources:
   - {title: "Microsoft Learn · Exchange Server build numbers and release dates", url: "https://learn.microsoft.com/en-us/exchange/new-features/build-numbers-and-release-dates"}
   - {title: "Microsoft Learn · Configure Windows Extended Protection in Exchange Server", url: "https://learn.microsoft.com/en-us/exchange/plan-and-deploy/post-installation-tasks/security-best-practices/exchange-extended-protection"}

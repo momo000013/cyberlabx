@@ -3,6 +3,7 @@ title: "Defender attack surface reduction rules"
 summary: "Roll out Microsoft Defender attack surface reduction (ASR) rules: modes, the three standard protection rules and their GUIDs, audit then block, exclusions and the events to read."
 tldr: "Turn on the three standard protection rules in Block, put the others in Audit, read events 1121 and 1122 for a few weeks, add narrow exclusions, then block. Use Add-MpPreference: Set-MpPreference replaces every rule."
 verified: 2026-12-23
+attack: [T1204.002, T1566.001, T1055]
 sources:
   - {title: "Microsoft Learn · ASR rules overview", url: "https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-overview"}
   - {title: "Microsoft Learn · ASR rules reference", url: "https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference"}

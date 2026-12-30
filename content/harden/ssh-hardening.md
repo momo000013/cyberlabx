@@ -3,6 +3,7 @@ title: "SSH hardening"
 summary: "Secure OpenSSH servers: keys only, no root login, restricted users, safe reload, drop-in config files and how to verify the effective settings."
 tldr: "Install your key first, keep a second session open, then disable passwords and root login, restrict who may log in, and reload. Always check the effective config with sshd -T: files in sshd_config.d/ can override the main file."
 verified: 2026-12-21
+attack: [T1021.004, T1110, T1098.004]
 sources:
   - {title: "man7.org · sshd_config(5)", url: "https://man7.org/linux/man-pages/man5/sshd_config.5.html"}
   - {title: "man7.org · sshd(8)", url: "https://man7.org/linux/man-pages/man8/sshd.8.html"}

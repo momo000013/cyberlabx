@@ -3,6 +3,7 @@ title: "Analyse a suspicious email"
 summary: "Step-by-step analysis of a reported phishing email: get the original message, read the headers (SPF, DKIM, DMARC, Received), check links and attachments safely, find other recipients and clean up."
 tldr: "Get the original .eml or .msg, not a forward. Read the Authentication-Results header and the Received chain to see where it really came from. Check links and attachments in a sandbox or reputation service, never by clicking. Then search who else got it, remove it everywhere and block the sender, domain or URL."
 verified: 2026-12-22
+attack: [T1566.001, T1566.002, T1204]
 sources:
   - {title: "Microsoft Learn · Anti-spam message headers in Microsoft 365", url: "https://learn.microsoft.com/en-us/defender-office-365/message-headers-eop-mdo"}
   - {title: "Microsoft Learn · Message Header Analyzer", url: "https://mha.azurewebsites.net/"}
@@ -74,3 +75,21 @@ Get-MessageTrackingLog -Sender attacker@example.com -Start (Get-Date).AddDays(-2
 
 - [SPF, DKIM and DMARC](../learn/spf-dkim-dmarc.html) and the [email security check tool](../tools/email-security-check.html).
 - Script [Search-ClxMessageTracking](../scripts/search-clxmessagetracking.html): find every recipient on Exchange Server.
+
+## Check yourself
+
+:::quiz
+? The message passes SPF, DKIM and DMARC. Is it safe?
+* Yes, the sender is verified
++ No, it only shows that the domain is the real one for that sender
+> An attacker can own a look-alike domain with correct records, or use a stolen mailbox.
+? A user clicked and typed a password. What comes first?
++ Reset the password and revoke the open sessions
+* Delete the message
+* Wait for the analysis
+> A new password alone is not enough: a session that is already open can stay valid.
+? Where do you open a suspicious attachment?
+* On your own computer, with the antivirus on
++ In an isolated analysis environment
+> Do not upload it to a public service if it can hold personal or company data.
+:::

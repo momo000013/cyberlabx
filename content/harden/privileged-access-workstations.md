@@ -3,6 +3,7 @@ title: "Privileged access workstations"
 summary: "Separate administration from daily work: Microsoft's enterprise access model and security levels, what a privileged access workstation must not do, how to build one and how to enforce its use."
 tldr: "Administer critical systems only from a dedicated, managed, locked-down device with a separate account: no mail, no general browsing. Then enforce it, so that admin roles cannot be used from anywhere else."
 verified: 2026-12-23
+attack: [T1078.002, T1550.002]
 sources:
   - {title: "Microsoft Learn · Enterprise access model", url: "https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model"}
   - {title: "Microsoft Learn · Privileged access security levels", url: "https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-security-levels"}

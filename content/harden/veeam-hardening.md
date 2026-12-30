@@ -3,6 +3,7 @@ title: "Veeam Backup & Replication hardening"
 summary: "Immutability, hardened repository, MFA, encryption and the built-in compliance checks."
 tldr: "Keep one copy immutable on a hardened repository, turn on MFA in the console, encrypt what leaves your site, back up the configuration and run the Security & Compliance Analyzer."
 verified: 2026-12-22
+attack: [T1490, T1485]
 sources:
   - {title: "Veeam · Hardened repository", url: "https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository.html"}
   - {title: "Veeam · Securing backup infrastructure", url: "https://helpcenter.veeam.com/docs/vbr/userguide/securing_backup_infrastructure.html"}

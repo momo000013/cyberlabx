@@ -3,6 +3,7 @@ title: "Sysmon: deploy and tune"
 summary: "Deploy Microsoft Sysmon on Windows servers and workstations, pick and tune a configuration, read the most useful event IDs, forward the log to a SIEM and keep it updated."
 tldr: "Sysmon is a free Sysinternals driver and service that writes detailed process, network, file and registry events to its own event log. Start from a community configuration, tune out the noise of your own software, deploy it the same way everywhere, and forward Microsoft-Windows-Sysmon/Operational to your SIEM."
 verified: 2026-12-22
+attack: [T1059, T1055, T1003.001]
 sources:
   - {title: "Microsoft Learn · Sysmon", url: "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon"}
   - {title: "Sysmon community guide (TrustedSec)", url: "https://github.com/trustedsec/SysmonCommunityGuide"}

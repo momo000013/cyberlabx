@@ -3,6 +3,7 @@ title: "Protect LSASS: LSA protection and its limits"
 summary: "Turn on LSA protection (RunAsPPL) safely: audit plug-ins first, choose with or without UEFI lock, verify with event 12, and understand why it must be combined with Credential Guard, patching and fewer local admins."
 tldr: "Audit plug-ins with events 3065 and 3066, enable RunAsPPL, reboot, then confirm event 12 from WinInit. It raises the cost of credential theft but it is not a wall: researchers have bypassed it with old signed DLLs."
 verified: 2026-12-24
+attack: [T1003.001]
 sources:
   - {title: "SCRT blog · Ghost in the PPL Part 1: BYOVDLL (Clément Labro, 9 Aug 2024)", url: "https://blog.scrt.ch/2024/08/09/ghost-in-the-ppl-part-1-byovdll/"}
   - {title: "Microsoft Learn · Configure added LSA protection", url: "https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection"}
