@@ -9,25 +9,35 @@ document.querySelectorAll(".code .copy").forEach(b => {
   });
 });
 
-// Home page search (search.json is built by build.py)
+// Home page search (search.json is built by build.py). The list answers again by itself when the index arrives.
 const q = document.getElementById("q"), res = document.getElementById("res");
 if (q && res) {
-  let data = [];
-  fetch("search.json").then(r => r.json()).then(j => (data = j)).catch(() => {});
+  let data = null, busy = false, open = false;
   const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  q.addEventListener("input", () => {
+  const say = (t, d) => `<a>${t}<small>${d}</small></a>`;
+  const show = () => {
     const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
-    if (!words.length) { res.style.display = "none"; return; }
-    const hits = data.filter(p => {
+    if (!words.length || !open) { res.style.display = "none"; return; }
+    const hits = (data || []).filter(p => {
       const hay = (p.t + " " + p.d + " " + p.s).toLowerCase();
       return words.every(w => hay.includes(w));
     }).slice(0, 12);
     res.innerHTML = hits.length
       ? hits.map(p => `<a href="${p.u}"${p.u.startsWith("http") ? " target=_blank rel=noopener" : ""}>${esc(p.t)}<small>${esc(p.s)} · ${esc(p.d)}</small></a>`).join("")
-      : '<a>No result yet<small>The site is growing, try another word.</small></a>';
+      : data ? say("No result yet", "The site is growing, try another word.")
+      : busy ? say("Loading…", "The results appear by themselves.")
+      : say("The search could not be loaded", "Check your connection, then type again.");
     res.style.display = "block";
-  });
-  document.addEventListener("click", e => { if (!e.target.closest(".search")) res.style.display = "none"; });
+  };
+  const load = () => {
+    if (data || busy) return;
+    busy = true;
+    fetch("search.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => { data = j; }).catch(() => {})
+      .finally(() => { busy = false; show(); });
+  };
+  load();
+  q.addEventListener("input", () => { open = true; load(); show(); });
+  document.addEventListener("click", e => { if (!e.target.closest(".search")) { open = false; res.style.display = "none"; } });
 }
 
 // Toolbox filters. Each category shows its first LIMIT tools and a "Show all" button,

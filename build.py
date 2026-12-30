@@ -236,6 +236,7 @@ def kev_band(n: int = 10) -> str:
                      f'<span class="kev-d">{esc(v.get("dateAdded", "")[5:])}</span> <b>{cve}</b> '
                      f'{esc(v.get("vendorProject", ""))} {esc(v.get("product", ""))}{rw}</a>')
     run = "".join(items)
+    copy = run.replace('<a class="kev-i"', '<a tabindex="-1" class="kev-i"')   # clickable, but not a second keyboard stop
     day = lambda d: f"{d[8:10]}.{d[5:7]}"
     # The run is written twice so the CSS animation loops without a gap; the copy is hidden from screen readers.
     return (f'<section class="kev" aria-label="Exploited vulnerabilities, newest first">'
@@ -243,7 +244,7 @@ def kev_band(n: int = 10) -> str:
             f'title="CISA Known Exploited Vulnerabilities catalog, version {esc(str(data.get("catalogVersion", "")))}">Exploited now</a>'
             f'<span class="kev-chk">latest {day(vulns[0].get("dateAdded", ""))} · checked {day(dt.date.today().isoformat())}</span>'
             f'<div class="kev-win"><div class="kev-track"><div class="kev-run">{run}</div>'
-            f'<div class="kev-run" aria-hidden="true">{run}</div></div></div>'
+            f'<div class="kev-run" aria-hidden="true">{copy}</div></div></div>'
             f'<a class="kev-more" href="https://exploitwatch.net" rel="noopener">ExploitWatch →</a></section>')
 
 # GoatCounter visit counter (no cookies), shared with the sister sites: the path is prefixed to keep the figures apart.
