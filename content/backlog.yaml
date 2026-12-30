@@ -31,12 +31,12 @@ items:
   - {section: harden, slug: sigma-rules, title: "Sigma rules: write and convert", status: done}
   - {section: troubleshoot, slug: mail-queue, title: "Exchange mail stuck in queues", status: done}
   - {section: learn, slug: dfs-namespaces, title: "DFS Namespaces and Replication", status: done}
-  - {section: scripts, slug: clx-proxmox-report, title: "Proxmox VE report through the API (bash)", status: todo}
+  - {section: scripts, slug: clx-proxmox-report, title: "Proxmox VE report through the API (bash)", status: done}
   - {section: learn, slug: ceph-basics, title: "Ceph basics for Proxmox", status: todo}
   - {section: commands, slug: tshark-tcpdump, title: "tcpdump and tshark", status: done}
   - {section: harden, slug: ransomware-response, title: "Ransomware: first 24 hours", status: done}
   - {section: troubleshoot, slug: esxi-psod, title: "ESXi purple screen (PSOD)", status: done}
-  - {section: learn, slug: kubernetes-basics, title: "Kubernetes basics for sysadmins", status: todo}
+  - {section: learn, slug: kubernetes-basics, title: "Kubernetes basics for sysadmins", status: done}
   - {section: scripts, slug: Get-ClxM365MfaStatus, title: "Microsoft 365 MFA and sign-in methods report (Graph)", status: done}
   - {section: learn, slug: proxmox-ve, title: "Proxmox VE in detail", status: done}
   - {section: commands, slug: git-basics, title: "Git for admins", status: done}

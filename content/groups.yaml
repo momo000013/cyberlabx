@@ -238,6 +238,8 @@ scripts:
   - get-clxvcenterlicenses
   Hyper-V:
   - get-clxhypervreport
+  Proxmox:
+  - clx-proxmox-report
   Backup:
   - get-clxveeamrestorepoints
   SQL Server:
