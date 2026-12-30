@@ -131,6 +131,7 @@ harden:
   - lsass-protection
   - stale-dns-records
   - azure-container-registry-access
+  - ai-agents-security
 troubleshoot:
   Network:
   - network-troubleshooting

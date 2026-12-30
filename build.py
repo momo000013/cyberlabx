@@ -391,7 +391,7 @@ def build() -> None:
             ver = f'<span class="verified">Verified on {esc(str(meta["verified"]))}</span>' if meta.get("verified") else ""
             tldr = f'<div class="tldr"><b>TL;DR</b> {esc(meta["tldr"])}</div>' if meta.get("tldr") else ""
             art = (f'<div class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">{esc(sec["title"])}</a></div>'
-                   f'<article><h1>{esc(meta.get("title", slug))}</h1>{tldr}{render_md(body)}'
+                   f'<article{" data-path" if meta.get("path") else ""}><h1>{esc(meta.get("title", slug))}</h1>{tldr}{render_md(body)}'
                    f'<div class="sources"><h2 style="border:0">Sources</h2><ul>{src}</ul>{ver}</div>'
                    f'<p class="actions"><button class="btn" type="button" data-png>Save cheat sheet as image (PNG)</button> '
                    f'<button class="btn" type="button" onclick="window.print()">Print / save as PDF</button></p></article>')
@@ -452,6 +452,7 @@ def build() -> None:
                '<p>This site sets <b>no cookies</b>, shows no advertising and has no user accounts.</p>'
                '<h2>Visit statistics</h2><p>Visits are counted with <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a>, '
                'without cookies and without storing your IP address: page, referring site, browser, operating system, country, language and screen width.</p>'
+               '<p>On the learning paths page, the guides you tick are kept in your own browser only. The page has a button to clear them.</p>'
                '<h2>Online tools</h2><p>The email security checker sends the domain you type to Cloudflare\'s DNS over HTTPS service (cloudflare-dns.com) to read its public DNS records.</p>'
                '<h2>Hosting</h2><p>The site is hosted on GitHub Pages. See the '
                '<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub General Privacy Statement</a>.</p>'

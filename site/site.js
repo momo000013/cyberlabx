@@ -225,3 +225,44 @@ if (sq) {
     art.classList.remove("capture"); btn.disabled = false; btn.textContent = label;
   });
 })();
+
+// Learning paths: one box per guide. Progress stays in this browser, nothing is sent.
+(() => {
+  const art = document.querySelector("article[data-path]");
+  if (!art) return;
+  const KEY = "clx-path";
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { done = {}; }
+  const groups = [];
+  art.querySelectorAll("h2 + ul").forEach(ul => {
+    const h = ul.previousElementSibling, links = [...ul.querySelectorAll("li > a")];
+    if (ul.closest(".sources") || !links.length) return;
+    const n = document.createElement("span");
+    n.className = "meta"; h.append(" ", n);
+    ul.style.listStyle = "none"; ul.style.paddingLeft = "0";
+    const boxes = links.map(a => {
+      const b = document.createElement("input"), id = a.getAttribute("href").replace("../", "");
+      b.type = "checkbox"; b.dataset.id = id; b.checked = !!done[id];
+      b.setAttribute("aria-label", "Done: " + a.textContent);
+      b.style.cssText = "width:20px;height:20px;margin:4px 10px 4px 0;vertical-align:middle;accent-color:var(--accent)";
+      a.before(b);
+      b.addEventListener("change", () => {
+        if (b.checked) done[id] = 1; else delete done[id];
+        try { localStorage.setItem(KEY, JSON.stringify(done)); } catch { /* private window: this visit only */ }
+        show();
+      });
+      return b;
+    });
+    groups.push([n, boxes]);
+  });
+  const show = () => groups.forEach(([n, bs]) => {
+    bs.forEach(b => { b.checked = !!done[b.dataset.id]; });
+    n.textContent = bs.filter(b => b.checked).length + " / " + bs.length;
+  });
+  const p = document.createElement("p"), r = document.createElement("button");
+  p.className = "meta"; p.textContent = "Tick a guide when you have finished it. Your progress is kept only in this browser. ";
+  r.type = "button"; r.className = "btn"; r.textContent = "Clear my progress";
+  r.addEventListener("click", () => { done = {}; try { localStorage.removeItem(KEY); } catch { /* nothing stored */ } show(); });
+  p.append(r); (art.querySelector(".tldr") || art.querySelector("h1")).after(p);
+  show();
+})();

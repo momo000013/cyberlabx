@@ -85,7 +85,7 @@ tools:
   - {slug: ports, title: Ports and protocols table}
   - {slug: search-engines, title: Security search engines}
 training:
-  - {slug: blue-team-path, title: "SOC and blue team path"}
+  - {slug: blue-team-path, title: "Learning paths"}
   - {slug: free-training, title: Free training sites}
   - {slug: certifications, title: Certification paths}
   - {slug: hacking-platforms, title: "Hands-on platforms: Hack The Box, TryHackMe and more"}
