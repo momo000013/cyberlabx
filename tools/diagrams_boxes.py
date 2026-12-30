@@ -97,6 +97,36 @@ D["time-sync"] = ("Windows time: who gets time from whom", 760, 320, {
     ("sa", "ext", "NTP", "dash", "s")],
     "Inside the forest the time packets are signed. A manual peer outside the forest is not authenticated.")
 
+D["password-order"] = ("Protect an account, in this order", 760, 220, {
+    "a": (30, 80, 150, 80, "Unique", "one per account", "g"),
+    "b": (215, 80, 150, 80, "Long", "15 characters or more", "g"),
+    "c": (400, 80, 150, 80, "In a manager", "not in your head", "b"),
+    "d": (585, 80, 150, 80, "MFA on top", "passkey if possible", "p"),
+}, [("a", "b", ""), ("b", "c", ""), ("c", "d", "")])
+
+D["mfa-phishing"] = ("A fake sign-in page: code or passkey", 760, 330, {
+    "u": (30, 135, 140, 64, "User", "opens a fake link", "b"),
+    "c": (290, 70, 180, 64, "Fake page", "asks for the code", "r"),
+    "r": (590, 70, 140, 64, "Real site", "attacker is in", "r"),
+    "p": (290, 210, 180, 64, "Fake page", "asks for a passkey", "s"),
+    "n": (590, 210, 140, 64, "Blocked", "wrong site name", "g"),
+}, [("u", "c", "types code"), ("c", "r", "relays"), ("u", "p", "passkey", "dash", "g"), ("p", "n", "no key", "dash", "g")],
+    "A code can be typed anywhere. A passkey only answers the site where it was created.")
+
+D["password-vault"] = ("End-to-end encrypted vault", 760, 300, {
+    "m": (30, 90, 160, 64, "Master passphrase", "known only to you", "o"),
+    "d": (300, 90, 170, 64, "Your device", "encrypts, decrypts", "g"),
+    "s": (590, 90, 150, 64, "Provider", "unreadable data", "s"),
+    "o": (300, 210, 170, 56, "Second device", "same passphrase", "b"),
+}, [("m", "d", "makes the key"), ("d", "s", "encrypted"), ("s", "o", "sync", "dash", "b")],
+    "The provider never receives the passphrase or the key.")
+
+D["email-encryption"] = ("Who can read your e-mail?", 760, 260, {
+    "a": (30, 80, 220, 100, "TLS only", "both providers can read", "r"),
+    "b": (270, 80, 220, 100, "Zero-access storage", "unreadable once stored", "o"),
+    "c": (510, 80, 220, 100, "End-to-end", "sender and recipient only", "g"),
+}, [], "In all three cases, the subject and the addresses are not end-to-end encrypted.")
+
 if __name__ == "__main__":
     for name, spec in D.items():
         (OUT / f"{name}.svg").write_text(svg(*spec), encoding="utf-8")

@@ -1849,3 +1849,39 @@ tools:
   cat: osint
   team: blue
   kind: service
+- name: Proton Pass
+  url: https://proton.me/pass
+  desc: 'End-to-end encrypted password manager from Proton (Switzerland), with e-mail aliases and passkeys. Open-source apps.'
+  cat: admin
+  team: blue
+  kind: tool
+- name: Bitwarden
+  url: https://bitwarden.com/
+  desc: 'Open-source password manager for people and teams, in the cloud or on your own server.'
+  cat: admin
+  team: blue
+  kind: tool
+- name: 1Password
+  url: https://1password.com/
+  desc: 'Password manager for families and companies. A Secret Key protects the vault in addition to the password.'
+  cat: admin
+  team: blue
+  kind: tool
+- name: Passwordstate
+  url: https://www.clickstudios.com.au/
+  desc: 'Self-hosted password vault for IT teams with resets and auditing. Keep it patched and off the Internet.'
+  cat: admin
+  team: blue
+  kind: tool
+- name: Proton Mail
+  url: https://proton.me/mail
+  desc: 'End-to-end encrypted e-mail between Proton users, and password-protected messages to everyone else.'
+  cat: admin
+  team: blue
+  kind: service
+- name: EFF Dice-Generated Passphrases
+  url: https://www.eff.org/dice
+  desc: 'Word lists and method to build a strong random passphrase with dice.'
+  cat: harden
+  team: blue
+  kind: guide

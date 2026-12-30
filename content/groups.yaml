@@ -45,6 +45,11 @@ learn:
   - siem
   - soc
   - sso
+  Passwords, MFA & secure email:
+  - passwords-passphrases
+  - mfa-methods
+  - password-managers
+  - secure-email
   Microsoft 365 & security:
   - intune-basics
   - defender-for-endpoint
