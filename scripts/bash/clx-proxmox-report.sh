@@ -12,7 +12,7 @@
 #   Findings marked CHECK:
 #   - the cluster has no quorum, or a node is offline
 #   - a guest has a configuration lock (a task may have failed or still run)
-#   - a storage or a node root disk is more than 85 percent full
+#   - a storage is more than 85 percent full
 #   - a node uses more than 90 percent of its memory
 #   - a guest (not a template) is not covered by any backup job
 #   With -o FILE the list of guests is also written to a CSV file.
@@ -95,14 +95,11 @@ print()
 print("== Nodes")
 for n in sorted((x for x in res if x.get("type") == "node"), key=lambda x: x.get("node", "")):
     mem = pct(n.get("mem", 0), n.get("maxmem", 0))
-    root = pct(n.get("disk", 0), n.get("maxdisk", 0))
     days = int(n.get("uptime", 0) // 86400)
     print(f"  {n.get('node'):<16} cpu {n.get('cpu', 0) * 100:5.1f}% of {n.get('maxcpu', '-')} CPUs  "
-          f"memory {mem:5.1f}%  root disk {root:5.1f}%  up {days} days")
+          f"memory {mem:5.1f}%  up {days} days")
     if mem > 90:
         findings.append(f"node {n.get('node')}: memory {mem:.0f}% used")
-    if root > 85:
-        findings.append(f"node {n.get('node')}: root disk {root:.0f}% full")
 
 print()
 print("== Guests")
