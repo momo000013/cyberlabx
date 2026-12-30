@@ -11,8 +11,6 @@ on:
     - cron: "7 5 * * *"
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
@@ -54,6 +52,9 @@ jobs:
   # While construction: true in config.yaml, only the "Under construction" page is published.
   deploy:
     needs: build
+    permissions:
+      pages: write
+      id-token: write
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
