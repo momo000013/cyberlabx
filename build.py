@@ -100,6 +100,8 @@ SCRIPT_SOURCES = [
     ("Get-VHD", "Microsoft Learn · Get-VHD", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/get-vhd"),
     ("Get-VMReplication", "Microsoft Learn · Get-VMReplication", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/get-vmreplication"),
     ("Import-Module Hyper-V", "Microsoft Learn · Hyper-V PowerShell module", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"),
+    ("pvesh get", "Proxmox VE · pvesh(1)", "https://pve.proxmox.com/pve-docs/pvesh.1.html"),
+    ("pvesh get", "Proxmox VE · API viewer", "https://pve.proxmox.com/pve-docs/api-viewer/index.html"),
     ("systemctl", "man7.org · systemctl(1)", "https://man7.org/linux/man-pages/man1/systemctl.1.html"),
 ]
 

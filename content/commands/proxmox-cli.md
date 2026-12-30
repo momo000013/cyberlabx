@@ -176,4 +176,6 @@ pvesh usage cluster/options -v
 - Snapshots are not backups. A snapshot lives on the same storage as the VM.
 - Check the ID and the node before every `destroy`, `delnode` and `free`. They do not ask.
 
+Related script: [clx-proxmox-report.sh](../scripts/clx-proxmox-report.html), a read-only report of cluster, guests, storage and backup coverage built on `pvesh get`.
+
 Related: [Virtualization platforms compared](../learn/virtualization-platforms.html) · [VMware PowerCLI](powercli.html) · [Linux essentials](linux-essentials.html)
