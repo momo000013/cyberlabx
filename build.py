@@ -295,7 +295,7 @@ FOOT = (("Learn", (("learn/index.html", "All lessons"), ("learn/active-directory
         ("Protect and respond", (("harden/index.html", "All guides"), ("harden/cve-to-verified-fix.html", "From a flaw to a fix"), ("harden/phishing-analysis.html", "Analyse a phishing e-mail"), ("harden/incident-first-steps.html", "Incident: first steps"), ("harden/ransomware-response.html", "Ransomware response"))),
         ("Commands", (("commands/index.html", "All commands"), ("commands/powershell-essentials.html", "PowerShell"), ("commands/linux-essentials.html", "Linux"), ("commands/kql.html", "KQL"), ("commands/sophos-xgs-cli.html", "Sophos XGS"))),
         ("Tools and practice", (("tools/toolbox.html", "Toolbox"), ("harden/tabletop-exercises.html", "Tabletop exercises"), ("harden/audit-checklists.html", "Audit checklists"), ("harden/sigma-rules.html", "Sigma rules"))),
-        ("About", (("https://thethreatwatch.com/about.html", "About"), ("privacy.html", "Privacy"), ("privacy.html#reuse", "Using our scripts"), ("mailto:", "Report an error"), ("https://thethreatwatch.com/sponsors.html", "Partners & Supporters"))))
+        ("About", (("https://thethreatwatch.com/about.html", "About"), ("privacy.html", "Privacy"), ("privacy.html#reuse", "Using our scripts"), ("mailto:", "Report an error"), ("changelog.html", "Changelog"), ("https://thethreatwatch.com/sponsors.html", "Partners & Supporters"))))
 
 
 # Our five sites and the child online safety banner, same text on every site (home page).
@@ -509,6 +509,14 @@ def build() -> None:
                '<p>Third-party content keeps its own licence: rules, tools and documents we link to, product names, and the Archivo and JetBrains Mono fonts (SIL Open Font License 1.1). Scripts and commands are provided as is, without warranty: test them before using them in production.</p>'
                f'<h2>Contact</h2><p><a href="mailto:{esc(CFG["contact"])}">{esc(CFG["contact"])}</a></p></article>')
     (OUT / "privacy.html").write_text(page(f'Privacy · {CFG["name"]}', privacy, "Privacy, visit statistics and how you may use our guides and scripts"), encoding="utf-8")
+    log = ('<style>.chg-log h2{margin:30px 0 8px}.chg-log ul{list-style:none;padding:0;margin:0}.chg-log li{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid #1e2937}'
+           '.chg-log .t{flex:0 0 74px;font-size:11px;font-weight:700;letter-spacing:.04em}.chg-log .new{color:#10b981}.chg-log .chg{color:#58a6ff}.chg-log .fix{color:#d29922}</style>'
+           '<div class="crumbs"><a href="index.html">Home</a></div><article class="chg-log"><h1>Changelog</h1>'
+           '<p>What we added, changed and fixed on CyberLabX since its first version. Newest version first. '
+           '<b class="new">NEW</b> a page or a feature · <b class="chg">CHANGED</b> a change of method or display · <b class="fix">FIXED</b> a correction. '
+           'The other sites: <a href="https://thethreatwatch.com/changelog.html">changelog of all our sites</a>.</p>'
+           + (ROOT / "content" / "changelog.html").read_text(encoding="utf-8") + "</article>")
+    (OUT / "changelog.html").write_text(page(f'Changelog · {CFG["name"]}', log, "What is new, changed and fixed on CyberLabX, version by version"), encoding="utf-8")
     new, news = new_info(index)
     # Home page: the sections are the ports of a patch panel, each with its own cable colour, plugged into the search box
     n, cables, ports = len(CFG["sections"]), [], []
