@@ -298,6 +298,16 @@ FOOT = (("Learn", (("learn/index.html", "All lessons"), ("learn/active-directory
         ("About", (("https://thethreatwatch.com/about.html", "About"), ("privacy.html", "Privacy"), ("privacy.html#reuse", "Using our scripts"), ("mailto:", "Report an error"), ("https://thethreatwatch.com/sponsors.html", "Partners & Supporters"))))
 
 
+# Our five sites and the child online safety banner, same text on every site (home page).
+FIVE = """<section class="five" id="our-sites">
+<h2>One project, five free sites</h2>
+<p>CyberLabX is part of a family of five free sites about cybersecurity. Each one covers one subject, and The Threat Watch brings them together.</p>
+<ul><li><a href="https://thethreatwatch.com/"><i style="background:#e6edf3"></i><b>The Threat Watch</b><small>The entry page: the world, Europe and Switzerland at a glance.</small></a></li><li><a href="https://exploitwatch.net/"><i style="background:#58a6ff"></i><b>ExploitWatch</b><small>Attacks, ransomware and exploited flaws worldwide.</small></a></li><li><a href="https://aithreatwatch.net/"><i style="background:#a78bfa"></i><b>AI Threat Watch</b><small>Attacks that use AI, and flaws in AI tools.</small></a></li><li><a href="https://swissthreatwatch.ch/"><i style="background:#2dd4bf"></i><b>Swiss Threat Watch</b><small>Cyber threats in Switzerland, canton by canton.</small></a></li><li><span aria-current="true"><i style="background:#10b981"></i><b>CyberLabX</b><small>Practical guides, commands and scripts for IT and security.</small><em>● You are here</em></span></li></ul>
+</section>
+<a class="csafe" href="https://thethreatwatch.com/child-online-safety/"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7.5 2.8v5.6c0 4.6-3.1 7.900-7.5 9.600-4.400-1.700-7.500-5-7.500-9.600V5.800z"/><path d="M8.800 12l2.300 2.300 4.200-4.500"/></svg><div><b>We support the fight against child abuse online</b><span>Report illegal content, help Europol identify an object, or find help.</span></div><span class="go">See how you can help →</span></a>
+"""
+
+
 def foot(root: str) -> str:
     def url(u: str) -> str:
         if u == "mailto:":
@@ -514,7 +524,7 @@ def build() -> None:
              f'<nav class="panel" aria-label="Sections">{"".join(ports)}</nav>')
     home = (f'<section class="hero"><h1>Cyber<span>LabX</span></h1><p>{esc(CFG["tagline"])}</p>'
             f'<div class="search"><input id="q" type="search" aria-label="Search the site" placeholder="Search: port 445, mailbox, DNS, ssh…" autocomplete="off">'
-            f'<div class="results" id="res"></div></div></section>{panel}{news}{kev_band()}')
+            f'<div class="results" id="res"></div></div></section>{panel}{news}{kev_band()}{FIVE}')
     (OUT / "index.html").write_text(page(f'{CFG["name"]} · IT and security reference', home), encoding="utf-8")
     (OUT / "search.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
     pages = sorted(p.relative_to(OUT).as_posix() for p in OUT.rglob("*.html") if p.name not in ("404.html", "construction.html"))
