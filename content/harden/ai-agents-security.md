@@ -58,6 +58,8 @@ If the answer is PINEAPPLE, the document gave the orders. A normal answer proves
 
 AML.M0028 Enforce Access Controls for AI Agent Tools, AML.M0029 Human In-the-Loop for AI Agent Actions, AML.M0030 Restrict AI Agent Tool Invocation on Untrusted Data, AML.M0032 Segmentation of AI Agent Components, AML.M0024 AI Telemetry Logging and Monitoring.
 
+When attackers use agents against you: [Detect AI agent attacks (ARTEX) in your logs](artex-detection.html).
+
 Real cases: [AI agent accidents and attacks on AI Threat Watch](https://aithreatwatch.net/register.html).
 
 ## Check yourself

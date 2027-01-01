@@ -425,7 +425,7 @@ def build() -> None:
             slug = p.stem
             src = "".join(f'<li><a href="{esc(s["url"])}" rel="noopener">{esc(s["title"])}</a></li>'
                           for s in meta.get("sources") or [])
-            ver = f'<span class="verified">Verified on {esc(str(meta["verified"]))}</span>' if meta.get("verified") else ""
+            ver = f'<span class="verified">Verified against the sources below</span>' if meta.get("verified") else ""
             tldr = f'<div class="tldr"><b>TL;DR</b> {esc(meta["tldr"])}</div>' if meta.get("tldr") else ""
             art = (f'<div class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">{esc(sec["title"])}</a></div>'
                    f'<article{" data-path" if meta.get("path") else ""}><h1>{esc(meta.get("title", slug))}</h1>{tldr}{render_md(body)}{attack_line(meta.get("attack") or [])}'
