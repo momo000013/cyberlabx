@@ -86,4 +86,5 @@ items:
   - {section: learn, slug: passwords-passphrases, title: "Passwords and passphrases", status: done}
   - {section: learn, slug: password-managers, title: "Password managers compared", status: done}
   - {section: learn, slug: secure-email, title: "Secure email with Proton Mail, PGP and S/MIME", status: done}
+  - {section: learn, slug: local-ai-gpu-memory, title: "Local AI: how much graphics memory do you need?", status: done}
   - {section: learn, slug: ceph-basics, title: "Ceph basics for Proxmox", status: todo}

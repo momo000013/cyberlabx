@@ -38,6 +38,8 @@ learn:
   - hyper-v
   - sql-server-basics
   - proxmox-ve
+  Local AI:
+  - local-ai-gpu-memory
   Security concepts:
   - zero-trust
   - iam

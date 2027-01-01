@@ -127,6 +127,12 @@ D["email-encryption"] = ("Who can read your e-mail?", 760, 260, {
     "c": (510, 80, 220, 100, "End-to-end", "sender and recipient only", "g"),
 }, [], "In all three cases, the subject and the addresses are not end-to-end encrypted.")
 
+D["gpu-memory"] = ("What fills the memory of a graphics card", 760, 260, {
+    "a": (30, 80, 220, 100, "The model", "parameters x bits", "g"),
+    "b": (270, 80, 220, 100, "The context", "length of the conversation", "b"),
+    "c": (510, 80, 220, 100, "Everything else", "screen, other programs", "s"),
+}, [], "If the total is larger than the card, part moves to main memory and slows down.")
+
 if __name__ == "__main__":
     for name, spec in D.items():
         (OUT / f"{name}.svg").write_text(svg(*spec), encoding="utf-8")
