@@ -6,6 +6,7 @@ verified: 2026-12-26
 sources:
   - {title: "CISA · Tabletop Exercise Packages", url: "https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages"}
   - {title: "NIST SP 800-84 · Guide to Test, Training, and Exercise Programs", url: "https://csrc.nist.gov/pubs/sp/800/84/final"}
+  - {title: "NCSC (UK) · Exercise in a Box", url: "https://www.ncsc.gov.uk/section/exercise-in-a-box/overview"}
 ---
 
 ## Before you start
@@ -54,3 +55,7 @@ sources:
 ## After the exercise
 
 Write at most five actions, each with an owner and a date. Run the next exercise in six to twelve months and start by checking these actions.
+
+## Go further with your team
+
+[Exercise in a Box](https://www.ncsc.gov.uk/section/exercise-in-a-box/overview), from the UK National Cyber Security Centre, helps an organisation practise its response to a cyber attack in a safe environment. It is an external resource: CyberLabX is not associated with the NCSC.

@@ -32,7 +32,6 @@ items:
   - {section: troubleshoot, slug: mail-queue, title: "Exchange mail stuck in queues", status: done}
   - {section: learn, slug: dfs-namespaces, title: "DFS Namespaces and Replication", status: done}
   - {section: scripts, slug: clx-proxmox-report, title: "Proxmox VE report through the API (bash)", status: done}
-  - {section: learn, slug: ceph-basics, title: "Ceph basics for Proxmox", status: todo}
   - {section: commands, slug: tshark-tcpdump, title: "tcpdump and tshark", status: done}
   - {section: harden, slug: ransomware-response, title: "Ransomware: first 24 hours", status: done}
   - {section: troubleshoot, slug: esxi-psod, title: "ESXi purple screen (PSOD)", status: done}
@@ -87,3 +86,4 @@ items:
   - {section: learn, slug: passwords-passphrases, title: "Passwords and passphrases", status: done}
   - {section: learn, slug: password-managers, title: "Password managers compared", status: done}
   - {section: learn, slug: secure-email, title: "Secure email with Proton Mail, PGP and S/MIME", status: done}
+  - {section: learn, slug: ceph-basics, title: "Ceph basics for Proxmox", status: todo}
